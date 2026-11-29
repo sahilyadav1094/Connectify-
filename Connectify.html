@@ -234,15 +234,167 @@ html,body{height:100%;overflow:hidden;background:var(--bg);font-family:var(--fn)
 .empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 24px;gap:12px;text-align:center}
 .e-icon{font-size:48px;opacity:.4}
 .e-text{font-size:14px;color:var(--t3);line-height:1.6}
+
+/* ═══════════ UPDATE: SVG icons, real stories, back toast ═══════════ */
+#root,.loading,.auth-screen,.app{height:100vh;height:100dvh}
+
+/* Icons (emoji ki jagah) */
+.ic{display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor}
+.logo-mark{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(124,77,255,.35)}
+.icon-btn{color:var(--t)}
+.nav-icon{height:24px;display:flex;align-items:center;justify-content:center}
+.nav-icon img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.nav-btn.on .ic{stroke-width:2.3}
+.post-av,.chat-av,.room-av,.cmt-av,.prof-pic,.people-av,.story-av-sm{color:#fff}
+.story-av{color:var(--t2)}
+.post-loc{display:flex;align-items:center;gap:3px}
+.post-more{display:flex;align-items:center;justify-content:center;color:var(--t)}
+.action-btn{display:flex;align-items:center;justify-content:center;padding:6px;line-height:0;color:var(--t)}
+.action-btn.liked{color:var(--red)}
+.action-btn.on{color:var(--a)}
+.admin-del-btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--fn)}
+.prof-btn{display:flex;align-items:center;justify-content:center;gap:6px}
+.e-icon{display:flex;justify-content:center;color:var(--t2)}
+.e-icon .ic{stroke-width:1.5}
+.upload-area .u-icon{display:flex;justify-content:center;color:var(--t2)}
+.attach-btn{color:var(--t2)}
+.send-btn{color:#fff}
+.room-status{display:flex;align-items:center;gap:5px}
+.room-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+/* Stories */
+.story-ring{position:relative}
+.story-ring.none{background:var(--bd)}
+.story-add{position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:var(--a);border:2px solid var(--s1);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.story-add .ic{stroke-width:3}
+.story-seg{position:relative;overflow:hidden;height:3px}
+.story-fill{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;animation:storyfill 5s linear forwards;animation-play-state:paused}
+@keyframes storyfill{to{transform:scaleX(1)}}
+.story-close{display:flex;align-items:center;justify-content:center;padding:4px}
+.story-body{position:relative}
+.story-tap{position:absolute;top:0;bottom:0}
+.story-tap.prev{left:0;width:35%}
+.story-tap.next{right:0;width:65%}
+
+/* Lightbox video + close */
+.lb video{max-width:100vw;max-height:90vh;border-radius:12px}
+.lb-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,8px);max-width:86vw;background:#2a2a2a;color:#fff;border:1px solid var(--bd);padding:9px 16px;border-radius:22px;font-family:var(--fn);font-size:13px;font-weight:700;text-align:center;z-index:999;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ═══════════ UPDATE 2: search, private, comments, story viewers, ticks, help ═══════════ */
+.link-btn{width:100%;margin-top:12px;background:none;border:none;color:var(--t2);font-family:var(--fn);font-size:13px;font-weight:800;cursor:pointer;padding:8px}
+
+/* Search */
+.s-tabs{display:flex;gap:8px;padding:2px 14px 6px}
+.s-tab{flex:1;padding:9px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--t2);font-family:var(--fn);font-weight:800;font-size:13px;cursor:pointer}
+.s-tab.on{background:var(--a);border-color:var(--a);color:#fff}
+.sug-title{padding:12px 14px 8px;font-size:13px;font-weight:900;color:var(--t)}
+.sug-row{display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px}
+.sug-row::-webkit-scrollbar{display:none}
+.sug-vid{position:relative;flex:0 0 108px;height:176px;border-radius:12px;overflow:hidden;background:var(--s2);cursor:pointer}
+.sug-vid video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sug-play{position:absolute;top:8px;right:8px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.sug-likes{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:4px;color:#fff;font-size:11px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.grid-play{position:absolute;top:6px;right:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.chat-item.new-group .chat-av{background:var(--s2);color:var(--a)}
+
+/* Private account */
+.lock-ic{display:inline-block;vertical-align:middle;margin-left:5px;color:var(--t2)}
+.lock-ic .ic{display:inline-block;vertical-align:middle}
+.private-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:36px 24px;text-align:center;border-top:1px solid var(--bd);color:var(--t2)}
+.private-box b{color:var(--t);font-size:15px}
+.private-box span{font-size:12px}
+.req-row{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:12px 0 4px;border:1px solid var(--bd);background:var(--s2);border-radius:12px;cursor:pointer;color:var(--t);font-weight:800;font-size:13px}
+.req-row span{flex:1}
+.badge{background:var(--a);color:#fff;border-radius:10px;min-width:20px;padding:1px 7px;font-size:11px;text-align:center}
+
+/* Switches (private account / admin crown + tick) */
+.switch-row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.sw-t{flex:1}
+.sw-t b{display:block;font-size:14px;color:var(--t);font-weight:800}
+.sw-t span{font-size:11px;color:var(--t3);line-height:1.4}
+.switch{position:relative;width:46px;height:26px;border-radius:13px;background:var(--bd);border:none;cursor:pointer;flex-shrink:0;transition:background .2s;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch.on{background:var(--a)}
+.switch.on::after{transform:translateX(20px)}
+.admin-me-prev{font-size:14px;font-weight:900;color:var(--t);padding:2px 0 4px}
+
+/* Comments: pin, reply, like */
+.cmt-item{align-items:flex-start}
+.cmt-item.reply{padding-left:56px}
+.cmt-main{flex:1;min-width:0}
+.cmt-uname{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cmt-time{margin-top:0;font-weight:600}
+.cmt-pin{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--a)}
+.cmt-acts{display:flex;align-items:center;gap:14px;margin-top:5px;font-size:11px;color:var(--t3);font-weight:700}
+.cmt-acts button{background:none;border:none;padding:0;color:var(--t2);font-family:var(--fn);font-size:11px;font-weight:800;cursor:pointer}
+.cmt-like{background:none;border:none;color:var(--t2);padding:4px;cursor:pointer;flex-shrink:0;display:flex}
+.cmt-like.on{color:var(--red)}
+.cmt-more{display:block;background:none;border:none;color:var(--t2);font-family:var(--fn);font-size:11px;font-weight:800;padding:0 14px 10px 56px;cursor:pointer}
+.cmt-reply-bar{align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--s2);border-top:1px solid var(--bd);font-size:12px;color:var(--t2);font-weight:700}
+.cmt-reply-bar button{background:none;border:none;color:var(--t2);cursor:pointer;display:flex;padding:2px}
+
+/* Story: viewers + likes */
+.story-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:20px;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.65));z-index:5}
+.story-foot.end{justify-content:flex-end}
+.story-stat{display:flex;align-items:center;gap:7px;background:none;border:none;color:#fff;font-family:var(--fn);font-size:15px;font-weight:800;cursor:pointer;padding:4px}
+.story-like{background:none;border:none;color:#fff;cursor:pointer;padding:6px;display:flex}
+.story-like.on{color:var(--red)}
+.story-sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:20}
+.story-sheet{position:absolute;left:0;right:0;bottom:0;max-height:62%;background:var(--s1);border-radius:20px 20px 0 0;z-index:21;display:flex;flex-direction:column;border-top:1px solid var(--bd)}
+.sheet-grab{width:38px;height:4px;border-radius:2px;background:var(--bd);margin:8px auto 4px}
+.sheet-title{display:flex;align-items:center;gap:6px;padding:8px 16px 12px;font-size:14px;font-weight:900;color:var(--t);border-bottom:1px solid var(--bd)}
+.sheet-title .ic:last-of-type{color:var(--red)}
+.sheet-dot{color:var(--t3)}
+.sheet-list{overflow-y:auto;padding:4px 0 14px}
+.sheet-row{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.sheet-heart{color:var(--red);display:flex}
+.sheet-empty{padding:28px;text-align:center;color:var(--t3);font-size:13px}
+
+/* Message ticks */
+.msg-time{display:flex;align-items:center;gap:4px}
+.msg-w.me .msg-time{justify-content:flex-end}
+.tick{display:inline-flex;align-items:center;gap:1px;color:var(--t3)}
+.tick i{font-style:normal;font-size:9px;font-weight:800}
+.tick.seen{color:#4da6ff}
+.tick.part{color:var(--t2)}
+.room-status.plain::before{display:none}
+
+/* Help */
+.help-intro{padding:16px 16px 8px;font-size:13px;color:var(--t2);line-height:1.5}
+.faq{padding:6px 14px}
+.faq-item{background:var(--s1);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.faq-item summary{padding:12px 14px;font-size:13px;font-weight:800;color:var(--t);cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item p{padding:0 14px 12px;font-size:12px;color:var(--t2);line-height:1.6}
+.help-form{margin:6px 14px 14px;padding:14px;background:var(--s1);border:1px solid var(--bd);border-radius:14px}
+.help-form h4,.help-mine h4{font-size:14px;font-weight:900;color:var(--t);margin-bottom:10px}
+.help-form select,.help-form textarea{width:100%;padding:11px 13px;background:var(--s2);border:1px solid var(--bd);border-radius:11px;color:var(--t);font-family:var(--fn);font-size:14px;outline:none;margin-bottom:10px;resize:none}
+.help-mine{margin:0 14px 24px}
+.help-card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:8px}
+.help-card.done{opacity:.7}
+.help-card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:13px;color:var(--t)}
+.chip{font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;background:var(--s2);border:1px solid var(--bd);color:var(--t2)}
+.chip.open{color:#ffcc44;border-color:rgba(255,204,68,.4)}
+.chip.resolved{color:var(--green);border-color:rgba(37,211,102,.4)}
+.help-msg{font-size:13px;color:var(--t);line-height:1.5;word-break:break-word}
+.help-meta{font-size:11px;color:var(--t3);margin-top:6px}
+.help-acts{display:flex;gap:8px;margin-top:10px}
+.help-acts button{flex:1;padding:8px;border-radius:9px;border:1px solid var(--bd);background:var(--s2);color:var(--t);font-family:var(--fn);font-size:12px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="root"><div class="loading"><div class="spinner"></div><p>Loading Sahil Social...</p></div></div>
+<div class="toast" id="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, setDoc, getDoc, getDocs, updateDoc, arrayUnion, arrayRemove, where, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, setDoc, getDoc, getDocs, updateDoc, arrayUnion, arrayRemove, where, deleteDoc, Timestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const FB = {
   apiKey:"AIzaSyCZ7mcpaXf750sV8S7Q59Ys-EQ_ZyNef1M",
@@ -266,109 +418,232 @@ setPersistence(auth, browserLocalPersistence).catch(console.error);
 
 // ── STATE ─────────────────────────────────────────────────────────────
 let cu=null, myData=null;
-let allUsers=[], posts=[], rooms=[];
-let activeTab="feed";
-let lightboxSrc=null, storyViewing=null;
+let allUsers=[], posts=[], rooms=[], stories=[];
+let lightboxSrc=null, lightboxType="image", storyViewing=null, storySheet=false;
 let showComments=null, showNewPost=false;
 let showNewStory=false, showEditProfile=false, showNewGroup=false;
+let showRequests=false, showHelp=false, showHelpAdmin=false;
 let pendingMsgPhoto=null;
-let searchQ="", authIsReg=false, authErr="";
-let msgUnsubs={}, roomUnsub=null, postUnsub=null;
+let searchQ="", searchTab="accounts", authIsReg=false, authErr="";
+let msgUnsubs={}, roomUnsub=null, postUnsub=null, storyUnsub=null;
 let selGroupUsers=new Set();
-let showUserList=null; // {uid, type: 'followers'|'following'}
+let showUserList=null; // {uid, type:'followers'|'following'} — screen par Supporters / Supporting dikhta hai
 let adminSearchQ="";
+let replyingTo=null;              // comment reply: {id, uname}
+const expandedReplies=new Set();  // jin comments ke replies khule hain
+let roomMsgs={};                  // roomId -> messages (ticks ke liye)
+let helpMine=[], helpAll=[];
 
-// ── NAVIGATION STACK ──────────────────────────────────────────────────
-// Stack stores screen states for proper back navigation
-let navStack = []; // [{screen, data}]
-let currentScreen = {screen:"feed", data:null};
+const root=document.getElementById("root");
 
-function pushScreen(screen, data=null) {
-  navStack.push({...currentScreen});
-  currentScreen = {screen, data};
+// ── NAVIGATION ────────────────────────────────────────────────────────
+// navStack = pichli screens (user profile / chat room se wapas jaane ke liye)
+let navStack=[];
+let currentScreen={screen:"feed",data:null};
+const TABS=["feed","search","messages","profile"];
+const scrollMem={}; // har screen ka scroll — wapas aane par wahin milega
+
+function saveScroll(){
+  const el=root.querySelector("[data-sc]");
+  if(el)scrollMem[el.dataset.sc]=el.scrollTop;
+}
+function restoreScroll(){
+  const el=root.querySelector("[data-sc]");
+  if(el)el.scrollTop=scrollMem[el.dataset.sc]||0;
+}
+function pushScreen(screen,data=null){
+  navStack.push({screen:currentScreen.screen,data:currentScreen.data});
+  currentScreen={screen,data};
+  if(screen==="userProfile")delete scrollMem["profile:"+jid(data)];
   render();
 }
-
-function popScreen() {
-  if(navStack.length > 0) {
-    currentScreen = navStack.pop();
-    render();
-  }
+function popScreen(){
+  if(!navStack.length)return false;
+  currentScreen=navStack.pop();
+  render();
+  return true;
 }
-
-// Double click back = pop 2 screens
-let lastBackClick = 0;
-function handleBack() {
-  const now = Date.now();
-  if(now - lastBackClick < 300) {
-    // Double click — pop 2
-    if(navStack.length > 0) navStack.pop();
-    if(navStack.length > 0) {
-      currentScreen = navStack.pop();
-    } else if(navStack.length === 0) {
-      currentScreen = {screen:"feed", data:null};
-    }
-    render();
-  } else {
-    // Single click — pop 1
-    popScreen();
-  }
-  lastBackClick = now;
-}
-
-const root = document.getElementById("root");
-
-// ── HELPERS ───────────────────────────────────────────────────────────
-const fmtTime = ts => { if(!ts) return ""; const d=ts.toDate?ts.toDate():new Date(); return d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}); };
-const fmtDate = ts => { if(!ts) return ""; const d=ts.toDate?ts.toDate():new Date(); return d.toLocaleDateString(); };
-const getUser = uid => allUsers.find(u=>u.id===uid)||{};
-const isFollowing = uid => myData?.following?.includes(uid)||false;
-const isAdmin = () => myData?.username === ADMIN_USERNAME;
-const hasBlueTick = u => u?.blueTick||false;
-
-const avEl = (u, size="46px") => {
-  const s = parseInt(size);
-  if(u?.photoURL) return `<div style="width:${size};height:${size};border-radius:50%;overflow:hidden;flex-shrink:0"><img src="${u.photoURL}" style="width:100%;height:100%;object-fit:cover"/></div>`;
-  return `<div style="width:${size};height:${size};border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:${s/2.2}px;flex-shrink:0">${u?.emoji||"👤"}</div>`;
+window.goTab=tab=>{
+  saveScroll();
+  scrollMem["main:"+tab]=0;
+  navStack=[];
+  currentScreen={screen:tab,data:null};
+  render(true);
 };
 
-const uploadMedia = async file => {
+// ── BACK (phone ka back button + ← buttons) ───────────────────────────
+// Kram: popup/overlay band → pichli screen → Home → (Home par) bahar
+function overlayOpen(){
+  return !!(lightboxSrc||storyViewing||showComments||showUserList||showRequests||showHelp||showHelpAdmin||showNewPost||showNewStory||showEditProfile||showNewGroup);
+}
+function backStep(){
+  if(lightboxSrc){lightboxSrc=null;render();return true;}
+  if(storySheet){closeStorySheet();return true;}
+  if(storyViewing){stopStory();storyViewing=null;render();return true;}
+  if(showComments){showComments=null;replyingTo=null;render();return true;}
+  if(showUserList){showUserList=null;render();return true;}
+  if(showRequests){showRequests=false;render();return true;}
+  if(showHelp){showHelp=false;render();return true;}
+  if(showHelpAdmin){showHelpAdmin=false;render();return true;}
+  if(showNewPost||showNewStory||showEditProfile||showNewGroup){
+    showNewPost=showNewStory=showEditProfile=showNewGroup=false;
+    selGroupUsers.clear();
+    render();return true;
+  }
+  if(popScreen())return true;
+  if(currentScreen.screen!=="feed"){
+    currentScreen={screen:"feed",data:null};
+    render();return true;
+  }
+  return false; // Home par hain aur kuch khula nahi
+}
+
+// Phone ka back dabane par app seedha band na ho — History API se ek "guard" entry rakhte hain.
+// (Chrome ke liye guard user ke tap ke baad hi lagta hai.)
+let guardArmed=false, exitTimer=null;
+function armGuard(){
+  if(guardArmed)return;
+  try{history.pushState({connectify:1},"");guardArmed=true;}catch(e){}
+}
+document.addEventListener("click",()=>{if(cu)armGuard();},true);
+window.addEventListener("popstate",()=>{
+  guardArmed=false;
+  if(!cu)return;
+  if(backStep()){armGuard();return;}
+  showToast("Bahar jaane ke liye ek baar aur Back dabao");
+  clearTimeout(exitTimer);
+  exitTimer=setTimeout(armGuard,2500);
+});
+window.goBack=()=>{backStep();};
+window.handleBack=window.goBack;
+
+// ── HELPERS ───────────────────────────────────────────────────────────
+// User ka likha text HTML mein daalne se pehle safe banao
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jid=s=>String(s??"").replace(/[^\w-]/g,"");            // onclick ke andar id ke liye (sirf safe characters)
+const encAttr=s=>encodeURIComponent(s??"").replace(/'/g,"%27");
+const toMs=ts=>!ts?0:ts.toMillis?ts.toMillis():ts.toDate?ts.toDate().getTime():(new Date(ts).getTime()||0);
+const fmtTime=ts=>{const ms=toMs(ts);return ms?new Date(ms).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";};
+const fmtDate=ts=>{const ms=toMs(ts);return ms?new Date(ms).toLocaleDateString():"";};
+const relTime=ts=>{
+  const ms=toMs(ts);if(!ms)return "";
+  const m=Math.floor((Date.now()-ms)/60000);
+  if(m<1)return "Abhi";
+  if(m<60)return m+" min";
+  const h=Math.floor(m/60);
+  if(h<24)return h+" ghante";
+  const d=Math.floor(h/24);
+  return d<7?d+" din":new Date(ms).toLocaleDateString();
+};
+const getUser=uid=>allUsers.find(u=>u.id===uid)||{};
+const isFollowing=uid=>myData?.following?.includes(uid)||false;
+const isSaved=id=>myData?.saved?.includes(id)||false;
+const isAdmin=()=>myData?.username===ADMIN_USERNAME;
+const needsUsername=()=>!!(cu&&myData&&!myData.username);
+// Support state: supporting / requested (private account ko request gayi) / none
+const supportState=uid=>isFollowing(uid)?"supporting":((getUser(uid).supportRequests||[]).includes(cu.uid)?"requested":"none");
+const supportLabel=uid=>{const s=supportState(uid);return s==="supporting"?"Supporting":s==="requested"?"Requested":"Support";};
+const miniSupportBtn=uid=>`<button class="mini-follow-btn ${supportState(uid)==="none"?"btn-follow":"btn-following"}" onclick="event.stopPropagation();toggleFollow('${jid(uid)}')">${supportLabel(uid)}</button>`;
+// Private account: sirf khud, supporters aur admin dekh sakte hain
+const canSeeUser=uid=>uid===cu.uid||isAdmin()||!getUser(uid).isPrivate||isFollowing(uid);
+const visiblePosts=()=>posts.filter(p=>canSeeUser(p.uid));
+const lockMark=u=>u?.isPrivate?`<span class="lock-ic">${icon("lock",12)}</span>`:"";
+
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById("toast");
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+// SVG icons (emoji ki jagah)
+const ICONS={
+  home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  plusSquare:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
+  chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  send:'<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>',
+  heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+  bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  back:'<path d="M15 18l-6-6 6-6"/>',
+  chevR:'<path d="M9 18l6-6-6-6"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  edit:'<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+  clip:'<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+  more:'<circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
+  camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  pushpin:'<path d="M12 17v5"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24z"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  play:'<path d="M6 4l14 8-14 8z"/>',
+  help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  check:'<path d="M20 6L9 17l-5-5"/>',
+  checks:'<path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'
+};
+const icon=(n,s=22,cls="")=>`<svg class="ic${cls?" "+cls:""}" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
+
+// Avatar: photo → emoji (jo user ne chuna) → user icon
+const avInner=(u,s=18)=>u?.photoURL?`<img src="${esc(u.photoURL)}"/>`:(u?.emoji?esc(u.emoji):icon("user",s));
+const avEl=(u,size="46px")=>{
+  const s=parseInt(size);
+  if(u?.photoURL)return `<div style="width:${size};height:${size};border-radius:50%;overflow:hidden;flex-shrink:0"><img src="${esc(u.photoURL)}" style="width:100%;height:100%;object-fit:cover"/></div>`;
+  return `<div style="width:${size};height:${size};border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:${s/2.2}px;flex-shrink:0;color:#fff">${u?.emoji?esc(u.emoji):icon("user",Math.round(s*0.5))}</div>`;
+};
+
+const uploadMedia=async file=>{
   const fd=new FormData();
-  fd.append("file",file); fd.append("upload_preset",UPLOAD_PRESET); fd.append("cloud_name",CLOUD_NAME);
+  fd.append("file",file);fd.append("upload_preset",UPLOAD_PRESET);fd.append("cloud_name",CLOUD_NAME);
   const isVid=file.type.startsWith("video/");
   const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${isVid?"video":"image"}/upload`,{method:"POST",body:fd});
   const data=await res.json();
-  if(data.error) throw new Error(data.error.message);
+  if(data.error)throw new Error(data.error.message);
   return {url:data.secure_url,type:isVid?"video":"image"};
 };
 
 // Blue tick SVG badge - bilkul Instagram jaisa
 const BLUE_BADGE = `<svg width="14" height="14" viewBox="0 0 22 22" style="display:inline-block;vertical-align:middle;margin-left:3px" xmlns="http://www.w3.org/2000/svg"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.438 1.69-.882.445-.47.749-1.055.878-1.688.13-.633.08-1.29-.144-1.896.587-.274 1.087-.705 1.443-1.245.356-.54.555-1.17.574-1.817zm-9.217 3.97l-3.65-3.648 1.062-1.063 2.588 2.587 4.634-4.637 1.063 1.062z" fill="#1d9bf0"/></svg>`;
 
-const unameDisplay = u => {
-  if(!u) return "";
-  let n = `@${u.username||u.name}`;
-  // Crown SIRF connectify username ke saath, name ke aage NAHI
-  if(u.username===ADMIN_USERNAME) return `${n} 👑`;
-  // Blue tick badge SVG
-  if(u.blueTick) return `${n}${BLUE_BADGE}`;
-  return n;
+// Crown sirf "connectify" (admin) ke liye — admin chahe toh band kar sakta hai (showCrown:false)
+const hasCrown=u=>!!u&&u.username===ADMIN_USERNAME&&u.showCrown!==false;
+const unameDisplay=u=>{
+  if(!u)return "";
+  let s=`@${esc(u.username||u.name)}`;
+  if(hasCrown(u))s+=" 👑";
+  if(u.blueTick)s+=BLUE_BADGE;
+  return s;
 };
 
 // ── RENDER ────────────────────────────────────────────────────────────
-function render() {
+function render(skipSave){
+  if(!skipSave)saveScroll();
   if(!cu){renderAuth();return;}
-  if(lightboxSrc){root.innerHTML=`<div class="lb" onclick="closeLB()"><img src="${lightboxSrc}"/></div>`;return;}
+  if(needsUsername()){renderUsernameSetup();return;}
+  if(lightboxSrc){
+    root.innerHTML=`<div class="lb" onclick="closeLB()">${lightboxType==="video"?`<video src="${esc(lightboxSrc)}" controls autoplay playsinline onclick="event.stopPropagation()"></video>`:`<img src="${esc(lightboxSrc)}"/>`}<button class="lb-close" aria-label="Band karo">${icon("x",22)}</button></div>`;
+    return;
+  }
   if(storyViewing){renderStoryViewer();return;}
   if(showComments){renderComments();return;}
   if(showUserList){renderUserList();return;}
+  if(showRequests){renderRequests();return;}
+  if(showHelp){renderHelp();return;}
+  if(showHelpAdmin){renderHelpAdmin();return;}
 
-  const scr = currentScreen.screen;
-  const data = currentScreen.data;
-
-  if(scr==="userProfile") { renderUserProfile(data); return; }
-  if(scr==="chatRoom")    { renderChatRoom(data); return; }
-  renderMain(scr, data);
+  const scr=currentScreen.screen, data=currentScreen.data;
+  if(scr!=="chatRoom")stopMsgListeners();
+  if(scr==="userProfile"){renderUserProfile(data);return;}
+  if(scr==="chatRoom"){renderChatRoom(data);return;}
+  renderMain(TABS.includes(scr)?scr:"feed");
 }
 
 // ── AUTH ──────────────────────────────────────────────────────────────
@@ -376,17 +651,17 @@ function renderAuth(){
   root.innerHTML=`
   <div class="auth-screen">
     <div class="auth-box">
-      <div class="auth-logo"><div class="logo">✨</div><h1>Sahil Social</h1><p>Apni duniya • Share karo • Connect karo</p></div>
+      <div class="auth-logo"><div class="logo-mark">${icon("users",32)}</div><h1>Sahil Social</h1><p>Apni duniya • Share karo • Connect karo</p></div>
       <button class="google-btn" id="gBtn" onclick="googleLogin()">
         <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
         Google se Login
       </button>
       <div class="divider"><div class="divider-line"></div><span class="divider-text">YA</span><div class="divider-line"></div></div>
       <div class="tabs">
-        <button class="tab ${!authIsReg?"on":""}" onclick="setAuthTab(false)">🔑 Login</button>
-        <button class="tab ${authIsReg?"on":""}" onclick="setAuthTab(true)">🆕 Register</button>
+        <button class="tab ${!authIsReg?"on":""}" onclick="setAuthTab(false)">Login</button>
+        <button class="tab ${authIsReg?"on":""}" onclick="setAuthTab(true)">Register</button>
       </div>
-      ${authErr?`<div class="err">${authErr}</div>`:""}
+      ${authErr?`<div class="err">${esc(authErr)}</div>`:""}
       ${authIsReg?`
         <div class="field"><label>Poora Naam</label><input type="text" id="nameI" placeholder="Sahil Yadav"/></div>
         <div class="field">
@@ -397,30 +672,38 @@ function renderAuth(){
       `:""}
       <div class="field"><label>Email</label><input type="email" id="emailI" placeholder="email@example.com"/></div>
       <div class="field"><label>Password</label><input type="password" id="passI" placeholder="password (6+ chars)..." onkeydown="if(event.key==='Enter')emailAuth()"/></div>
-      <button class="auth-btn" id="authBtn" onclick="emailAuth()">${authIsReg?"🚀 Account Banao":"👋 Login Karo"}</button>
+      <button class="auth-btn" id="authBtn" onclick="emailAuth()">${authIsReg?"Account Banao":"Login Karo"}</button>
     </div>
   </div>`;
 }
 
 window.setAuthTab=r=>{authIsReg=r;authErr="";render();};
 
+const AVATAR_EMOJIS=["😎","🤩","🔥","💪","⚡","🌟","🎯","🚀","💎","🦁","🐯","🦊"];
+// Naye user ka doc — username KHALI rehta hai, user ko khud chunna padta hai
+const baseUserDoc=user=>({
+  name:user.displayName||"User",username:"",email:user.email||"",photoURL:user.photoURL||null,
+  emoji:AVATAR_EMOJIS[Math.floor(Math.random()*AVATAR_EMOJIS.length)],bio:"",uid:user.uid,
+  following:[],followers:[],supportRequests:[],isPrivate:false,blueTick:false,
+  createdAt:serverTimestamp(),online:true
+});
+
 window.googleLogin=async()=>{
   const btn=document.getElementById("gBtn");
-  if(btn){btn.disabled=true;btn.textContent="⏳ Ruko...";}
+  if(btn){btn.disabled=true;btn.textContent="Ruko...";}
   try{
     const res=await signInWithPopup(auth,gPro);
     const user=res.user;
     const ref=doc(db,"users",user.uid);
     const snap=await getDoc(ref);
     if(!snap.exists()){
-      const emojis=["😎","🤩","🔥","💪","⚡","🌟","🎯","🚀","💎","🦁"];
-      const baseUname=(user.displayName||"user").toLowerCase().replace(/[^a-z0-9]/g,"_").slice(0,12);
-      const uname=baseUname+"_"+Math.floor(Math.random()*999);
-      await setDoc(ref,{name:user.displayName||"User",username:uname,email:user.email,photoURL:user.photoURL||null,emoji:emojis[Math.floor(Math.random()*emojis.length)],bio:"",uid:user.uid,following:[],followers:[],blueTick:false,createdAt:serverTimestamp(),online:true});
+      // Gmail ke naam se username apne aap NAHI banta — user ko khud daalna padega
+      await setDoc(ref,baseUserDoc(user));
     }else{
-      await updateDoc(ref,{online:true,photoURL:user.photoURL||null});
+      const d=snap.data();
+      await updateDoc(ref,{online:true,...(d.photoURL?{}:{photoURL:user.photoURL||null})});
     }
-  }catch(e){authErr="❌ Google login failed. "+e.message;render();}
+  }catch(e){authErr="Google login failed. "+e.message;render();}
 };
 
 window.emailAuth=async()=>{
@@ -429,129 +712,240 @@ window.emailAuth=async()=>{
   const pass=document.getElementById("passI")?.value;
   const name=document.getElementById("nameI")?.value.trim();
   const uname=document.getElementById("unameI")?.value.trim();
-  if(!email||!pass){authErr="❌ Email aur password chahiye!";render();return;}
+  if(!email||!pass){authErr="Email aur password chahiye!";render();return;}
   if(authIsReg){
-    if(!name){authErr="❌ Naam daalo!";render();return;}
-    if(!uname||uname.length<3){authErr="❌ Username 3+ chars ka hona chahiye!";render();return;}
+    if(!name){authErr="Naam daalo!";render();return;}
+    if(!uname||uname.length<3){authErr="Username 3+ chars ka hona chahiye!";render();return;}
+    if(uname===ADMIN_USERNAME){authErr="Yeh username nahi le sakte, koi aur chuno!";render();return;}
   }
-  if(btn){btn.disabled=true;btn.textContent="⏳ Ruko...";}
+  if(btn){btn.disabled=true;btn.textContent="Ruko...";}
   try{
-    const emojis=["😎","🤩","🔥","💪","⚡","🌟","🎯","🚀","💎","🦁","🐯","🦊"];
     if(authIsReg){
       const usnap=await getDocs(query(collection(db,"users"),where("username","==",uname)));
-      if(!usnap.empty){authErr="❌ Yeh username already le chuka hai koi!";render();return;}
+      if(!usnap.empty){authErr="Yeh username already le chuka hai koi!";render();return;}
       const cred=await createUserWithEmailAndPassword(auth,email,pass);
       await updateProfile(cred.user,{displayName:name});
-      await setDoc(doc(db,"users",cred.user.uid),{name,username:uname,email,uid:cred.user.uid,photoURL:null,emoji:emojis[Math.floor(Math.random()*emojis.length)],bio:"",following:[],followers:[],blueTick:false,createdAt:serverTimestamp(),online:true});
+      await setDoc(doc(db,"users",cred.user.uid),{
+        ...baseUserDoc({uid:cred.user.uid,displayName:name,email,photoURL:null}),username:uname
+      });
     }else{
       await signInWithEmailAndPassword(auth,email,pass);
     }
   }catch(e){
-    authErr=e.code==="auth/user-not-found"?"❌ User nahi mila! Pehle register karo.":e.code==="auth/wrong-password"?"❌ Password galat hai!":e.code==="auth/email-already-in-use"?"❌ Email already use ho rahi hai!":e.code==="auth/weak-password"?"❌ Password 6+ chars ka hona chahiye!":"❌ "+e.message;
+    authErr=e.code==="auth/user-not-found"?"User nahi mila! Pehle register karo.":e.code==="auth/wrong-password"?"Password galat hai!":e.code==="auth/invalid-credential"?"Email ya password galat hai!":e.code==="auth/email-already-in-use"?"Email already use ho rahi hai!":e.code==="auth/weak-password"?"Password 6+ chars ka hona chahiye!":e.message;
     render();
   }
 };
 
-// ── MAIN ──────────────────────────────────────────────────────────────
-function renderMain(scr, data){
-  let topbar="", content="";
-  const tab = scr||"feed";
+// Google se aaye naye user ke liye: apna username chuno
+function renderUsernameSetup(){
+  root.innerHTML=`
+  <div class="auth-screen">
+    <div class="auth-box">
+      <div class="auth-logo"><div class="logo-mark">${icon("user",32)}</div><h1>Username chuno</h1><p>Ye tumhari pehchaan hogi. Log isi se tumhe dhundhenge.</p></div>
+      ${authErr?`<div class="err">${esc(authErr)}</div>`:""}
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="newUname" placeholder="sahil_yadav" maxlength="20" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"
+          oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9._]/g,'')" onkeydown="if(event.key==='Enter')saveUsername()"/>
+        <div class="field-hint">3 se 20 characters: a-z, 0-9, _ aur .  (baad mein Edit Profile se badal sakte ho)</div>
+      </div>
+      <button class="auth-btn" id="unameBtn" onclick="saveUsername()">Aage Badho</button>
+      <button class="link-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </div>`;
+}
+window.saveUsername=async()=>{
+  const uname=(document.getElementById("newUname")?.value||"").trim().toLowerCase();
+  const btn=document.getElementById("unameBtn");
+  const fail=m=>{authErr=m;render();const i=document.getElementById("newUname");if(i)i.value=uname;};
+  if(!/^[a-z0-9._]{3,20}$/.test(uname))return fail("Username 3 se 20 characters ka hona chahiye (a-z, 0-9, _ aur .)");
+  if(uname===ADMIN_USERNAME)return fail("Yeh username nahi le sakte, koi aur chuno");
+  if(btn){btn.disabled=true;btn.textContent="Ruko...";}
+  try{
+    const q=await getDocs(query(collection(db,"users"),where("username","==",uname)));
+    if(q.docs.some(d=>d.id!==cu.uid))return fail("Yeh username already kisi aur ka hai!");
+    await updateDoc(doc(db,"users",cu.uid),{username:uname});
+    authErr="";
+    await refreshUsers();
+    render();
+  }catch(e){fail("Save nahi hua: "+e.message);}
+};
 
+// ── MAIN ──────────────────────────────────────────────────────────────
+function renderMain(tab){
+  let topbar="", content="";
   if(tab==="feed"){
-    topbar=`<div class="topbar"><h2>✨ Sahil Social</h2><button class="icon-btn" onclick="goNewPost()">➕</button><button class="icon-btn" onclick="goTab('messages')">💬</button></div>`;
+    topbar=`<div class="topbar"><h2>Sahil Social</h2><button class="icon-btn" onclick="goNewPost()" aria-label="Naya post">${icon("plus",24)}</button><button class="icon-btn" onclick="goTab('messages')" aria-label="Messages">${icon("chat",22)}</button></div>`;
     content=renderFeed();
   }else if(tab==="search"){
-    topbar=`<div class="topbar"><h2>🔍 Search</h2></div>`;
+    topbar=`<div class="topbar"><h2>Search</h2></div>`;
     content=renderSearch();
   }else if(tab==="messages"){
-    topbar=`<div class="topbar"><h2>💬 Messages</h2><button class="icon-btn" onclick="openGroupModal()">➕</button></div>`;
+    topbar=`<div class="topbar"><h2>Messages</h2><button class="icon-btn" onclick="openGroupModal()" aria-label="Naya group">${icon("plus",24)}</button></div>`;
     content=renderMsgList();
   }else if(tab==="profile"){
-    topbar=`<div class="topbar"><h2>@${myData?.username||"profile"}</h2><button class="icon-btn" onclick="showEditProf()">⚙️</button><button class="icon-btn" onclick="doLogout()">🚪</button></div>`;
+    topbar=`<div class="topbar"><h2>@${esc(myData?.username||"profile")}</h2><button class="icon-btn" onclick="showEditProf()" aria-label="Profile edit">${icon("edit",21)}</button><button class="icon-btn" onclick="openHelp()" aria-label="Help">${icon("help",22)}</button><button class="icon-btn" onclick="doLogout()" aria-label="Logout">${icon("logout",21)}</button></div>`;
     content=renderMyProfile();
   }
-
+  const navBtn=(t,ic,label)=>`<button class="nav-btn ${tab===t?"on":""}" onclick="goTab('${t}')"><span class="nav-icon">${ic}</span>${label}</button>`;
   root.innerHTML=`
     <div class="app">
       ${topbar}
-      <div class="screen" id="mainScreen">${content}</div>
+      <div class="screen" id="mainScreen" data-sc="main:${tab}">${content}</div>
       <div class="bottom-nav">
-        <button class="nav-btn ${tab==="feed"?"on":""}" onclick="goTab('feed')"><span class="nav-icon">🏠</span>Home</button>
-        <button class="nav-btn ${tab==="search"?"on":""}" onclick="goTab('search')"><span class="nav-icon">🔍</span>Search</button>
-        <button class="nav-btn" onclick="goNewPost()"><span class="nav-icon">➕</span>Post</button>
-        <button class="nav-btn ${tab==="messages"?"on":""}" onclick="goTab('messages')"><span class="nav-icon">💬</span>Chat</button>
-        <button class="nav-btn ${tab==="profile"?"on":""}" onclick="goTab('profile')"><span class="nav-icon">${myData?.photoURL?`<img src="${myData.photoURL}" style="width:22px;height:22px;border-radius:50%;object-fit:cover">`:myData?.emoji||"👤"}</span>Profile</button>
+        ${navBtn("feed",icon("home",24),"Home")}
+        ${navBtn("search",icon("search",24),"Search")}
+        <button class="nav-btn" onclick="goNewPost()"><span class="nav-icon">${icon("plusSquare",24)}</span>Post</button>
+        ${navBtn("messages",icon("chat",24),"Chat")}
+        ${navBtn("profile",myData?.photoURL?`<img src="${esc(myData.photoURL)}"/>`:icon("user",24),"Profile")}
       </div>
     </div>
     ${showNewPost?renderNewPostModal():""}
     ${showNewStory?renderNewStoryModal():""}
     ${showEditProfile?renderEditProfileModal():""}
     ${showNewGroup?renderGroupModal():""}`;
+  restoreScroll();
 }
 
-window.goTab = tab => {
-  navStack=[];
-  currentScreen={screen:tab,data:null};
-  render();
-};
+// ── STORIES: data ─────────────────────────────────────────────────────
+const STORY_TTL=24*60*60*1000;   // story 24 ghante tak (Instagram jaisa)
+const STORY_IMG_MS=5000;         // photo story 5 sec
+let storyTimer=null, storyQueue=[], storyToken=0;
+let storyStartedAt=0, storyDur=0, storyRemaining=0;
+const viewedSent=new Set();
+let seenStories=new Set();
+try{seenStories=new Set(JSON.parse(localStorage.getItem("connectify_seen_stories")||"[]"));}catch(e){}
+
+const storiesOf=uid=>stories.filter(s=>s.uid===uid).sort((a,b)=>a.ts-b.ts);
+const allSeen=uid=>storiesOf(uid).every(s=>seenStories.has(s.id));
+function markSeen(id){
+  if(seenStories.has(id))return;
+  seenStories.add(id);
+  try{localStorage.setItem("connectify_seen_stories",JSON.stringify([...seenStories].slice(-300)));}catch(e){}
+}
+// Tray ka order: pehle meri (agar hai), phir jin ki story abhi tak nahi dekhi, phir baaki
+function trayUids(){
+  const others=allUsers
+    .filter(u=>u.id!==cu.uid&&isFollowing(u.id)&&storiesOf(u.id).length)
+    .map(u=>({id:u.id,seen:allSeen(u.id),last:storiesOf(u.id).slice(-1)[0].ts}))
+    .sort((a,b)=>(a.seen-b.seen)||(b.last-a.last))
+    .map(o=>o.id);
+  return storiesOf(cu.uid).length?[cu.uid,...others]:others;
+}
+function timeAgo(ms){
+  const m=Math.floor((Date.now()-ms)/60000);
+  if(m<1)return "Abhi";
+  if(m<60)return m+" min pehle";
+  return Math.floor(m/60)+" ghante pehle";
+}
 
 // ── FEED ──────────────────────────────────────────────────────────────
 function renderFeed(){
-  // Fix: sirf followed users ki stories dikhao
-  const followedUsers = allUsers.filter(u => u.id!==cu.uid && (myData?.following||[]).includes(u.id));
+  const mine=storiesOf(cu.uid);
   let html=`<div class="stories-wrap">
-    <div class="story-item" onclick="goNewStory()">
-      <div class="story-ring mine"><div class="story-av"><div class="add-story-icon">+</div></div></div>
+    <div class="story-item" onclick="${mine.length?`viewStory('${jid(cu.uid)}')`:"goNewStory()"}">
+      <div class="story-ring ${mine.length?"mine":"none"}">
+        <div class="story-av">${avInner(myData,22)}</div>
+        <button class="story-add" onclick="event.stopPropagation();goNewStory()" aria-label="Story lagao">${icon("plus",12)}</button>
+      </div>
       <div class="story-name">Tumhari</div>
     </div>
-    ${followedUsers.slice(0,10).map(u=>`
-      <div class="story-item" onclick="viewStory('${u.id}')">
-        <div class="story-ring unseen"><div class="story-av">${u.photoURL?`<img src="${u.photoURL}"/>`:`<span style="font-size:22px">${u.emoji||"👤"}</span>`}</div></div>
-        <div class="story-name">${u.username||u.name}</div>
-      </div>`).join("")}
+    ${trayUids().filter(id=>id!==cu.uid).map(id=>{
+      const u=getUser(id);
+      return `<div class="story-item" onclick="viewStory('${jid(id)}')">
+        <div class="story-ring ${allSeen(id)?"seen":"unseen"}"><div class="story-av">${avInner(u,22)}</div></div>
+        <div class="story-name">${esc(u.username||u.name)}</div>
+      </div>`;
+    }).join("")}
   </div>`;
 
   const feedPosts=posts.filter(p=>p.uid===cu.uid||(myData?.following||[]).includes(p.uid));
-  if(!feedPosts.length){html+=`<div class="empty-state"><div class="e-icon">📸</div><div class="e-text">Koi post nahi!<br/>Kisi ko follow karo ya post karo.</div></div>`;return html;}
+  if(!feedPosts.length){html+=`<div class="empty-state"><div class="e-icon">${icon("camera",48)}</div><div class="e-text">Koi post nahi!<br/>Kisi ko support karo ya post karo.</div></div>`;return html;}
 
   feedPosts.forEach(p=>{
     const user=getUser(p.uid);
     const liked=(p.likes||[]).includes(cu.uid);
+    const saved=isSaved(p.id);
+    const mtype=p.mediaType==="video"?"video":"image";
+    const pid=jid(p.id), puid=jid(p.uid);
     html+=`<div class="post-card">
       <div class="post-header">
-        <div class="post-av" onclick="goProfile('${p.uid}')">${user.photoURL?`<img src="${user.photoURL}"/>`:user.emoji||"👤"}</div>
-        <div style="flex:1;cursor:pointer" onclick="goProfile('${p.uid}')">
+        <div class="post-av" onclick="goProfile('${puid}')">${avInner(user,18)}</div>
+        <div style="flex:1;cursor:pointer" onclick="goProfile('${puid}')">
           <div class="post-uname">${unameDisplay(user)}</div>
-          ${p.location?`<div class="post-loc">📍 ${p.location}</div>`:""}
+          ${p.location?`<div class="post-loc">${icon("pin",11)}<span>${esc(p.location)}</span></div>`:""}
         </div>
-        <button class="post-more">•••</button>
+        <button class="post-more" aria-label="More">${icon("more",20)}</button>
       </div>
-      <div class="post-media" onclick="openLB('${encodeURIComponent(p.mediaUrl)}')">
-        ${p.mediaType==="video"?`<video src="${p.mediaUrl}" muted playsinline loop autoplay></video>`:`<img src="${p.mediaUrl}" loading="lazy"/>`}
+      <div class="post-media" onclick="openLB('${encAttr(p.mediaUrl)}','${mtype}')">
+        ${mtype==="video"?`<video src="${esc(p.mediaUrl)}" muted playsinline loop autoplay></video>`:`<img src="${esc(p.mediaUrl)}" loading="lazy"/>`}
       </div>
       <div class="post-actions">
-        <button class="action-btn" onclick="toggleLike('${p.id}')" style="color:${liked?"var(--red)":"var(--t2)"}">${liked?"❤️":"🤍"}</button>
-        <button class="action-btn" onclick="openCmts('${p.id}')">💬</button>
-        <button class="action-btn">📤</button>
-        <button class="action-btn save-btn">🔖</button>
+        <button class="action-btn ${liked?"liked":""}" onclick="toggleLike('${pid}')" aria-label="Like">${icon("heart",26,liked?"fill":"")}</button>
+        <button class="action-btn" onclick="openCmts('${pid}')" aria-label="Comment">${icon("chat",26)}</button>
+        <button class="action-btn" onclick="sharePost('${pid}')" aria-label="Share">${icon("send",25)}</button>
+        <button class="action-btn save-btn ${saved?"on":""}" onclick="toggleSave('${pid}')" aria-label="Save">${icon("bookmark",25,saved?"fill":"")}</button>
       </div>
       <div class="post-likes">${(p.likes||[]).length} likes</div>
-      ${p.caption?`<div class="post-caption"><b>${unameDisplay(user)}</b> ${p.caption}</div>`:""}
-      <div class="view-cmts" onclick="openCmts('${p.id}')">Sab comments dekho</div>
-      ${isAdmin()?`<button class="admin-del-btn" onclick="adminDelPost('${p.id}')">🗑️ Post Delete Karo (Admin)</button>`:""}
+      ${p.caption?`<div class="post-caption"><b>${unameDisplay(user)}</b> ${esc(p.caption)}</div>`:""}
+      <div class="view-cmts" onclick="openCmts('${pid}')">${(p.comments||[]).length?`${(p.comments||[]).length} comments dekho`:"Pehla comment karo"}</div>
+      ${isAdmin()?`<button class="admin-del-btn" onclick="adminDelPost('${pid}')">${icon("trash",14)}Post Delete Karo (Admin)</button>`:""}
       <div class="post-time">${fmtDate(p.createdAt)}</div>
     </div>`;
   });
   return html;
 }
 
-// ── SEARCH ────────────────────────────────────────────────────────────
+// ── SEARCH (accounts + posts + video suggestions) ─────────────────────
+function postMatches(p,ql){
+  if(!ql)return true;
+  const u=getUser(p.uid);
+  return (p.caption||"").toLowerCase().includes(ql)||(p.location||"").toLowerCase().includes(ql)||(u.username||"").toLowerCase().includes(ql)||(u.name||"").toLowerCase().includes(ql);
+}
+const newest=(a,b)=>toMs(b.createdAt)-toMs(a.createdAt);
+
+// Search bar ke neeche videos: khali search = "Suggested videos", likhne par = matching "Videos"
+function videoStripHTML(q){
+  const ql=q.trim().toLowerCase();
+  let vids=visiblePosts().filter(p=>p.mediaType==="video"&&p.uid!==cu.uid&&postMatches(p,ql));
+  vids.sort(ql?newest:((a,b)=>((b.likes||[]).length-(a.likes||[]).length)||newest(a,b)));
+  vids=vids.slice(0,12);
+  if(!vids.length)return "";
+  return `<div class="sug-title">${ql?"Videos":"Suggested videos"}</div>
+    <div class="sug-row">${vids.map(p=>`<div class="sug-vid" onclick="openLB('${encAttr(p.mediaUrl)}','video')">
+      <video src="${esc(p.mediaUrl)}#t=0.1" muted playsinline preload="metadata"></video>
+      <div class="sug-play">${icon("play",16,"fill")}</div>
+      <div class="sug-likes">${icon("heart",11,"fill")} ${(p.likes||[]).length}</div>
+    </div>`).join("")}</div>`;
+}
+function searchRows(q){
+  const ql=(q||"").trim().toLowerCase().replace(/^@/,"");
+  const filtered=allUsers.filter(u=>u.id!==cu.uid&&u.username&&(!ql||(u.username||"").toLowerCase().includes(ql)||(u.name||"").toLowerCase().includes(ql)));
+  if(!filtered.length)return `<div class="empty-state"><div class="e-icon">${icon("users",48)}</div><div class="e-text">Koi account nahi mila!</div></div>`;
+  return filtered.map(u=>`<div class="people-item" onclick="goProfile('${jid(u.id)}')">
+      ${avEl(u)}
+      <div style="flex:1;min-width:0">
+        <div class="people-uname">${unameDisplay(u)}${lockMark(u)}</div>
+        <div class="people-name">${esc(u.name)}</div>
+        <div class="people-fol">${(u.followers||[]).length} supporters</div>
+      </div>
+      ${miniSupportBtn(u.id)}
+    </div>`).join("");
+}
+function postsResultsHTML(q){
+  const ql=q.trim().toLowerCase().replace(/^@/,"");
+  const list=visiblePosts().filter(p=>postMatches(p,ql)).sort(newest);
+  if(!list.length)return `<div class="empty-state"><div class="e-icon">${icon("camera",48)}</div><div class="e-text">Koi post nahi mili!</div></div>`;
+  return `<div class="posts-grid">${postsGrid(list,"")}</div>`;
+}
+function searchBodyHTML(){
+  return videoStripHTML(searchQ)+(searchTab==="accounts"?searchRows(searchQ):postsResultsHTML(searchQ));
+}
 function renderSearch(){
-  const filtered=allUsers.filter(u=>u.id!==cu.uid&&(!searchQ||(u.username||"").includes(searchQ.toLowerCase())||(u.name||"").toLowerCase().includes(searchQ.toLowerCase())));
-  // Fix: input ke baad focus mat hatao - sirf results update karo
-  let html=`<div class="search-bar">
-    <input class="search-input" id="searchInp" placeholder="🔍 @username se search karo..." 
-      value="${searchQ}" 
+  return `<div class="search-bar">
+    <input class="search-input" id="searchInp" placeholder="Accounts ya posts search karo..."
+      value="${esc(searchQ)}"
       oninput="updateSearch(this.value)"
       onfocus="this.setSelectionRange(this.value.length,this.value.length)"
       inputmode="search"
@@ -560,124 +954,128 @@ function renderSearch(){
       spellcheck="false"
     />
   </div>
-  <div id="searchResults">`;
-  if(!filtered.length)html+=`<div class="empty-state"><div class="e-icon">👥</div><div class="e-text">Koi nahi mila!</div></div>`;
-  filtered.forEach(u=>{
-    const f=isFollowing(u.id);
-    html+=`<div class="people-item" onclick="goProfile('${u.id}')">
-      ${avEl(u)}
-      <div style="flex:1">
-        <div class="people-uname">${unameDisplay(u)}</div>
-        <div class="people-name">${u.name}</div>
-        <div class="people-fol">${(u.followers||[]).length} followers</div>
-      </div>
-      <button class="mini-follow-btn ${f?"btn-following":"btn-follow"}" onclick="event.stopPropagation();toggleFollow('${u.id}')">${f?"✓ Following":"+ Follow"}</button>
-    </div>`;
-  });
-  html+=`</div>`;
-  return html;
+  <div class="s-tabs">
+    <button class="s-tab ${searchTab==="accounts"?"on":""}" onclick="setSearchTab('accounts')">Accounts</button>
+    <button class="s-tab ${searchTab==="posts"?"on":""}" onclick="setSearchTab('posts')">Posts</button>
+  </div>
+  <div id="searchBody">${searchBodyHTML()}</div>`;
 }
-
-// Search update - sirf results update karo, keyboard band mat ho
+// Sirf neeche ka hissa update karo, keyboard band mat ho
 window.updateSearch=q=>{
   searchQ=q;
-  const resultsDiv=document.getElementById("searchResults");
-  if(!resultsDiv) return;
-  const filtered=allUsers.filter(u=>u.id!==cu.uid&&(!q||(u.username||"").includes(q.toLowerCase())||(u.name||"").toLowerCase().includes(q.toLowerCase())));
-  let html="";
-  if(!filtered.length) html=`<div class="empty-state"><div class="e-icon">👥</div><div class="e-text">Koi nahi mila!</div></div>`;
-  filtered.forEach(u=>{
-    const f=isFollowing(u.id);
-    html+=`<div class="people-item" onclick="goProfile('${u.id}')">
-      ${avEl(u)}
-      <div style="flex:1">
-        <div class="people-uname">${unameDisplay(u)}</div>
-        <div class="people-name">${u.name}</div>
-        <div class="people-fol">${(u.followers||[]).length} followers</div>
-      </div>
-      <button class="mini-follow-btn ${f?"btn-following":"btn-follow"}" onclick="event.stopPropagation();toggleFollow('${u.id}')">${f?"✓ Following":"+ Follow"}</button>
-    </div>`;
-  });
-  resultsDiv.innerHTML=html;
-  // Input focus wapas do
-  document.getElementById("searchInp")?.focus();
+  const el=document.getElementById("searchBody");
+  if(el)el.innerHTML=searchBodyHTML();
 };
+window.setSearchTab=t=>{searchTab=t==="posts"?"posts":"accounts";render();};
 
 // ── MESSAGES LIST ─────────────────────────────────────────────────────
 function renderMsgList(){
-  if(!rooms.length)return`<div class="empty-state"><div class="e-icon">💬</div><div class="e-text">Koi message nahi!<br/>Profile pe jao aur message karo.</div></div>`;
-  let html="";
-  rooms.forEach(r=>{
+  const newGroup=`<div class="chat-item new-group" onclick="openGroupModal()">
+      <div class="chat-av">${icon("users",20)}</div>
+      <div style="flex:1;min-width:0"><div class="chat-uname">Naya Group banao</div><div class="chat-prev">Doston ke saath group chat</div></div>
+    </div>`;
+  if(!rooms.length)return newGroup+`<div class="empty-state"><div class="e-icon">${icon("chat",48)}</div><div class="e-text">Koi message nahi!<br/>Profile pe jao aur message karo.</div></div>`;
+  return newGroup+rooms.map(r=>{
     const oid=r.type==="dm"?r.members?.find(m=>m!==cu.uid):null;
     const other=oid?getUser(oid):{};
-    const uname=r.type==="group"?r.name:`@${other.username||other.name||"user"}`;
-    html+=`<div class="chat-item" onclick="goRoom('${r.id}')">
-      <div class="chat-av">${r.type==="group"?"👥":other.photoURL?`<img src="${other.photoURL}"/>`:other.emoji||"👤"}</div>
-      <div style="flex:1;min-width:0"><div class="chat-uname">${uname}</div><div class="chat-prev">${other.name||r.name||""}</div></div>
+    const uname=r.type==="group"?esc(r.name):`@${esc(other.username||other.name||"user")}`;
+    return `<div class="chat-item" onclick="goRoom('${jid(r.id)}')">
+      <div class="chat-av">${r.type==="group"?icon("users",20):avInner(other,20)}</div>
+      <div style="flex:1;min-width:0"><div class="chat-uname">${uname}</div><div class="chat-prev">${r.type==="group"?`${(r.members||[]).length} members`:esc(other.name||"")}</div></div>
     </div>`;
-  });
-  return html;
+  }).join("");
 }
 
 // ── MY PROFILE ────────────────────────────────────────────────────────
+function postsGrid(list,emptyText){
+  return list.map(p=>`<div class="grid-post" onclick="openLB('${encAttr(p.mediaUrl)}','${p.mediaType==="video"?"video":"image"}')">
+      ${p.mediaType==="video"?`<video src="${esc(p.mediaUrl)}" muted></video><div class="grid-play">${icon("play",14,"fill")}</div>`:`<img src="${esc(p.mediaUrl)}" loading="lazy"/>`}
+      <div class="grid-post-ov">${icon("heart",14,"fill")} ${(p.likes||[]).length}</div>
+    </div>`).join("")||`<div style="grid-column:span 3;padding:40px;text-align:center;color:var(--t3);font-size:13px">${emptyText}</div>`;
+}
 function renderMyProfile(){
   const myPosts=posts.filter(p=>p.uid===cu.uid);
+  const reqN=(myData?.supportRequests||[]).length;
   return `
     <div style="position:relative">
       <div class="prof-cover"></div>
-      <div class="prof-av-wrap"><div class="prof-pic">${myData?.photoURL?`<img src="${myData.photoURL}"/>`:myData?.emoji||"👤"}</div></div>
+      <div class="prof-av-wrap"><div class="prof-pic">${avInner(myData,34)}</div></div>
     </div>
     <div class="prof-body">
       <div class="prof-name-row">
-        <div class="prof-name">${myData?.name||"User"}</div>
+        <div class="prof-name">${esc(myData?.name||"User")}</div>
       </div>
-      <div class="prof-uname-tag">@${myData?.username||"username"}</div>
-      ${myData?.bio?`<div class="prof-bio">${myData.bio}</div>`:""}
+      <div class="prof-uname-tag">@${esc(myData?.username||"username")}${lockMark(myData)}</div>
+      ${myData?.bio?`<div class="prof-bio">${esc(myData.bio)}</div>`:""}
       <div class="prof-stats">
         <div class="stat-item"><span class="stat-num">${myPosts.length}</span><span class="stat-lbl">Posts</span></div>
-        <div class="stat-item" onclick="openUserList('${cu.uid}','followers')"><span class="stat-num">${(myData?.followers||[]).length}</span><span class="stat-lbl">Followers</span></div>
-        <div class="stat-item" onclick="openUserList('${cu.uid}','following')"><span class="stat-num">${(myData?.following||[]).length}</span><span class="stat-lbl">Following</span></div>
+        <div class="stat-item" onclick="openUserList('${jid(cu.uid)}','followers')"><span class="stat-num">${(myData?.followers||[]).length}</span><span class="stat-lbl">Supporters</span></div>
+        <div class="stat-item" onclick="openUserList('${jid(cu.uid)}','following')"><span class="stat-num">${(myData?.following||[]).length}</span><span class="stat-lbl">Supporting</span></div>
       </div>
       <div class="prof-btns">
-        <button class="prof-btn" onclick="showEditProf()">✏️ Edit Profile</button>
-        <button class="prof-btn" onclick="goNewPost()">➕ Post Karo</button>
+        <button class="prof-btn" onclick="showEditProf()">${icon("edit",15)}Edit Profile</button>
+        <button class="prof-btn" onclick="goNewPost()">${icon("plus",16)}Post Karo</button>
       </div>
+      ${(myData?.isPrivate||reqN)?`<div class="req-row" onclick="openRequests()">${icon("users",18)}<span>Support Requests</span>${reqN?`<b class="badge">${reqN}</b>`:""}${icon("chevR",18)}</div>`:""}
     </div>
     ${isAdmin()?renderAdminPanel():""}
-    <div class="posts-grid">
-      ${myPosts.map(p=>`<div class="grid-post" onclick="openLB('${encodeURIComponent(p.mediaUrl)}')">
-        ${p.mediaType==="video"?`<video src="${p.mediaUrl}" muted></video>`:`<img src="${p.mediaUrl}" loading="lazy"/>`}
-        <div class="grid-post-ov">❤️ ${(p.likes||[]).length}</div>
-      </div>`).join("")||`<div style="grid-column:span 3;padding:40px;text-align:center;color:var(--t3);font-size:13px">Koi post nahi abhi</div>`}
-    </div>`;
+    <div class="posts-grid">${postsGrid(myPosts,"Koi post nahi abhi")}</div>`;
 }
 
 // ── ADMIN PANEL ────────────────────────────────────────────────────────
-function renderAdminPanel(){
-  const others=allUsers.filter(u=>u.id!==cu.uid&&(!adminSearchQ||(u.username||"").includes(adminSearchQ.toLowerCase())));
-  return `<div class="admin-panel">
-    <h4>👑 Admin Controls — Sirf Tumhare Liye</h4>
-    <input class="admin-search" placeholder="Username se user dhundho..." value="${adminSearchQ}" oninput="updateAdminSearch(this.value)"/>
-    ${others.slice(0,10).map(u=>`
+function adminListHTML(){
+  const q=adminSearchQ.toLowerCase();
+  const others=allUsers.filter(u=>u.id!==cu.uid&&(!q||(u.username||"").includes(q)));
+  return others.slice(0,10).map(u=>`
       <div class="admin-user-item">
         ${avEl(u,"32px")}
-        <span style="flex:1;font-size:13px;color:var(--t);font-weight:700">@${u.username||u.name}</span>
-        <button class="tick-btn ${u.blueTick?"rem":"add"}" onclick="toggleBlueTick('${u.id}',${u.blueTick||false})">
-          ${u.blueTick?"✓ Tick Hatao":"✓ Blue Tick Do"}
-        </button>
-      </div>`).join("")}
+        <span style="flex:1;font-size:13px;color:var(--t);font-weight:700">@${esc(u.username||u.name)}</span>
+        <button class="tick-btn ${u.blueTick?"rem":"add"}" onclick="toggleBlueTick('${jid(u.id)}',${u.blueTick?"true":"false"})">${u.blueTick?"Tick Hatao":"Blue Tick Do"}</button>
+      </div>`).join("");
+}
+function renderAdminPanel(){
+  const crownOn=myData?.showCrown!==false;
+  return `<div class="admin-panel">
+    <h4>Admin Controls — Sirf Tumhare Liye</h4>
+    <div class="admin-me-prev">${unameDisplay(myData)}</div>
+    <div class="switch-row"><div class="sw-t"><b>Crown</b><span>Naam ke saath crown dikhao</span></div><button class="switch ${crownOn?"on":""}" onclick="toggleMyCrown()" aria-label="Crown on off"></button></div>
+    <div class="switch-row"><div class="sw-t"><b>Blue tick</b><span>Apne naam par blue tick lagao</span></div><button class="switch ${myData?.blueTick?"on":""}" onclick="toggleMyTick()" aria-label="Blue tick on off"></button></div>
+    <div class="req-row" onclick="openHelpAdmin()">${icon("help",18)}<span>Help Requests</span>${icon("chevR",18)}</div>
+    <input class="admin-search" placeholder="Username se user dhundho..." value="${esc(adminSearchQ)}" oninput="updateAdminSearch(this.value)"/>
+    <div id="adminList">${adminListHTML()}</div>
   </div>`;
 }
-window.updateAdminSearch=q=>{adminSearchQ=q;if(document.getElementById("mainScreen"))document.getElementById("mainScreen").innerHTML=renderMyProfile();};
+// Sirf list update karo, search box ka focus na jaye
+window.updateAdminSearch=q=>{adminSearchQ=q;const el=document.getElementById("adminList");if(el)el.innerHTML=adminListHTML();};
 
+async function refreshUsers(){
+  const snap=await getDocs(collection(db,"users"));
+  allUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
+  myData=allUsers.find(u=>u.id===cu.uid);
+  lastUserSig=userSig();
+}
+
+// Admin apne liye crown on/off aur blue tick
+window.toggleMyCrown=async()=>{
+  if(!isAdmin())return;
+  try{
+    await updateDoc(doc(db,"users",cu.uid),{showCrown:myData.showCrown===false});
+    await refreshUsers();render();
+  }catch(e){showToast("Nahi ho paya, dobara try karo");}
+};
+window.toggleMyTick=async()=>{
+  if(!isAdmin())return;
+  try{
+    await updateDoc(doc(db,"users",cu.uid),{blueTick:!myData.blueTick});
+    await refreshUsers();render();
+  }catch(e){showToast("Nahi ho paya, dobara try karo");}
+};
 window.toggleBlueTick=async(uid,hasTick)=>{
   if(!isAdmin()){alert("Sirf admin yeh kar sakta hai!");return;}
   await updateDoc(doc(db,"users",uid),{blueTick:!hasTick});
-  const snap=await getDocs(collection(db,"users"));
-  allUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
-  if(document.getElementById("mainScreen"))document.getElementById("mainScreen").innerHTML=renderMyProfile();
+  await refreshUsers();
+  render();
 };
-
 window.adminDelPost=async postId=>{
   if(!isAdmin()){alert("Sirf admin yeh kar sakta hai!");return;}
   if(!confirm("Yeh post delete karna chahte ho?"))return;
@@ -689,43 +1087,46 @@ window.adminDelPost=async postId=>{
 // ── USER PROFILE ──────────────────────────────────────────────────────
 function renderUserProfile(uid){
   const u=getUser(uid);
-  const f=isFollowing(uid);
+  const sId=jid(uid);
+  const canSee=canSeeUser(uid);
   const uPosts=posts.filter(p=>p.uid===uid);
+  const listClick=type=>canSee?`onclick="openUserList('${sId}','${type}')"`:"";
   root.innerHTML=`
     <div class="app">
       <div class="topbar">
-        <button class="back-icon-btn" onclick="handleBack()">←</button>
-        <h2>${u.username===ADMIN_USERNAME?"👑 ":""}@${u.username||u.name}</h2>
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <h2>${hasCrown(u)?"👑 ":""}@${esc(u.username||u.name)}</h2>
       </div>
-      <div class="screen">
+      <div class="screen" data-sc="profile:${sId}">
         <div style="position:relative">
           <div class="prof-cover"></div>
-          <div class="prof-av-wrap"><div class="prof-pic">${u.photoURL?`<img src="${u.photoURL}"/>`:u.emoji||"👤"}</div></div>
+          <div class="prof-av-wrap"><div class="prof-pic">${avInner(u,34)}</div></div>
         </div>
         <div class="prof-body">
           <div class="prof-name-row">
-            <div class="prof-name">${u.name}</div>
+            <div class="prof-name">${esc(u.name)}</div>
           </div>
-          <div class="prof-uname-tag">@${u.username||u.name}</div>
-          ${u.bio?`<div class="prof-bio">${u.bio}</div>`:""}
+          <div class="prof-uname-tag">@${esc(u.username||u.name)}${lockMark(u)}</div>
+          ${u.bio?`<div class="prof-bio">${esc(u.bio)}</div>`:""}
           <div class="prof-stats">
             <div class="stat-item"><span class="stat-num">${uPosts.length}</span><span class="stat-lbl">Posts</span></div>
-            <div class="stat-item" onclick="openUserList('${uid}','followers')"><span class="stat-num">${(u.followers||[]).length}</span><span class="stat-lbl">Followers</span></div>
-            <div class="stat-item" onclick="openUserList('${uid}','following')"><span class="stat-num">${(u.following||[]).length}</span><span class="stat-lbl">Following</span></div>
+            <div class="stat-item" ${listClick("followers")}><span class="stat-num">${(u.followers||[]).length}</span><span class="stat-lbl">Supporters</span></div>
+            <div class="stat-item" ${listClick("following")}><span class="stat-num">${(u.following||[]).length}</span><span class="stat-lbl">Supporting</span></div>
           </div>
           <div class="prof-btns">
-            <button class="prof-btn ${f?"":"follow-btn-p"}" onclick="toggleFollow('${uid}')">${f?"✓ Following":"+ Follow"}</button>
-            <button class="prof-btn" onclick="startDM('${uid}')">💬 Message</button>
+            <button class="prof-btn ${supportState(uid)==="none"?"follow-btn-p":""}" onclick="toggleFollow('${sId}')">${supportLabel(uid)}</button>
+            <button class="prof-btn" onclick="startDM('${sId}')">${icon("chat",16)}Message</button>
           </div>
         </div>
-        <div class="posts-grid">
-          ${uPosts.map(p=>`<div class="grid-post" onclick="openLB('${encodeURIComponent(p.mediaUrl)}')">${p.mediaType==="video"?`<video src="${p.mediaUrl}" muted></video>`:`<img src="${p.mediaUrl}" loading="lazy"/>`}<div class="grid-post-ov">❤️ ${(p.likes||[]).length}</div></div>`).join("")||`<div style="grid-column:span 3;padding:40px;text-align:center;color:var(--t3);font-size:13px">Koi post nahi</div>`}
-        </div>
-        ${isAdmin()?`<div class="admin-panel" style="margin:12px 14px"><h4>👑 Admin: Is User ke Liye</h4>
-          <button class="tick-btn ${u.blueTick?"rem":"add"}" onclick="toggleBlueTick('${uid}',${u.blueTick||false})" style="width:100%;padding:10px;border-radius:10px">${u.blueTick?"✓ Blue Tick Hatao":"✓ Blue Tick Do"}</button>
+        ${canSee
+          ?`<div class="posts-grid">${postsGrid(uPosts,"Koi post nahi")}</div>`
+          :`<div class="private-box">${icon("lock",38)}<b>Ye account private hai</b><span>Posts aur stories dekhne ke liye Support karo</span></div>`}
+        ${isAdmin()?`<div class="admin-panel"><h4>Admin: Is User ke Liye</h4>
+          <button class="tick-btn ${u.blueTick?"rem":"add"}" onclick="toggleBlueTick('${sId}',${u.blueTick?"true":"false"})" style="width:100%;padding:10px;border-radius:10px">${u.blueTick?"Blue Tick Hatao":"Blue Tick Do"}</button>
         </div>`:""}
       </div>
     </div>`;
+  restoreScroll();
 }
 
 window.goProfile=uid=>{
@@ -733,9 +1134,13 @@ window.goProfile=uid=>{
   pushScreen("userProfile",uid);
 };
 
-// ── FOLLOWERS / FOLLOWING LIST ────────────────────────────────────────
-window.openUserList=(uid,type)=>{showUserList={uid,type};render();};
-
+// ── SUPPORTERS / SUPPORTING LIST ──────────────────────────────────────
+window.openUserList=(uid,type)=>{
+  if(!canSeeUser(uid)){showToast("Ye account private hai");return;}
+  showUserList={uid,type};
+  delete scrollMem[`list:${jid(uid)}:${type}`];
+  render();
+};
 function renderUserList(){
   const {uid,type}=showUserList;
   const u=getUser(uid);
@@ -744,151 +1149,587 @@ function renderUserList(){
   root.innerHTML=`
     <div class="user-list-screen">
       <div class="user-list-hdr">
-        <button class="back-icon-btn" onclick="closeUserList()">←</button>
-        <h3>${type==="followers"?"Followers":"Following"} (${users.length})</h3>
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <h3>${type==="followers"?"Supporters":"Supporting"} (${users.length})</h3>
         <div style="width:34px"></div>
       </div>
-      <div class="screen">
-        ${users.length?users.map(u=>`
-          <div class="people-item" onclick="closeUserList();goProfile('${u.id}')">
-            ${avEl(u)}
-            <div style="flex:1">
-              <div class="people-uname">${unameDisplay(u)}</div>
-              <div class="people-name">${u.name}</div>
+      <div class="screen" data-sc="list:${jid(uid)}:${type}">
+        ${users.length?users.map(x=>`
+          <div class="people-item" onclick="closeUserList();goProfile('${jid(x.id)}')">
+            ${avEl(x)}
+            <div style="flex:1;min-width:0">
+              <div class="people-uname">${unameDisplay(x)}${lockMark(x)}</div>
+              <div class="people-name">${esc(x.name)}</div>
             </div>
-            ${u.id!==cu.uid?`<button class="mini-follow-btn ${isFollowing(u.id)?"btn-following":"btn-follow"}" onclick="event.stopPropagation();toggleFollow('${u.id}')">${isFollowing(u.id)?"✓ Following":"+ Follow"}</button>`:""}
-          </div>`).join(""):`<div class="empty-state"><div class="e-icon">👥</div><div class="e-text">Koi nahi abhi</div></div>`}
+            ${x.id!==cu.uid?miniSupportBtn(x.id):""}
+          </div>`).join(""):`<div class="empty-state"><div class="e-icon">${icon("users",48)}</div><div class="e-text">Koi nahi abhi</div></div>`}
       </div>
     </div>`;
+  restoreScroll();
 }
 window.closeUserList=()=>{showUserList=null;render();};
 
-// ── FOLLOW ────────────────────────────────────────────────────────────
+// ── SUPPORT (pehle Follow) + private account requests ─────────────────
+// Database ke field naam (followers / following) wahi hain — purana data safe rahega
 window.toggleFollow=async uid=>{
-  const f=isFollowing(uid);
-  if(f){
-    await updateDoc(doc(db,"users",cu.uid),{following:arrayRemove(uid)});
-    await updateDoc(doc(db,"users",uid),{followers:arrayRemove(cu.uid)});
-    myData.following=(myData.following||[]).filter(x=>x!==uid);
-  }else{
-    await updateDoc(doc(db,"users",cu.uid),{following:arrayUnion(uid)});
-    await updateDoc(doc(db,"users",uid),{followers:arrayUnion(cu.uid)});
-    if(!myData.following)myData.following=[];
-    myData.following.push(uid);
-  }
-  const snap=await getDocs(collection(db,"users"));
-  allUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
-  myData=allUsers.find(u=>u.id===cu.uid);
-  if(currentScreen.screen==="userProfile") renderUserProfile(currentScreen.data);
-  else render();
+  const st=supportState(uid);
+  try{
+    if(st==="supporting"){
+      await updateDoc(doc(db,"users",cu.uid),{following:arrayRemove(uid)});
+      await updateDoc(doc(db,"users",uid),{followers:arrayRemove(cu.uid)});
+    }else if(st==="requested"){
+      await updateDoc(doc(db,"users",uid),{supportRequests:arrayRemove(cu.uid)});
+      showToast("Request wapas le li");
+    }else if(getUser(uid).isPrivate){
+      await updateDoc(doc(db,"users",uid),{supportRequests:arrayUnion(cu.uid)});
+      showToast("Request bhej di — accept hone par dikhega");
+    }else{
+      await updateDoc(doc(db,"users",cu.uid),{following:arrayUnion(uid)});
+      await updateDoc(doc(db,"users",uid),{followers:arrayUnion(cu.uid)});
+    }
+    await refreshUsers();
+    render();
+  }catch(e){showToast("Kuch gadbad ho gayi, dobara try karo");}
 };
 
-// ── LIKE ──────────────────────────────────────────────────────────────
+window.openRequests=()=>{showRequests=true;delete scrollMem["requests"];render();};
+window.closeRequests=()=>{showRequests=false;render();};
+function renderRequests(){
+  const users=(myData?.supportRequests||[]).map(id=>getUser(id)).filter(x=>x.id);
+  root.innerHTML=`
+    <div class="user-list-screen">
+      <div class="user-list-hdr">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <h3>Support Requests (${users.length})</h3>
+        <div style="width:34px"></div>
+      </div>
+      <div class="screen" data-sc="requests">
+        ${users.length?users.map(x=>`
+          <div class="people-item" onclick="closeRequests();goProfile('${jid(x.id)}')">
+            ${avEl(x)}
+            <div style="flex:1;min-width:0">
+              <div class="people-uname">${unameDisplay(x)}</div>
+              <div class="people-name">${esc(x.name)}</div>
+            </div>
+            <button class="mini-follow-btn btn-follow" onclick="event.stopPropagation();acceptRequest('${jid(x.id)}')">Accept</button>
+            <button class="mini-follow-btn btn-following" onclick="event.stopPropagation();declineRequest('${jid(x.id)}')">Delete</button>
+          </div>`).join(""):`<div class="empty-state"><div class="e-icon">${icon("users",48)}</div><div class="e-text">Koi request nahi</div></div>`}
+      </div>
+    </div>`;
+  restoreScroll();
+}
+window.acceptRequest=async uid=>{
+  try{
+    await updateDoc(doc(db,"users",cu.uid),{supportRequests:arrayRemove(uid),followers:arrayUnion(uid)});
+    await updateDoc(doc(db,"users",uid),{following:arrayUnion(cu.uid)});
+    await refreshUsers();render();
+    showToast("Request accept ho gayi");
+  }catch(e){showToast("Nahi ho paya, dobara try karo");}
+};
+window.declineRequest=async uid=>{
+  try{
+    await updateDoc(doc(db,"users",cu.uid),{supportRequests:arrayRemove(uid)});
+    await refreshUsers();render();
+  }catch(e){showToast("Nahi ho paya, dobara try karo");}
+};
+
+// ── LIKE / SAVE / SHARE ───────────────────────────────────────────────
 window.toggleLike=async postId=>{
   const p=posts.find(x=>x.id===postId);if(!p)return;
   const liked=(p.likes||[]).includes(cu.uid);
   if(liked)await updateDoc(doc(db,"posts",postId),{likes:arrayRemove(cu.uid)});
   else await updateDoc(doc(db,"posts",postId),{likes:arrayUnion(cu.uid)});
 };
+window.toggleSave=async postId=>{
+  const was=isSaved(postId);
+  try{
+    await updateDoc(doc(db,"users",cu.uid),{saved:was?arrayRemove(postId):arrayUnion(postId)});
+    const cur=myData.saved||[];
+    myData.saved=was?cur.filter(x=>x!==postId):[...cur,postId];
+    render();
+    showToast(was?"Save hata diya":"Save ho gaya");
+  }catch(e){showToast("Save nahi ho paya");}
+};
+window.sharePost=async postId=>{
+  const p=posts.find(x=>x.id===postId);if(!p)return;
+  try{
+    if(navigator.share){await navigator.share({title:"Sahil Social",text:p.caption||"",url:p.mediaUrl});return;}
+    await navigator.clipboard.writeText(p.mediaUrl);
+    showToast("Link copy ho gaya");
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+    showToast("Share nahi ho paya");
+  }
+};
 
-// ── COMMENTS ─────────────────────────────────────────────────────────
-window.openCmts=postId=>{showComments=postId;render();};
-function renderComments(){
-  const p=posts.find(x=>x.id===showComments)||{comments:[]};
+// ── HELP (users madad maang sakte hain) ───────────────────────────────
+const HELP_FAQ=[
+  ["Story kaise lagaun?","Home par 'Tumhari' wale circle ya + dabao, photo ya video chuno aur 'Lagao' dabao. Story 24 ghante baad apne aap gayab ho jati hai."],
+  ["Meri story kisne dekhi?","Apni story kholo aur neeche aankh wale icon par tap karo — dekhne wale aur like karne wale dikh jayenge."],
+  ["Account private kaise karu?","Profile mein Edit icon dabao aur 'Private account' on karo. Phir naye log Request bhejenge, tum Support Requests mein Accept ya Delete kar sakte ho."],
+  ["Username kaise badlu?","Profile mein Edit icon dabao aur username badlo (agar koi aur use na kar raha ho)."],
+  ["Comment pin ya reply kaise karu?","Comments kholo — kisi bhi comment par 'Reply' dabao. Apni post par 'Pin' se comment upar laga sakte ho (max 3)."],
+  ["Message ke tick ka matlab?","Ghadi = bhej raha hai, ek tick = gaya, do neele tick = samne wale ne dekh liya."],
+  ["Kisi se kaise judu?","Search mein username dhundho aur 'Support' dabao. Private account par Request jayegi."]
+];
+window.openHelp=()=>{showHelp=true;helpMine=[];delete scrollMem["help"];render();loadHelpMine();};
+function helpMineHTML(){
+  if(!helpMine.length)return `<div class="sheet-empty">Abhi koi request nahi</div>`;
+  return helpMine.map(h=>`<div class="help-card ${h.status==="resolved"?"done":""}">
+      <div class="help-card-top"><span class="chip">${esc(h.category)}</span><span class="chip ${h.status==="resolved"?"resolved":"open"}">${h.status==="resolved"?"Solve ho gaya":"Pending"}</span></div>
+      <div class="help-msg">${esc(h.message)}</div>
+      <div class="help-meta">${relTime(h.createdAt)}</div>
+    </div>`).join("");
+}
+async function loadHelpMine(){
+  try{
+    const snap=await getDocs(query(collection(db,"help_requests"),where("uid","==",cu.uid)));
+    helpMine=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newest);
+  }catch(e){helpMine=[];}
+  const el=document.getElementById("helpMine");
+  if(el)el.innerHTML=helpMineHTML();
+}
+function renderHelp(){
   root.innerHTML=`
     <div class="cmts-screen">
       <div class="cmts-hdr">
-        <button class="back-icon-btn" onclick="closeCmts()">←</button>
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <span style="flex:1;text-align:center;font-weight:900;color:var(--t)">Help</span>
+        <div style="width:34px"></div>
+      </div>
+      <div class="screen" data-sc="help">
+        <div class="help-intro">Koi dikkat hai? Pehle neeche ke jawab dekho. Na mile toh apni problem humein bhejo, hum madad karenge.</div>
+        <div class="faq">${HELP_FAQ.map(([q,a])=>`<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+        <div class="help-form">
+          <h4>Problem batao</h4>
+          <select id="helpCat"><option>Login / Account</option><option>Post / Story</option><option>Message / Chat</option><option>Kuch aur</option></select>
+          <textarea id="helpMsg" rows="4" maxlength="500" placeholder="Apni dikkat likho..."></textarea>
+          <button class="auth-btn" id="helpBtn" onclick="sendHelp()">Bhejo</button>
+        </div>
+        <div class="help-mine"><h4>Meri requests</h4><div id="helpMine">${helpMineHTML()}</div></div>
+      </div>
+    </div>`;
+  restoreScroll();
+}
+window.sendHelp=async()=>{
+  const cat=document.getElementById("helpCat")?.value||"Kuch aur";
+  const msgEl=document.getElementById("helpMsg");
+  const message=(msgEl?.value||"").trim();
+  const btn=document.getElementById("helpBtn");
+  if(message.length<10){showToast("Apni dikkat thodi detail mein likho (10+ akshar)");return;}
+  if(btn){btn.disabled=true;btn.textContent="Bhej rahe hain...";}
+  try{
+    await addDoc(collection(db,"help_requests"),{uid:cu.uid,username:myData?.username||"",name:myData?.name||"",email:cu.email||myData?.email||"",category:cat,message,status:"open",createdAt:serverTimestamp()});
+    if(msgEl)msgEl.value="";
+    showToast("Request bhej di — jaldi madad milegi");
+    await loadHelpMine();
+  }catch(e){showToast("Request nahi gayi, dobara try karo");}
+  if(btn){btn.disabled=false;btn.textContent="Bhejo";}
+};
+
+// Admin: aayi hui help requests
+window.openHelpAdmin=()=>{
+  if(!isAdmin())return;
+  showHelpAdmin=true;helpAll=[];delete scrollMem["helpAdmin"];
+  render();loadHelpAll();
+};
+function helpAdminHTML(){
+  if(!helpAll.length)return `<div class="sheet-empty">Koi help request nahi</div>`;
+  return helpAll.map(h=>{
+    const done=h.status==="resolved";
+    return `<div class="help-card ${done?"done":""}">
+      <div class="help-card-top"><b>@${esc(h.username||h.name||"user")}</b><span class="chip">${esc(h.category)}</span><span class="chip ${done?"resolved":"open"}">${done?"Solve":"Open"}</span></div>
+      <div class="help-msg">${esc(h.message)}</div>
+      <div class="help-meta">${esc(h.email||"")} • ${relTime(h.createdAt)}</div>
+      <div class="help-acts">
+        <button onclick="helpMessageUser('${jid(h.uid)}')">Message karo</button>
+        <button onclick="resolveHelp('${jid(h.id)}',${done?"false":"true"})">${done?"Dobara kholo":"Solve ho gaya"}</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+async function loadHelpAll(){
+  try{
+    const snap=await getDocs(collection(db,"help_requests"));
+    helpAll=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((a.status==="resolved")-(b.status==="resolved"))||newest(a,b));
+  }catch(e){helpAll=[];showToast("Requests load nahi hui");}
+  const el=document.getElementById("helpAdminList");
+  if(el)el.innerHTML=helpAdminHTML();
+}
+function renderHelpAdmin(){
+  root.innerHTML=`
+    <div class="user-list-screen">
+      <div class="user-list-hdr">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <h3>Help Requests</h3>
+        <div style="width:34px"></div>
+      </div>
+      <div class="screen" data-sc="helpAdmin"><div style="padding:12px 14px" id="helpAdminList">${helpAdminHTML()}</div></div>
+    </div>`;
+  restoreScroll();
+}
+window.resolveHelp=async(id,done)=>{
+  try{await updateDoc(doc(db,"help_requests",id),{status:done?"resolved":"open"});}
+  catch(e){showToast("Nahi ho paya, dobara try karo");return;}
+  const h=helpAll.find(x=>x.id===id);
+  if(h)h.status=done?"resolved":"open";
+  helpAll.sort((a,b)=>((a.status==="resolved")-(b.status==="resolved"))||newest(a,b));
+  const el=document.getElementById("helpAdminList");
+  if(el)el.innerHTML=helpAdminHTML();
+};
+window.helpMessageUser=uid=>{showHelpAdmin=false;startDM(uid);};
+
+// ── COMMENTS (pin, reply, like) ───────────────────────────────────────
+const cmtId=c=>String(c.id||`${c.uid}_${c.ts}`).replace(/[^\w.:-]/g,"_");   // purane comments ki bhi id ban jati hai
+const newCid=()=>"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const normComments=list=>(list||[]).map(c=>({...c,id:cmtId(c),likes:Array.isArray(c.likes)?c.likes:[],replyTo:c.replyTo?String(c.replyTo).replace(/[^\w.:-]/g,"_"):null,pinned:!!c.pinned}));
+const canPin=p=>!!p&&(p.uid===cu.uid||isAdmin());
+const replyBarInner=()=>replyingTo?`<span>@${esc(replyingTo.uname)} ko reply</span><button onclick="cancelReply()" aria-label="Cancel">${icon("x",16)}</button>`:"";
+
+function cmtRowHTML(c,p,isReply){
+  const u=getUser(c.uid);
+  const liked=c.likes.includes(cu.uid);
+  return `<div class="cmt-item${isReply?" reply":""}">
+    <div class="cmt-av">${avInner(u,16)}</div>
+    <div class="cmt-main">
+      <div class="cmt-uname">${unameDisplay(u)}<span class="cmt-time">${relTime(c.ts)}</span>${c.pinned?`<span class="cmt-pin">${icon("pushpin",11)}Pinned</span>`:""}</div>
+      <div class="cmt-text">${esc(c.text)}</div>
+      <div class="cmt-acts">
+        ${c.likes.length?`<span>${c.likes.length} ${c.likes.length===1?"like":"likes"}</span>`:""}
+        <button onclick="startReply('${c.id}')">Reply</button>
+        ${canPin(p)&&!isReply?`<button onclick="togglePin('${c.id}')">${c.pinned?"Unpin":"Pin"}</button>`:""}
+      </div>
+    </div>
+    <button class="cmt-like${liked?" on":""}" onclick="toggleCmtLike('${c.id}')" aria-label="Comment like">${icon("heart",17,liked?"fill":"")}</button>
+  </div>`;
+}
+function cmtListHTML(){
+  const p=posts.find(x=>x.id===showComments);
+  const list=normComments(p?.comments);
+  if(!list.length)return `<div class="empty-state"><div class="e-icon">${icon("chat",48)}</div><div class="e-text">Pehle comment karo!</div></div>`;
+  const tops=list.filter(c=>!c.replyTo||!list.some(x=>x.id===c.replyTo));
+  const order=[...tops.filter(c=>c.pinned),...tops.filter(c=>!c.pinned)];   // pin kiye hue sabse upar
+  return order.map(c=>{
+    const reps=list.filter(r=>r.replyTo===c.id);
+    const open=expandedReplies.has(c.id);
+    return cmtRowHTML(c,p,false)
+      +(reps.length?`<button class="cmt-more" onclick="toggleReplies('${c.id}')">${open?"Replies chhupao":`${reps.length} ${reps.length===1?"reply":"replies"} dekho`}</button>`:"")
+      +(open?reps.map(r=>cmtRowHTML(r,p,true)).join(""):"");
+  }).join("");
+}
+function updateCmtList(){const el=document.getElementById("cmtList");if(el)el.innerHTML=cmtListHTML();}
+window.openCmts=postId=>{showComments=postId;replyingTo=null;delete scrollMem["cmts:"+jid(postId)];render();};
+function renderComments(){
+  root.innerHTML=`
+    <div class="cmts-screen">
+      <div class="cmts-hdr">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
         <span style="flex:1;text-align:center;font-weight:900;color:var(--t)">Comments</span>
         <div style="width:34px"></div>
       </div>
-      <div class="screen">
-        ${(p.comments||[]).map(c=>{
-          const u=getUser(c.uid);
-          return `<div class="cmt-item">
-            <div class="cmt-av">${u.photoURL?`<img src="${u.photoURL}"/>`:u.emoji||"👤"}</div>
-            <div><div class="cmt-uname">${unameDisplay(u)}</div><div class="cmt-text">${c.text}</div><div class="cmt-time">${fmtDate(c.ts)}</div></div>
-          </div>`;
-        }).join("")||`<div class="empty-state"><div class="e-icon">💬</div><div class="e-text">Pehle comment karo!</div></div>`}
-      </div>
+      <div class="screen" id="cmtList" data-sc="cmts:${jid(showComments)}">${cmtListHTML()}</div>
+      <div id="cmtReplyBar" class="cmt-reply-bar" style="display:${replyingTo?"flex":"none"}">${replyBarInner()}</div>
       <div class="cmt-input-area">
-        <input class="cmt-input" id="cmtInp" placeholder="Comment likho..." onkeydown="if(event.key==='Enter')addComment('${showComments}')"/>
-        <button class="cmt-send" onclick="addComment('${showComments}')">Post</button>
+        <input class="cmt-input" id="cmtInp" placeholder="Comment likho..." onkeydown="if(event.key==='Enter')addComment('${jid(showComments)}')"/>
+        <button class="cmt-send" onclick="addComment('${jid(showComments)}')">Post</button>
       </div>
     </div>`;
+  restoreScroll();
 }
-window.closeCmts=()=>{showComments=null;render();};
+window.closeCmts=()=>{showComments=null;replyingTo=null;render();};
+
+// Comment par badlav (like / pin) — pehle turant screen par, phir database mein (transaction se, taaki koi comment na khoye)
+async function mutateComments(postId,fn){
+  const idx=posts.findIndex(p=>p.id===postId);
+  if(idx>=0){posts[idx]={...posts[idx],comments:fn(normComments(posts[idx].comments))};updateCmtList();}
+  try{
+    await runTransaction(db,async tx=>{
+      const ref=doc(db,"posts",postId);
+      const snap=await tx.get(ref);
+      tx.update(ref,{comments:fn(normComments(snap.data().comments))});
+    });
+  }catch(e){showToast("Nahi ho paya, dobara try karo");}
+}
+window.toggleCmtLike=cid=>mutateComments(showComments,list=>list.map(c=>c.id!==cid?c:{
+  ...c,likes:c.likes.includes(cu.uid)?c.likes.filter(x=>x!==cu.uid):[...c.likes,cu.uid]
+}));
+window.togglePin=cid=>{
+  const p=posts.find(x=>x.id===showComments);
+  if(!canPin(p))return;
+  const list=normComments(p.comments);
+  const c=list.find(x=>x.id===cid);if(!c)return;
+  if(!c.pinned&&list.filter(x=>x.pinned&&!x.replyTo).length>=3){showToast("Sirf 3 comment pin ho sakte hain");return;}
+  mutateComments(showComments,l=>l.map(x=>x.id===cid?{...x,pinned:!x.pinned}:x));
+  showToast(c.pinned?"Unpin ho gaya":"Pin ho gaya");
+};
+window.toggleReplies=cid=>{
+  if(expandedReplies.has(cid))expandedReplies.delete(cid);else expandedReplies.add(cid);
+  updateCmtList();
+};
+window.startReply=cid=>{
+  const p=posts.find(x=>x.id===showComments);
+  const list=normComments(p?.comments);
+  const c=list.find(x=>x.id===cid);if(!c)return;
+  const parent=c.replyTo&&list.some(x=>x.id===c.replyTo)?c.replyTo:c.id;   // reply ke andar reply bhi usi comment ke neeche
+  const u=getUser(c.uid);
+  replyingTo={id:parent,uname:u.username||u.name||"user"};
+  expandedReplies.add(parent);
+  updateCmtList();
+  const bar=document.getElementById("cmtReplyBar");
+  if(bar){bar.style.display="flex";bar.innerHTML=replyBarInner();}
+  const inp=document.getElementById("cmtInp");
+  if(inp){inp.value=`@${replyingTo.uname} `;inp.focus();}
+};
+window.cancelReply=()=>{
+  replyingTo=null;
+  const bar=document.getElementById("cmtReplyBar");
+  if(bar){bar.style.display="none";bar.innerHTML="";}
+};
 window.addComment=async postId=>{
   const inp=document.getElementById("cmtInp");
-  const text=inp?.value.trim();if(!text)return;inp.value="";
-  const cmt={uid:cu.uid,text,ts:new Date().toISOString()};
-  await updateDoc(doc(db,"posts",postId),{comments:arrayUnion(cmt)});
-  const snap=await getDoc(doc(db,"posts",postId));
+  const text=(inp?.value||"").trim();if(!text)return;
+  inp.value="";
+  const isReply=!!replyingTo;
+  const cmt={id:newCid(),uid:cu.uid,text,ts:new Date().toISOString(),likes:[],replyTo:replyingTo?replyingTo.id:null,pinned:false};
+  if(isReply){expandedReplies.add(replyingTo.id);window.cancelReply();}
   const idx=posts.findIndex(p=>p.id===postId);
-  if(idx>=0)posts[idx]={...posts[idx],...snap.data()};
-  renderComments();
+  if(idx>=0)posts[idx]={...posts[idx],comments:[...(posts[idx].comments||[]),cmt]};
+  updateCmtList();
+  const l=document.getElementById("cmtList");if(l&&!isReply)l.scrollTop=l.scrollHeight;
+  try{await updateDoc(doc(db,"posts",postId),{comments:arrayUnion(cmt)});}
+  catch(e){showToast("Comment nahi gaya, dobara try karo");}
 };
 
-// ── STORY ─────────────────────────────────────────────────────────────
-window.viewStory=uid=>{storyViewing=uid;render();};
+// ── STORY: viewer (asli stories, dekhne wale + likes) ─────────────────
+function stopStory(){clearTimeout(storyTimer);storyTimer=null;}
+const currentStory=()=>storyViewing?(storiesOf(storyViewing.uid)[storyViewing.idx]||null):null;
+
+// Dusre ki story dekhi — database mein "dekha" likh do (owner ko list dikhegi)
+function markViewed(s){
+  if(!s||s.uid===cu.uid||s.viewers.includes(cu.uid)||viewedSent.has(s.id))return;
+  viewedSent.add(s.id);
+  updateDoc(doc(db,"stories",s.id),{viewers:arrayUnion(cu.uid)}).catch(e=>console.warn("Story view save nahi hua (Firestore rules check karo):",e));
+}
+
+window.viewStory=uid=>{
+  const list=storiesOf(uid);
+  if(!list.length)return;
+  storyQueue=trayUids();
+  const first=list.findIndex(s=>!seenStories.has(s.id));
+  storyViewing={uid,idx:first<0?0:first};
+  render();
+};
+
 function renderStoryViewer(){
-  const u=getUser(storyViewing);
+  stopStory();
+  const token=++storyToken;
+  storyStartedAt=0;storyDur=0;storyRemaining=0;storySheet=false;
+  const uid=storyViewing.uid;
+  const list=storiesOf(uid);
+  if(!list.length){storyViewing=null;render();return;}
+  const idx=Math.max(0,Math.min(storyViewing.idx,list.length-1));
+  storyViewing.idx=idx;
+  const s=list[idx], u=getUser(uid);
+  const mine=uid===cu.uid;
+  markSeen(s.id);
+  markViewed(s);
+  const liked=s.likes.includes(cu.uid);
+  const media=s.mediaType==="video"
+    ?`<video src="${esc(s.mediaUrl)}" playsinline autoplay onloadedmetadata="storyVideoReady(this,${token})" onended="storyNext(${token})" onerror="storyNext(${token})"></video>`
+    :`<img src="${esc(s.mediaUrl)}" onload="startStory(${STORY_IMG_MS},${token})" onerror="storyNext(${token})"/>`;
+  const foot=mine
+    ?`<div class="story-foot">
+        <button class="story-stat" onclick="openStoryViewers()" aria-label="Kisne dekha">${icon("eye",22)}<span id="stViews">${s.viewers.length}</span></button>
+        <button class="story-stat" onclick="openStoryViewers()" aria-label="Kisne like kiya">${icon("heart",22)}<span id="stLikes">${s.likes.length}</span></button>
+      </div>`
+    :`<div class="story-foot end">
+        <button class="story-like ${liked?"on":""}" id="storyLikeBtn" onclick="likeStory()" aria-label="Story like karo">${icon("heart",30,liked?"fill":"")}</button>
+      </div>`;
   root.innerHTML=`
     <div class="story-viewer">
-      <div class="story-bar"><div class="story-seg done"></div><div class="story-seg"></div></div>
+      <div class="story-bar">${list.map((_,i)=>`<div class="story-seg ${i<idx?"done":""}">${i===idx?`<i class="story-fill"></i>`:""}</div>`).join("")}</div>
       <div class="story-top">
-        <div class="story-av-sm">${u.photoURL?`<img src="${u.photoURL}" style="width:100%;height:100%;object-fit:cover"/>`:u.emoji||"👤"}</div>
-        <div><div class="story-uname-t">@${u.username||u.name}</div><div class="story-time-t">Aaj</div></div>
-        <button class="story-close" onclick="closeStory()">✕</button>
+        <div class="story-av-sm">${avInner(u,18)}</div>
+        <div><div class="story-uname-t">@${esc(u.username||u.name||"user")}</div><div class="story-time-t">${timeAgo(s.ts)}</div></div>
+        <button class="story-close" onclick="closeStory()" aria-label="Band karo">${icon("x",26)}</button>
       </div>
-      <div class="story-body" style="background:linear-gradient(135deg,var(--a),var(--a2));font-size:100px;display:flex;align-items:center;justify-content:center">
-        ${u.emoji||"👤"}
+      <div class="story-body">
+        ${media}
+        <div class="story-tap prev" onclick="storyPrev()"></div>
+        <div class="story-tap next" onclick="storyNext()"></div>
+        ${foot}
       </div>
+      <div id="storySheet"></div>
     </div>`;
 }
-window.closeStory=()=>{storyViewing=null;render();};
+window.startStory=(ms,token)=>{
+  if(!storyViewing||token!==storyToken)return;
+  clearTimeout(storyTimer);
+  storyDur=ms;storyRemaining=ms;storyStartedAt=Date.now();
+  const f=document.querySelector(".story-fill");
+  if(f){f.style.animationDuration=ms+"ms";f.style.animationPlayState=storySheet?"paused":"running";}
+  if(storySheet)return; // viewers list khuli hai — band hone par chalega
+  storyTimer=setTimeout(()=>window.storyNext(),ms);
+};
+window.storyVideoReady=(v,token)=>{
+  if(!storyViewing||token!==storyToken)return;
+  if(!storySheet)v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});
+  const d=isFinite(v.duration)&&v.duration>0?Math.min(v.duration,60):10;
+  window.startStory(d*1000,token);
+};
+// Viewers list khulne par story ruk jati hai, band hone par wahin se chalti hai
+function storyPause(){
+  clearTimeout(storyTimer);storyTimer=null;
+  if(storyStartedAt)storyRemaining=Math.max(0,storyDur-(Date.now()-storyStartedAt));
+  const f=document.querySelector(".story-fill");if(f)f.style.animationPlayState="paused";
+  const v=document.querySelector(".story-body video");if(v&&v.pause)v.pause();
+}
+function storyResume(){
+  if(!storyViewing)return;
+  const f=document.querySelector(".story-fill");if(f)f.style.animationPlayState="running";
+  const v=document.querySelector(".story-body video");if(v&&v.play)v.play().catch(()=>{});
+  if(storyDur>0){
+    storyStartedAt=Date.now();storyDur=storyRemaining;
+    storyTimer=setTimeout(()=>window.storyNext(),Math.max(50,storyRemaining));
+  }
+}
+window.storyNext=token=>{
+  if(!storyViewing)return;
+  if(token!==undefined&&token!==storyToken)return;
+  const list=storiesOf(storyViewing.uid);
+  if(storyViewing.idx<list.length-1){storyViewing.idx++;renderStoryViewer();return;}
+  // is user ki stories khatam — agle user ki shuru karo, nahi toh band
+  const qi=storyQueue.indexOf(storyViewing.uid);
+  const nextUid=qi>=0?storyQueue[qi+1]:null;
+  if(nextUid&&storiesOf(nextUid).length){
+    const f=storiesOf(nextUid).findIndex(s=>!seenStories.has(s.id));
+    storyViewing={uid:nextUid,idx:f<0?0:f};
+    renderStoryViewer();return;
+  }
+  window.closeStory();
+};
+window.storyPrev=()=>{
+  if(!storyViewing)return;
+  if(storyViewing.idx>0)storyViewing.idx--;
+  renderStoryViewer();
+};
+window.closeStory=()=>{stopStory();storySheet=false;storyViewing=null;render();};
+
+// Story like (dusron ki story par)
+window.likeStory=async()=>{
+  const s=currentStory();if(!s)return;
+  const was=s.likes.includes(cu.uid);
+  s.likes=was?s.likes.filter(x=>x!==cu.uid):[...s.likes,cu.uid];
+  paintStoryLike(s);
+  try{await updateDoc(doc(db,"stories",s.id),{likes:was?arrayRemove(cu.uid):arrayUnion(cu.uid)});}
+  catch(e){
+    s.likes=was?[...s.likes,cu.uid]:s.likes.filter(x=>x!==cu.uid);
+    paintStoryLike(s);showToast("Like nahi gaya, dobara try karo");
+  }
+};
+function paintStoryLike(s){
+  const b=document.getElementById("storyLikeBtn");if(!b)return;
+  const liked=s.likes.includes(cu.uid);
+  if(liked)b.classList.add("on");else b.classList.remove("on");
+  b.innerHTML=icon("heart",30,liked?"fill":"");
+}
+
+// Apni story: kisne dekha + kisne like kiya
+function storySheetHTML(){
+  const s=currentStory();if(!s)return "";
+  const ids=[...new Set([...(s.likes||[]),...(s.viewers||[])])].sort((a,b)=>s.likes.includes(b)-s.likes.includes(a));
+  return `<div class="story-sheet-bg" onclick="closeStorySheet()"></div>
+    <div class="story-sheet">
+      <div class="sheet-grab"></div>
+      <div class="sheet-title">${icon("eye",17)}<span>${s.viewers.length} ne dekha</span><span class="sheet-dot">•</span>${icon("heart",16,"fill")}<span>${s.likes.length} likes</span></div>
+      <div class="sheet-list">${ids.length?ids.map(id=>{
+        const u=getUser(id);
+        return `<div class="sheet-row">${avEl(u,"38px")}
+          <div style="flex:1;min-width:0"><div class="people-uname">${unameDisplay(u)}</div><div class="people-name">${esc(u.name)}</div></div>
+          ${s.likes.includes(id)?`<span class="sheet-heart">${icon("heart",19,"fill")}</span>`:""}
+        </div>`;}).join(""):`<div class="sheet-empty">Abhi tak kisi ne nahi dekha</div>`}</div>
+    </div>`;
+}
+window.openStoryViewers=()=>{
+  if(!storyViewing||storyViewing.uid!==cu.uid||storySheet)return;
+  storySheet=true;
+  storyPause();
+  const el=document.getElementById("storySheet");
+  if(el)el.innerHTML=storySheetHTML();
+};
+function closeStorySheet(){
+  storySheet=false;
+  const el=document.getElementById("storySheet");
+  if(el)el.innerHTML="";
+  storyResume();
+}
+window.closeStorySheet=closeStorySheet;
+// Snapshot aane par (naya viewer / like) — story ko bina todhe count badlo
+function refreshStoryOwnerUI(){
+  if(!storyViewing||storyViewing.uid!==cu.uid)return;
+  const s=currentStory();if(!s)return;
+  const a=document.getElementById("stViews"),b=document.getElementById("stLikes");
+  if(a)a.textContent=String(s.viewers.length);
+  if(b)b.textContent=String(s.likes.length);
+  if(storySheet){const el=document.getElementById("storySheet");if(el)el.innerHTML=storySheetHTML();}
+}
+
+// ── STORY: nayi story lagana ──────────────────────────────────────────
 window.goNewStory=()=>{showNewStory=true;render();};
 function renderNewStoryModal(){
   return `<div class="modal-overlay" onclick="closeStoryModal(event)">
     <div class="modal">
-      <h3>✨ Naya Story</h3>
-      <div class="upload-area" onclick="document.getElementById('storyFile').click()"><div class="u-icon">📸</div><p>Photo ya video select karo</p></div>
+      <h3>Nayi Story</h3>
+      <div class="upload-area" onclick="document.getElementById('storyFile').click()"><div class="u-icon">${icon("camera",34)}</div><p>Photo ya video select karo</p><p style="font-size:11px;color:var(--t3);margin-top:4px">Story 24 ghante baad apne aap gayab ho jayegi</p></div>
       <input type="file" id="storyFile" accept="image/*,video/*" style="display:none" onchange="previewStory(event)"/>
       <div id="storyPrev"></div>
       <div class="modal-btns">
         <button class="modal-btn cancel" onclick="closeStoryModal()">Cancel</button>
-        <button class="modal-btn confirm" id="storyBtn" onclick="submitStory()">✨ Lagao</button>
+        <button class="modal-btn confirm" id="storyBtn" onclick="submitStory()">Lagao</button>
       </div>
     </div>
   </div>`;
 }
 window.closeStoryModal=e=>{if(!e||e.target.classList.contains("modal-overlay")){showNewStory=false;render();}};
-window.previewStory=e=>{const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);const p=document.getElementById("storyPrev");if(p)p.innerHTML=`<img src="${url}" class="upload-prev"/>`;};
+window.previewStory=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const url=URL.createObjectURL(file);
+  const p=document.getElementById("storyPrev");
+  if(p)p.innerHTML=file.type.startsWith("video/")?`<video src="${url}" controls class="upload-prev"></video>`:`<img src="${url}" class="upload-prev"/>`;
+};
 window.submitStory=async()=>{
   const file=document.getElementById("storyFile")?.files[0];const btn=document.getElementById("storyBtn");
   if(!file){alert("File select karo!");return;}
-  if(btn){btn.disabled=true;btn.textContent="⏳ Upload...";}
+  if(btn){btn.disabled=true;btn.textContent="Upload ho raha hai...";}
   try{
     const media=await uploadMedia(file);
-    await addDoc(collection(db,"stories"),{uid:cu.uid,mediaUrl:media.url,mediaType:media.type,createdAt:serverTimestamp()});
-    showNewStory=false;alert("Story lag gayi! ✨");render();
-  }catch(e){alert("Error: "+e.message);if(btn){btn.disabled=false;btn.textContent="✨ Lagao";}}
+    await addDoc(collection(db,"stories"),{uid:cu.uid,mediaUrl:media.url,mediaType:media.type,viewers:[],likes:[],createdAt:serverTimestamp()});
+    showNewStory=false;render();showToast("Story lag gayi");
+  }catch(e){alert("Error: "+e.message);if(btn){btn.disabled=false;btn.textContent="Lagao";}}
 };
+// 24 ghante purani apni stories database se bhi hata do (screen par pehle hi gayab hoti hain)
+async function cleanupMyStories(){
+  try{
+    const snap=await getDocs(query(collection(db,"stories"),where("uid","==",cu.uid)));
+    const old=snap.docs.filter(d=>{const t=toMs(d.data().createdAt);return t&&Date.now()-t>=STORY_TTL;});
+    await Promise.all(old.map(d=>deleteDoc(doc(db,"stories",d.id))));
+  }catch(e){console.warn("Purani stories hata nahi payi:",e);}
+}
 
 // ── NEW POST ──────────────────────────────────────────────────────────
 window.goNewPost=()=>{showNewPost=true;render();};
 function renderNewPostModal(){
   return `<div class="modal-overlay" onclick="closePostModal(event)">
     <div class="modal">
-      <h3>➕ Naya Post</h3>
-      <div class="upload-area" onclick="document.getElementById('postFile').click()"><div class="u-icon">📸</div><p>Photo ya Video select karo</p><p style="font-size:11px;color:var(--t3);margin-top:4px">Unlimited size — Cloudinary storage!</p></div>
+      <h3>Naya Post</h3>
+      <div class="upload-area" onclick="document.getElementById('postFile').click()"><div class="u-icon">${icon("camera",34)}</div><p>Photo ya Video select karo</p><p style="font-size:11px;color:var(--t3);margin-top:4px">Unlimited size — Cloudinary storage!</p></div>
       <input type="file" id="postFile" accept="image/*,video/*" style="display:none" onchange="previewPost(event)"/>
       <div id="postPrev"></div>
       <div class="edit-field"><label>Caption</label><textarea id="postCap" rows="3" placeholder="Kuch likho..."></textarea></div>
       <div class="edit-field"><label>Location (optional)</label><input type="text" id="postLoc" placeholder="Mumbai, India"/></div>
       <div class="modal-btns">
         <button class="modal-btn cancel" onclick="closePostModal()">Cancel</button>
-        <button class="modal-btn confirm" id="postBtn" onclick="submitPost()">🚀 Post Karo</button>
+        <button class="modal-btn confirm" id="postBtn" onclick="submitPost()">Post Karo</button>
       </div>
     </div>
   </div>`;
@@ -901,31 +1742,36 @@ window.submitPost=async()=>{
   const location=document.getElementById("postLoc")?.value.trim();
   const btn=document.getElementById("postBtn");
   if(!file){alert("Pehle photo ya video select karo!");return;}
-  if(btn){btn.disabled=true;btn.textContent="⏳ Upload ho raha hai...";}
+  if(btn){btn.disabled=true;btn.textContent="Upload ho raha hai...";}
   try{
     const media=await uploadMedia(file);
     await addDoc(collection(db,"posts"),{uid:cu.uid,mediaUrl:media.url,mediaType:media.type,caption,location,likes:[],comments:[],createdAt:serverTimestamp()});
-    showNewPost=false;alert("Post ho gaya! 🎉");render();
-  }catch(e){alert("Error: "+e.message);if(btn){btn.disabled=false;btn.textContent="🚀 Post Karo";}}
+    showNewPost=false;render();showToast("Post ho gaya");
+  }catch(e){alert("Error: "+e.message);if(btn){btn.disabled=false;btn.textContent="Post Karo";}}
 };
 
-// ── EDIT PROFILE ──────────────────────────────────────────────────────
+// ── EDIT PROFILE (username check + private account) ───────────────────
 window.showEditProf=()=>{showEditProfile=true;render();};
+window.toggleSwitch=el=>{if(el.classList.contains("on"))el.classList.remove("on");else el.classList.add("on");};
 function renderEditProfileModal(){
   return `<div class="modal-overlay" onclick="closeEditModal(event)">
     <div class="modal">
-      <h3>✏️ Profile Edit Karo</h3>
-      <div class="edit-field"><label>Naam</label><input type="text" id="eName" value="${myData?.name||""}"/></div>
-      <div class="edit-field"><label>Username</label><input type="text" id="eUname" value="${myData?.username||""}" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9._]/g,'')"/></div>
-      <div class="edit-field"><label>Bio</label><textarea id="eBio" rows="3" placeholder="Apne baare mein...">${myData?.bio||""}</textarea></div>
+      <h3>Profile Edit Karo</h3>
+      <div class="edit-field"><label>Naam</label><input type="text" id="eName" value="${esc(myData?.name||"")}"/></div>
+      <div class="edit-field"><label>Username</label><input type="text" id="eUname" value="${esc(myData?.username||"")}" maxlength="20" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9._]/g,'')"/></div>
+      <div class="edit-field"><label>Bio</label><textarea id="eBio" rows="3" placeholder="Apne baare mein...">${esc(myData?.bio||"")}</textarea></div>
       <div class="edit-field"><label>Profile Photo</label>
-        <div class="upload-area" onclick="document.getElementById('ePhoto').click()"><div class="u-icon">📷</div><p>Nayi photo select karo</p></div>
+        <div class="upload-area" onclick="document.getElementById('ePhoto').click()"><div class="u-icon">${icon("camera",34)}</div><p>Nayi photo select karo</p></div>
         <input type="file" id="ePhoto" accept="image/*" style="display:none" onchange="prevEditPhoto(event)"/>
         <div id="ePhotoPrev"></div>
       </div>
+      <div class="switch-row">
+        <div class="sw-t"><b>Private account</b><span>Sirf tumhare supporters tumhare posts aur stories dekh payenge</span></div>
+        <button type="button" class="switch ${myData?.isPrivate?"on":""}" id="ePrivate" onclick="toggleSwitch(this)" aria-label="Private account"></button>
+      </div>
       <div class="modal-btns">
         <button class="modal-btn cancel" onclick="closeEditModal()">Cancel</button>
-        <button class="modal-btn confirm" id="saveBtn" onclick="saveProfile()">💾 Save</button>
+        <button class="modal-btn confirm" id="saveBtn" onclick="saveProfile()">Save</button>
       </div>
     </div>
   </div>`;
@@ -934,21 +1780,34 @@ window.closeEditModal=e=>{if(!e||e.target.classList.contains("modal-overlay")){s
 window.prevEditPhoto=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const p=document.getElementById("ePhotoPrev");if(p)p.innerHTML=`<img src="${url}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--a);margin-top:8px"/>`;};
 window.saveProfile=async()=>{
   const name=document.getElementById("eName")?.value.trim();
-  const uname=document.getElementById("eUname")?.value.trim();
+  const uname=(document.getElementById("eUname")?.value||"").trim().toLowerCase();
   const bio=document.getElementById("eBio")?.value.trim();
+  const priv=!!document.getElementById("ePrivate")?.classList.contains("on");
   const photoFile=document.getElementById("ePhoto")?.files[0];
   const btn=document.getElementById("saveBtn");
   if(!name||!uname){alert("Naam aur username chahiye!");return;}
-  if(btn){btn.disabled=true;btn.textContent="⏳ Save ho raha hai...";}
+  if(btn){btn.disabled=true;btn.textContent="Save ho raha hai...";}
+  const stop=m=>{alert(m);if(btn){btn.disabled=false;btn.textContent="Save";}};
   try{
-    const updates={name,username:uname,bio};
+    if(uname!==myData?.username){
+      if(!/^[a-z0-9._]{3,20}$/.test(uname))return stop("Username 3 se 20 characters ka ho (a-z, 0-9, _ aur .)");
+      if(uname===ADMIN_USERNAME)return stop("Yeh username nahi le sakte");
+      const q=await getDocs(query(collection(db,"users"),where("username","==",uname)));
+      if(q.docs.some(d=>d.id!==cu.uid))return stop("Yeh username kisi aur ka hai!");
+    }
+    const updates={name,username:uname,bio,isPrivate:priv};
     if(photoFile){const media=await uploadMedia(photoFile);updates.photoURL=media.url;await updateProfile(cu,{displayName:name,photoURL:media.url});}
+    // Private se public karne par pending requests apne aap accept ho jati hain
+    const reqs=myData?.supportRequests||[];
+    if(myData?.isPrivate&&!priv&&reqs.length){
+      updates.followers=arrayUnion(...reqs);
+      updates.supportRequests=[];
+      await Promise.all(reqs.map(id=>updateDoc(doc(db,"users",id),{following:arrayUnion(cu.uid)}).catch(()=>{})));
+    }
     await updateDoc(doc(db,"users",cu.uid),updates);
-    const snap=await getDocs(collection(db,"users"));
-    allUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
-    myData=allUsers.find(u=>u.id===cu.uid);
+    await refreshUsers();
     showEditProfile=false;render();
-  }catch(e){alert("Error: "+e.message);if(btn){btn.disabled=false;btn.textContent="💾 Save";}}
+  }catch(e){stop("Error: "+e.message);}
 };
 
 // ── CHAT ROOM ─────────────────────────────────────────────────────────
@@ -959,52 +1818,103 @@ window.startDM=async uid=>{
   pushScreen("chatRoom",room.id);
 };
 
+let chatFirstPaint=true;
 function renderChatRoom(roomId){
+  chatFirstPaint=true;
   const r=rooms.find(x=>x.id===roomId)||{id:roomId,members:[cu.uid],type:"dm"};
   const oid=r.type==="dm"?r.members?.find(m=>m!==cu.uid):null;
   const other=oid?getUser(oid):{};
-  const rUname=r.type==="group"?r.name:`@${other.username||other.name||"user"}`;
+  const rUname=r.type==="group"?esc(r.name):`@${esc(other.username||other.name||"user")}`;
+  const goP=oid?`onclick="goProfile('${jid(oid)}')"`:"";
   root.innerHTML=`
     <div class="app">
       <div class="room-hdr">
-        <button class="back-icon-btn" onclick="handleBack()">←</button>
-        <div class="room-av" onclick="${oid?`goProfile('${oid}')`:""}">${other.photoURL?`<img src="${other.photoURL}"/>`:r.type==="group"?"👥":other.emoji||"👤"}</div>
-        <div style="flex:1;cursor:pointer" onclick="${oid?`goProfile('${oid}')`:""}" >
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <div class="room-av" ${goP}>${r.type==="group"?icon("users",18):avInner(other,18)}</div>
+        <div style="flex:1;cursor:pointer" ${goP}>
           <div class="room-uname">${rUname}</div>
-          <div class="room-status">🟢 Online</div>
+          ${r.type==="group"?`<div class="room-status plain">${(r.members||[]).length} members</div>`:`<div class="room-status">Online</div>`}
         </div>
       </div>
-      <div class="messages" id="msgList"><div style="text-align:center;color:var(--t3);font-size:13px;padding:20px">Chat shuru karo! 👋</div></div>
+      <div class="messages" id="msgList"><div style="text-align:center;color:var(--t3);font-size:13px;padding:20px">Chat shuru karo!</div></div>
       <div id="msgPhotoPrev"></div>
       <div class="msg-input-area">
         <input type="file" id="msgPhotoFile" accept="image/*" style="display:none" onchange="handleMsgPhoto(event)"/>
-        <button class="attach-btn" onclick="document.getElementById('msgPhotoFile').click()">📎</button>
+        <button class="attach-btn" onclick="document.getElementById('msgPhotoFile').click()" aria-label="Photo jodo">${icon("clip",18)}</button>
         <textarea class="msg-input" id="msgInput" placeholder="Message likho..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
-        <button class="send-btn" onclick="sendMsg('${roomId}')">🚀</button>
+        <button class="send-btn" onclick="sendMsg('${jid(roomId)}')" aria-label="Bhejo">${icon("send",18)}</button>
       </div>
     </div>`;
   listenMsgs(roomId);
 }
 
+// Message ki halat: ghadi = bhej raha hai, ek tick = gaya, do neele tick = dekh liya
+function msgTick(m,r){
+  if(m.pending)return `<span class="tick pend">${icon("clock",12)}</span>`;
+  const t=toMs(m.createdAt);
+  const others=(r.members||[]).filter(x=>x!==cu.uid);
+  const seen=t?others.filter(o=>toMs(r.seen?.[o])>=t).length:0;
+  if(others.length&&seen===others.length)return `<span class="tick seen">${icon("checks",15)}</span>`;
+  if(seen>0)return `<span class="tick part">${icon("checks",15)}<i>${seen}</i></span>`;
+  return `<span class="tick sent">${icon("check",14)}</span>`;
+}
+
+function paintMsgs(roomId,keepPos){
+  if(currentScreen.screen!=="chatRoom"||currentScreen.data!==roomId)return;
+  const list=document.getElementById("msgList");if(!list)return;
+  const msgs=roomMsgs[roomId]||[];
+  const r=rooms.find(x=>x.id===roomId)||{type:"dm",members:[]};
+  if(!msgs.length){list.innerHTML=`<div style="text-align:center;color:var(--t3);font-size:13px;padding:20px">Chat shuru karo!</div>`;return;}
+  const prevTop=list.scrollTop;
+  const near=list.scrollHeight-list.scrollTop-(list.clientHeight||0)<140;
+  list.innerHTML=msgs.map(m=>{
+    const isMe=m.uid===cu.uid;
+    const sender=getUser(m.uid);
+    return `<div class="msg-w ${isMe?"me":"other"}">
+      ${!isMe&&r.type==="group"?`<div style="font-size:11px;color:var(--a);font-weight:700;margin-bottom:3px;padding:0 4px">@${esc(sender.username||sender.name)}</div>`:""}
+      ${m.img?`<img src="${esc(m.img)}" class="msg-img" onclick="openLB('${encAttr(m.img)}')"/>`:""}
+      ${m.text?`<div class="msg-bbl">${esc(m.text)}</div>`:""}
+      <div class="msg-time">${fmtTime(m.createdAt)}${isMe?msgTick(m,r):""}</div>
+    </div>`;
+  }).join("");
+  const lastMine=msgs[msgs.length-1].uid===cu.uid;
+  // naya message aaye toh neeche; sirf tick badle toh jahan the wahin
+  if(chatFirstPaint||(!keepPos&&(near||lastMine)))list.scrollTop=list.scrollHeight;
+  else list.scrollTop=prevTop;
+  chatFirstPaint=false;
+}
+
+// "Dekha" likhna: room mein ek hi jagah (seen.<uid> = time) — har message par alag write nahi
+const seenWritten={};
+let seenRetry=null;
+function markRoomSeen(roomId){
+  if(!cu||document.hidden)return;
+  if(currentScreen.screen!=="chatRoom"||currentScreen.data!==roomId)return;
+  const r=rooms.find(x=>x.id===roomId);if(!r)return;
+  const newestOther=(roomMsgs[roomId]||[]).filter(m=>m.uid!==cu.uid&&!m.pending).reduce((a,m)=>Math.max(a,toMs(m.createdAt)),0);
+  const covered=Math.max(toMs(r.seen?.[cu.uid]),seenWritten[roomId]||0);
+  if(!newestOther||newestOther<=covered)return;
+  seenWritten[roomId]=newestOther;
+  updateDoc(doc(db,"rooms",roomId),{["seen."+cu.uid]:serverTimestamp()})
+    .catch(e=>{seenWritten[roomId]=0;console.warn("Seen save nahi hua (Firestore rules check karo):",e);});
+}
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&cu&&currentScreen.screen==="chatRoom")markRoomSeen(currentScreen.data);
+});
+
+function stopMsgListeners(){
+  Object.keys(msgUnsubs).forEach(k=>{try{msgUnsubs[k]();}catch(e){}});
+  msgUnsubs={};
+}
 function listenMsgs(roomId){
-  if(msgUnsubs[roomId])msgUnsubs[roomId]();
+  stopMsgListeners(); // purane room ka listener is room ke messages ko na bigade
   const q=query(collection(db,"rooms",roomId,"messages"),orderBy("createdAt"));
-  msgUnsubs[roomId]=onSnapshot(q,snap=>{
-    const list=document.getElementById("msgList");if(!list)return;
-    const msgs=snap.docs.map(d=>({id:d.id,...d.data()}));
-    const r=rooms.find(x=>x.id===roomId)||{type:"dm"};
-    if(!msgs.length){list.innerHTML=`<div style="text-align:center;color:var(--t3);font-size:13px;padding:20px">Chat shuru karo! 👋</div>`;return;}
-    list.innerHTML=msgs.map(m=>{
-      const isMe=m.uid===cu.uid;
-      const sender=getUser(m.uid);
-      return `<div class="msg-w ${isMe?"me":"other"}">
-        ${!isMe&&r.type==="group"?`<div style="font-size:11px;color:var(--a);font-weight:700;margin-bottom:3px;padding:0 4px">@${sender.username||sender.name}</div>`:""}
-        ${m.img?`<img src="${m.img}" class="msg-img" onclick="openLB('${encodeURIComponent(m.img)}')"/>`:""}
-        ${m.text?`<div class="msg-bbl">${m.text}</div>`:""}
-        <div class="msg-time">${fmtTime(m.createdAt)}</div>
-      </div>`;
-    }).join("");
-    list.scrollTop=list.scrollHeight;
+  // includeMetadataChanges: jab message server tak pahunche tab ghadi → tick badle
+  msgUnsubs[roomId]=onSnapshot(q,{includeMetadataChanges:true},snap=>{
+    if(currentScreen.screen!=="chatRoom"||currentScreen.data!==roomId)return;
+    roomMsgs[roomId]=snap.docs.map(d=>({id:d.id,...d.data({serverTimestamps:"estimate"}),pending:!!d.metadata?.hasPendingWrites}));
+    paintMsgs(roomId);
+    markRoomSeen(roomId);
   });
 }
 
@@ -1028,7 +1938,8 @@ window.sendMsg=async roomId=>{
   const msgData={uid:cu.uid,name:myData?.name||cu.displayName,createdAt:serverTimestamp()};
   if(text)msgData.text=text;
   if(pendingMsgPhoto){msgData.img=pendingMsgPhoto;pendingMsgPhoto=null;removeMsgPhoto();}
-  await addDoc(collection(db,"rooms",roomId,"messages"),msgData);
+  try{await addDoc(collection(db,"rooms",roomId,"messages"),msgData);}
+  catch(e){showToast("Message nahi gaya, dobara bhejo");}
 };
 window.handleKey=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();const roomId=currentScreen.data;if(roomId)sendMsg(roomId);}};
 window.autoResize=el=>{el.style.height="auto";el.style.height=Math.min(el.scrollHeight,100)+"px";};
@@ -1038,19 +1949,19 @@ window.openGroupModal=()=>{showNewGroup=true;selGroupUsers.clear();render();};
 function renderGroupModal(){
   return `<div class="modal-overlay" onclick="closeGroupModal(event)">
     <div class="modal">
-      <h3>👥 Naya Group</h3>
+      <h3>Naya Group</h3>
       <div class="edit-field"><label>Group Naam</label><input type="text" id="gName" placeholder="Group ka naam..."/></div>
       <div style="font-size:12px;color:var(--t2);margin-bottom:8px;font-weight:700">Members:</div>
       <div style="max-height:200px;overflow-y:auto;margin-bottom:16px">
-        ${allUsers.filter(u=>u.id!==cu.uid).map(u=>`<div style="display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px">
-          <input type="checkbox" onchange="toggleGroupSel('${u.id}')"/>
+        ${allUsers.filter(u=>u.id!==cu.uid&&u.username).map(u=>`<div style="display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px">
+          <input type="checkbox" onchange="toggleGroupSel('${jid(u.id)}')"/>
           ${avEl(u,"32px")}
-          <span style="color:var(--t);font-weight:700">@${u.username||u.name}</span>
+          <span style="color:var(--t);font-weight:700">@${esc(u.username||u.name)}</span>
         </div>`).join("")}
       </div>
       <div class="modal-btns">
         <button class="modal-btn cancel" onclick="closeGroupModal()">Cancel</button>
-        <button class="modal-btn confirm" onclick="createGroup()">✅ Banao</button>
+        <button class="modal-btn confirm" onclick="createGroup()">Banao</button>
       </div>
     </div>
   </div>`;
@@ -1061,58 +1972,116 @@ window.createGroup=async()=>{
   const name=document.getElementById("gName")?.value.trim();
   if(!name){alert("Group naam daalo!");return;}
   if(!selGroupUsers.size){alert("Kam se kam ek member select karo!");return;}
-  await addDoc(collection(db,"rooms"),{type:"group",name,members:[cu.uid,...Array.from(selGroupUsers)],createdBy:cu.uid,createdAt:serverTimestamp()});
-  selGroupUsers.clear();showNewGroup=false;render();
+  try{
+    await addDoc(collection(db,"rooms"),{type:"group",name,members:[cu.uid,...Array.from(selGroupUsers)],createdBy:cu.uid,createdAt:serverTimestamp()});
+    selGroupUsers.clear();showNewGroup=false;render();
+    showToast("Group ban gaya");
+  }catch(e){alert("Error: "+e.message);}
 };
 
 // ── LIGHTBOX ──────────────────────────────────────────────────────────
-window.openLB=src=>{lightboxSrc=decodeURIComponent(src);render();};
+window.openLB=(src,type="image")=>{lightboxSrc=decodeURIComponent(src);lightboxType=type;render();};
 window.closeLB=()=>{lightboxSrc=null;render();};
-
-// ── BACK HANDLER ──────────────────────────────────────────────────────
-window.handleBack=handleBack;
 
 // ── MISC ──────────────────────────────────────────────────────────────
 window.doLogout=async()=>{
-  if(roomUnsub)roomUnsub();if(postUnsub)postUnsub();
+  if(roomUnsub)roomUnsub();if(postUnsub)postUnsub();if(storyUnsub)storyUnsub();if(usersUnsub)usersUnsub();
+  stopMsgListeners();
   navStack=[];currentScreen={screen:"feed",data:null};
   await signOut(auth);
 };
 
 // ── INIT ──────────────────────────────────────────────────────────────
+// Register / Google login abhi apna doc bana raha ho sakta hai — thoda ruk kar dekho
+async function ensureMyDoc(){
+  const ref=doc(db,"users",cu.uid);
+  for(let i=0;i<12;i++){
+    const s=await getDoc(ref);
+    if(s.exists())return;
+    await new Promise(r=>setTimeout(r,500));
+  }
+  await setDoc(ref,baseUserDoc(cu));
+}
+
+// Users live: koi Support request bheje / accept kare / tick-crown badle toh bina reload ke dikhe
+let usersUnsub=null, lastUserSig="";
+const userSig=()=>JSON.stringify(allUsers.map(u=>[u.id,u.username,u.isPrivate,u.blueTick,u.showCrown,u.photoURL,(u.followers||[]).length,(u.following||[]).length,(u.supportRequests||[]).length]));
+
 async function initApp(){
-  const uSnap=await getDocs(collection(db,"users"));
-  allUsers=uSnap.docs.map(d=>({id:d.id,...d.data()}));
-  myData=allUsers.find(u=>u.id===cu.uid);
+  await ensureMyDoc();
+  await refreshUsers();
   try{await updateDoc(doc(db,"users",cu.uid),{online:true});}catch(e){}
+
+  if(usersUnsub)usersUnsub();
+  usersUnsub=onSnapshot(collection(db,"users"),snap=>{
+    allUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
+    myData=allUsers.find(u=>u.id===cu.uid)||myData;
+    const sig=userSig();
+    if(sig===lastUserSig)return;
+    lastUserSig=sig;
+    // typing / popup ke beech screen mat todo
+    if(!overlayOpen()&&!needsUsername()&&["feed","profile","userProfile"].includes(currentScreen.screen))render();
+  },err=>console.warn("Users live update nahi mil rahi:",err));
 
   if(postUnsub)postUnsub();
   postUnsub=onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc")),snap=>{
     posts=snap.docs.map(d=>({id:d.id,...d.data()}));
-    if(currentScreen.screen==="feed")render();
+    if(showComments){updateCmtList();return;}                    // comments khule hain — sirf list badlo, likha hua text na jaye
+    if(currentScreen.screen==="feed"&&!overlayOpen())render();   // popup/story khuli ho toh feed mat todo
   });
 
   if(roomUnsub)roomUnsub();
   roomUnsub=onSnapshot(query(collection(db,"rooms"),where("members","array-contains",cu.uid)),snap=>{
     rooms=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(currentScreen.screen==="chatRoom"&&currentScreen.data){
+      paintMsgs(currentScreen.data,true);           // sirf tick badlo
+      markRoomSeen(currentScreen.data);
+    }else if(currentScreen.screen==="messages"&&!overlayOpen())render();   // naya group / room turant list mein
   });
 
+  // Asli stories — pichle 24 ghante ki (dekhne wale + likes ke saath)
+  if(storyUnsub)storyUnsub();
+  storyUnsub=onSnapshot(
+    query(collection(db,"stories"),where("createdAt",">",Timestamp.fromMillis(Date.now()-STORY_TTL)),orderBy("createdAt","desc")),
+    snap=>{
+      const now=Date.now();
+      stories=snap.docs.map(d=>{
+        const x=d.data({serverTimestamps:"estimate"});
+        return {id:d.id,uid:x.uid,mediaUrl:x.mediaUrl,mediaType:x.mediaType,
+          viewers:Array.isArray(x.viewers)?x.viewers:[],likes:Array.isArray(x.likes)?x.likes:[],
+          ts:toMs(x.createdAt)||now};
+      }).filter(s=>s.mediaUrl&&now-s.ts<STORY_TTL);
+      if(storyViewing){refreshStoryOwnerUI();return;}
+      if(currentScreen.screen==="feed"&&!overlayOpen())render();
+    },
+    err=>console.error("Stories load nahi hui (Firestore rules check karo):",err)
+  );
+
+  cleanupMyStories();
   render();
 }
 
 // ── AUTO LOGIN (Persistence) ──────────────────────────────────────────
 onAuthStateChanged(auth,async user=>{
   if(user){
-    cu=user;
+    cu=user;authErr="";
     await initApp();
   }else{
-    cu=null;myData=null;allUsers=[];posts=[];rooms=[];
+    cu=null;myData=null;allUsers=[];posts=[];rooms=[];stories=[];roomMsgs={};
     navStack=[];currentScreen={screen:"feed",data:null};
+    storyViewing=null;storySheet=false;stopStory();
+    lightboxSrc=null;showComments=null;showUserList=null;replyingTo=null;
+    showRequests=showHelp=showHelpAdmin=false;
+    showNewPost=showNewStory=showEditProfile=showNewGroup=false;
+    stopMsgListeners();
     if(roomUnsub){roomUnsub();roomUnsub=null;}
     if(postUnsub){postUnsub();postUnsub=null;}
+    if(storyUnsub){storyUnsub();storyUnsub=null;}
+    if(usersUnsub){usersUnsub();usersUnsub=null;}
     renderAuth();
   }
 });
+
 </script>
 </body>
 </html>
