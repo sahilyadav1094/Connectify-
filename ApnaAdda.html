@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>ApnaAdda</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--s1:#111;--s2:#1a1a1a;--s3:#222;
+  --bd:#2a2a2a;--a:#7c4dff;--a2:#ff4db8;
+  --t:#f0f0f0;--t2:#888;--t3:#444;
+  --green:#25d366;--red:#ff5566;--yellow:#ffcc44;--blue:#1da1f2;
+  --fn:'Nunito',sans-serif;
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);font-family:var(--fn);margin:0}
+#root{width:100vw;height:100vh;overflow:hidden}
+.loading{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);flex-direction:column;gap:16px}
+.spinner{width:44px;height:44px;border-radius:50%;border:3px solid var(--bd);border-top-color:var(--a);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading p{color:var(--t2);font-size:14px}
+
+/* AUTH */
+.auth-screen{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0a0a,#1a0a2e);padding:16px;overflow-y:auto}
+.auth-box{width:100%;max-width:380px;background:var(--s1);border:1px solid #2a1a4e;border-radius:24px;padding:30px 22px;box-shadow:0 20px 60px rgba(124,77,255,.2)}
+.auth-logo{text-align:center;margin-bottom:24px}
+.auth-logo .logo{font-size:48px;margin-bottom:8px}
+.auth-logo h1{font-size:26px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.auth-logo p{font-size:12px;color:var(--t2);margin-top:4px}
+.google-btn{width:100%;padding:13px;border-radius:13px;border:1px solid #3a3a3a;background:var(--s2);color:var(--t);font-family:var(--fn);font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;margin-bottom:14px}
+.google-btn:hover{border-color:var(--a)}
+.divider{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.divider-line{flex:1;height:1px;background:var(--bd)}
+.divider-text{font-size:12px;color:var(--t3);font-weight:700}
+.tabs{display:flex;gap:4px;background:var(--s2);padding:4px;border-radius:12px;margin-bottom:16px}
+.tab{flex:1;padding:8px;border-radius:9px;border:none;background:transparent;color:var(--t2);font-family:var(--fn);font-size:13px;font-weight:800;cursor:pointer;transition:all .2s}
+.tab.on{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10px;font-weight:800;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.8px}
+.field input{width:100%;padding:11px 13px;background:var(--s2);border:1px solid var(--bd);border-radius:11px;color:var(--t);font-family:var(--fn);font-size:14px;outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(124,77,255,.1)}
+.field input::placeholder{color:var(--t3)}
+.field-hint{font-size:10px;color:var(--t3);margin-top:4px}
+.err{font-size:12px;color:var(--red);background:rgba(255,85,102,.08);border:1px solid rgba(255,85,102,.2);border-radius:9px;padding:8px 12px;margin-bottom:12px}
+.auth-btn{width:100%;padding:13px;border-radius:13px;border:none;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;font-family:var(--fn);font-size:15px;font-weight:900;cursor:pointer;transition:transform .15s;box-shadow:0 6px 20px rgba(124,77,255,.4);margin-top:4px}
+.auth-btn:hover{transform:translateY(-2px)}
+.auth-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* APP */
+.app{width:100vw;height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.topbar{height:52px;background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0;z-index:20}
+.topbar h2{font-size:18px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;flex:1}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:none;background:transparent;color:var(--t2);cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center}
+.back-icon-btn{width:34px;height:34px;border-radius:50%;border:none;background:transparent;color:var(--a);cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center}
+.bottom-nav{height:54px;background:var(--s1);border-top:1px solid var(--bd);display:flex;flex-shrink:0}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:transparent;color:var(--t3);cursor:pointer;font-family:var(--fn);font-size:9px;font-weight:700;transition:color .2s}
+.nav-btn.on{color:var(--a)}
+.nav-icon{font-size:22px;line-height:1}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden}
+.screen::-webkit-scrollbar{width:0}
+
+/* STORIES */
+.stories-wrap{display:flex;gap:10px;padding:12px 14px;overflow-x:auto;background:var(--s1);border-bottom:1px solid var(--bd);flex-shrink:0}
+.stories-wrap::-webkit-scrollbar{height:0}
+.story-item{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;cursor:pointer}
+.story-ring{width:60px;height:60px;border-radius:50%;padding:2px}
+.story-ring.unseen{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.story-ring.seen{background:var(--bd)}
+.story-ring.mine{background:linear-gradient(135deg,var(--a),var(--a2))}
+.story-av{width:100%;height:100%;border-radius:50%;background:var(--s2);border:2px solid var(--s1);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden}
+.story-av img{width:100%;height:100%;object-fit:cover}
+.story-name{font-size:10px;color:var(--t2);font-weight:700;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.add-story-icon{background:linear-gradient(135deg,var(--a),var(--a2));border-radius:50%;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:24px}
+
+/* POSTS */
+.post-card{background:var(--s1);border-bottom:2px solid var(--bg)}
+.post-header{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.post-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex-shrink:0;overflow:hidden}
+.post-av img{width:100%;height:100%;object-fit:cover}
+.post-uname{font-size:13px;font-weight:900;color:var(--t);cursor:pointer;display:flex;align-items:center;gap:3px}
+.blue-tick{color:var(--blue);font-size:13px}
+.crown{font-size:12px}
+.post-loc{font-size:11px;color:var(--t2)}
+.post-more{margin-left:auto;background:none;border:none;color:var(--t2);font-size:18px;cursor:pointer;padding:4px}
+.post-media{width:100%;aspect-ratio:1;background:var(--s2);overflow:hidden;cursor:pointer}
+.post-media img,.post-media video{width:100%;height:100%;object-fit:cover}
+.post-actions{display:flex;align-items:center;gap:4px;padding:8px 14px 4px}
+.action-btn{background:none;border:none;font-size:24px;cursor:pointer;padding:4px;transition:transform .15s;color:var(--t)}
+.action-btn:hover{transform:scale(1.15)}
+.save-btn{margin-left:auto}
+.post-likes{font-size:13px;font-weight:800;color:var(--t);padding:0 14px 4px}
+.post-caption{font-size:13px;color:var(--t);padding:0 14px 4px;line-height:1.5}
+.post-caption b{font-weight:900}
+.post-time{font-size:11px;color:var(--t3);padding:0 14px 10px}
+.view-cmts{font-size:12px;color:var(--t2);padding:0 14px 6px;cursor:pointer}
+.admin-del-btn{background:rgba(255,85,102,.1);border:1px solid rgba(255,85,102,.3);color:var(--red);border-radius:8px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;margin:0 14px 8px}
+
+/* SEARCH */
+.search-bar{padding:10px 14px;position:sticky;top:0;background:var(--bg);z-index:10;border-bottom:1px solid var(--bd)}
+.search-input{width:100%;padding:10px 16px;background:var(--s2);border:1px solid var(--bd);border-radius:22px;color:var(--t);font-family:var(--fn);font-size:14px;outline:none}
+.search-input::placeholder{color:var(--t3)}
+.people-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #151515;cursor:pointer}
+.people-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden}
+.people-av img{width:100%;height:100%;object-fit:cover}
+.people-uname{font-size:14px;font-weight:900;color:var(--t);display:flex;align-items:center;gap:3px}
+.people-name{font-size:12px;color:var(--t2);margin-top:1px}
+.people-fol{font-size:11px;color:var(--t3);margin-top:1px}
+.mini-follow-btn{padding:6px 14px;border-radius:20px;border:none;font-family:var(--fn);font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0}
+.btn-follow{background:var(--a);color:#fff}
+.btn-following{background:var(--s2);border:1px solid var(--bd)!important;color:var(--t2)}
+
+/* PROFILE */
+.prof-cover{height:100px;background:linear-gradient(135deg,var(--a),var(--a2));position:relative}
+.prof-av-wrap{position:absolute;bottom:-30px;left:16px}
+.prof-pic{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid var(--bg);flex-shrink:0;overflow:hidden}
+.prof-pic img{width:100%;height:100%;object-fit:cover}
+.prof-body{padding:44px 16px 12px}
+.prof-name-row{display:flex;align-items:center;gap:6px;margin-bottom:2px}
+.prof-name{font-size:16px;font-weight:900;color:var(--t)}
+.prof-uname-tag{font-size:12px;color:var(--t2);margin-bottom:6px}
+.prof-bio{font-size:13px;color:var(--t);line-height:1.5;margin-bottom:10px}
+.prof-stats{display:flex;gap:0;margin-bottom:12px}
+.stat-item{flex:1;text-align:center;cursor:pointer;padding:6px 0;border-radius:10px;transition:background .2s}
+.stat-item:hover{background:var(--s2)}
+.stat-num{font-size:18px;font-weight:900;color:var(--t);display:block}
+.stat-lbl{font-size:11px;color:var(--t2)}
+.prof-btns{display:flex;gap:8px;margin-bottom:14px}
+.prof-btn{flex:1;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--s2);color:var(--t);font-family:var(--fn);font-size:13px;font-weight:800;cursor:pointer}
+.prof-btn.follow-btn-p{background:var(--a);border-color:var(--a);color:#fff}
+.highlights-wrap{display:flex;gap:14px;padding:0 14px 14px;overflow-x:auto}
+.highlights-wrap::-webkit-scrollbar{height:0}
+.highlight-item{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;cursor:pointer}
+.highlight-ring{width:58px;height:58px;border-radius:50%;border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--s2);overflow:hidden}
+.highlight-ring img{width:100%;height:100%;object-fit:cover}
+.highlight-name{font-size:10px;color:var(--t2);font-weight:700;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-top:1px solid var(--bd)}
+.grid-post{aspect-ratio:1;background:var(--s2);overflow:hidden;cursor:pointer;position:relative}
+.grid-post img,.grid-post video{width:100%;height:100%;object-fit:cover}
+.grid-post-ov{position:absolute;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:13px;font-weight:800}
+.grid-post:hover .grid-post-ov{display:flex}
+
+/* FOLLOWERS/FOLLOWING LIST */
+.user-list-screen{position:fixed;inset:0;background:var(--bg);z-index:150;display:flex;flex-direction:column}
+.user-list-hdr{height:52px;background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0}
+.user-list-hdr h3{font-size:16px;font-weight:900;color:var(--t);flex:1;text-align:center}
+
+/* MESSAGES */
+.chat-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #151515;cursor:pointer}
+.chat-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden}
+.chat-av img{width:100%;height:100%;object-fit:cover}
+.chat-uname{font-size:14px;font-weight:900;color:var(--t)}
+.chat-prev{font-size:12px;color:var(--t2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.room-hdr{height:52px;background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:0 14px;flex-shrink:0}
+.room-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:15px;overflow:hidden;cursor:pointer}
+.room-av img{width:100%;height:100%;object-fit:cover}
+.room-uname{font-size:14px;font-weight:900;color:var(--t)}
+.room-status{font-size:11px;color:var(--green)}
+.messages{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.messages::-webkit-scrollbar{width:0}
+.msg-w{display:flex;flex-direction:column;max-width:75%}
+.msg-w.me{align-self:flex-end;align-items:flex-end}
+.msg-w.other{align-self:flex-start;align-items:flex-start}
+.msg-bbl{padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.5;word-break:break-word}
+.msg-w.me .msg-bbl{background:linear-gradient(135deg,var(--a),#5c2dff);color:#fff;border-bottom-right-radius:4px}
+.msg-w.other .msg-bbl{background:var(--s2);color:var(--t);border-bottom-left-radius:4px;border:1px solid var(--bd)}
+.msg-img{max-width:180px;border-radius:12px;cursor:pointer;display:block;margin-top:2px}
+.msg-time{font-size:10px;color:var(--t3);padding:2px 4px}
+.msg-input-area{display:flex;gap:8px;align-items:flex-end;padding:8px 12px 10px;background:var(--s1);border-top:1px solid var(--bd);flex-shrink:0}
+.attach-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--s2);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.msg-input{flex:1;background:var(--s2);border:1px solid var(--bd);border-radius:22px;padding:9px 15px;color:var(--t);font-family:var(--fn);font-size:14px;outline:none;resize:none;max-height:100px;line-height:1.4;transition:border-color .2s}
+.msg-input:focus{border-color:var(--a)}
+.msg-input::placeholder{color:var(--t3)}
+.send-btn{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.modal{width:100%;max-width:500px;background:var(--s1);border-radius:24px 24px 0 0;padding:22px;border-top:1px solid var(--bd);max-height:85vh;overflow-y:auto}
+.modal h3{font-size:17px;font-weight:900;color:var(--t);margin-bottom:16px}
+.modal-btns{display:flex;gap:8px;margin-top:12px}
+.modal-btn{flex:1;padding:12px;border-radius:12px;border:none;font-family:var(--fn);font-size:14px;font-weight:800;cursor:pointer}
+.modal-btn.cancel{background:var(--s2);color:var(--t2)}
+.modal-btn.confirm{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff}
+.edit-field{margin-bottom:14px}
+.edit-field label{display:block;font-size:10px;font-weight:800;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.8px}
+.edit-field input,.edit-field textarea{width:100%;padding:11px 13px;background:var(--s2);border:1px solid var(--bd);border-radius:11px;color:var(--t);font-family:var(--fn);font-size:14px;outline:none;resize:none}
+.edit-field input:focus,.edit-field textarea:focus{border-color:var(--a)}
+.upload-area{border:2px dashed var(--bd);border-radius:16px;padding:24px;text-align:center;cursor:pointer;transition:border-color .2s;margin-bottom:14px}
+.upload-area:hover{border-color:var(--a)}
+.upload-area .u-icon{font-size:32px;margin-bottom:6px}
+.upload-area p{color:var(--t2);font-size:13px}
+.upload-prev{width:100%;border-radius:12px;max-height:180px;object-fit:cover;margin-bottom:14px}
+
+/* STORY VIEWER */
+.story-viewer{position:fixed;inset:0;background:#000;z-index:500;display:flex;flex-direction:column}
+.story-bar{display:flex;gap:3px;padding:10px 12px 4px}
+.story-seg{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.3)}
+.story-seg.done{background:#fff}
+.story-top{display:flex;align-items:center;gap:10px;padding:6px 12px}
+.story-av-sm{width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--a);display:flex;align-items:center;justify-content:center}
+.story-uname-t{font-size:14px;font-weight:800;color:#fff}
+.story-time-t{font-size:11px;color:rgba(255,255,255,.6)}
+.story-close{margin-left:auto;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+.story-body{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.story-body img,.story-body video{max-width:100%;max-height:100%;object-fit:contain}
+
+/* COMMENTS */
+.cmts-screen{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;flex-direction:column}
+.cmts-hdr{height:52px;background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 14px}
+.cmt-item{display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid #151515}
+.cmt-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;overflow:hidden}
+.cmt-av img{width:100%;height:100%;object-fit:cover}
+.cmt-uname{font-size:13px;font-weight:900;color:var(--t)}
+.cmt-text{font-size:13px;color:var(--t);margin-top:2px;line-height:1.4}
+.cmt-time{font-size:11px;color:var(--t3);margin-top:3px}
+.cmt-input-area{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--s1);border-top:1px solid var(--bd);flex-shrink:0}
+.cmt-input{flex:1;background:var(--s2);border:1px solid var(--bd);border-radius:22px;padding:9px 15px;color:var(--t);font-family:var(--fn);font-size:14px;outline:none}
+.cmt-send{background:none;border:none;color:var(--a);font-size:14px;font-weight:900;cursor:pointer}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:300;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lb img{max-width:95vw;max-height:95vh;border-radius:12px}
+
+/* ADMIN PANEL */
+.admin-panel{background:rgba(255,204,68,.06);border:1px solid rgba(255,204,68,.2);border-radius:12px;margin:12px 14px;padding:14px}
+.admin-panel h4{font-size:13px;font-weight:900;color:var(--yellow);margin-bottom:10px}
+.admin-search{width:100%;padding:9px 12px;background:var(--s2);border:1px solid var(--bd);border-radius:10px;color:var(--t);font-family:var(--fn);font-size:13px;outline:none;margin-bottom:8px}
+.admin-user-item{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px}
+.admin-user-item:hover{background:var(--s2)}
+.tick-btn{padding:4px 10px;border-radius:8px;border:none;font-family:var(--fn);font-size:11px;font-weight:800;cursor:pointer;transition:all .2s}
+.tick-btn.add{background:rgba(29,161,242,.15);border:1px solid rgba(29,161,242,.3);color:var(--blue)}
+.tick-btn.rem{background:rgba(255,85,102,.1);border:1px solid rgba(255,85,102,.2);color:var(--red)}
+
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 24px;gap:12px;text-align:center}
+.e-icon{font-size:48px;opacity:.4}
+.e-text{font-size:14px;color:var(--t3);line-height:1.6}
+
+/* ═══════════ UPDATE: SVG icons, real stories, back toast ═══════════ */
+#root,.loading,.auth-screen,.app{height:100vh;height:100dvh}
+
+/* Icons (emoji ki jagah) */
+.ic{display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor}
+.logo-mark{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(124,77,255,.35)}
+.icon-btn{color:var(--t)}
+.nav-icon{height:24px;display:flex;align-items:center;justify-content:center}
+.nav-icon img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.nav-btn.on .ic{stroke-width:2.3}
+.post-av,.chat-av,.room-av,.cmt-av,.prof-pic,.people-av,.story-av-sm{color:#fff}
+.story-av{color:var(--t2)}
+.post-loc{display:flex;align-items:center;gap:3px}
+.post-more{display:flex;align-items:center;justify-content:center;color:var(--t)}
+.action-btn{display:flex;align-items:center;justify-content:center;padding:6px;line-height:0;color:var(--t)}
+.action-btn.liked{color:var(--red)}
+.action-btn.on{color:var(--a)}
+.admin-del-btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--fn)}
+.prof-btn{display:flex;align-items:center;justify-content:center;gap:6px}
+.e-icon{display:flex;justify-content:center;color:var(--t2)}
+.e-icon .ic{stroke-width:1.5}
+.upload-area .u-icon{display:flex;justify-content:center;color:var(--t2)}
+.attach-btn{color:var(--t2)}
+.send-btn{color:#fff}
+.room-status{display:flex;align-items:center;gap:5px}
+.room-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+/* Stories */
+.story-ring{position:relative}
+.story-ring.none{background:var(--bd)}
+.story-add{position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:var(--a);border:2px solid var(--s1);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.story-add .ic{stroke-width:3}
+.story-seg{position:relative;overflow:hidden;height:3px}
+.story-fill{position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;animation:storyfill 5s linear forwards;animation-play-state:paused}
+@keyframes storyfill{to{transform:scaleX(1)}}
+.story-close{display:flex;align-items:center;justify-content:center;padding:4px}
+.story-body{position:relative}
+.story-tap{position:absolute;top:0;bottom:0}
+.story-tap.prev{left:0;width:35%}
+.story-tap.next{right:0;width:65%}
+
+/* Lightbox video + close */
+.lb video{max-width:100vw;max-height:90vh;border-radius:12px}
+.lb-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,8px);max-width:86vw;background:#2a2a2a;color:#fff;border:1px solid var(--bd);padding:9px 16px;border-radius:22px;font-family:var(--fn);font-size:13px;font-weight:700;text-align:center;z-index:999;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ═══════════ UPDATE 2: search, private, comments, story viewers, ticks, help ═══════════ */
+.link-btn{width:100%;margin-top:12px;background:none;border:none;color:var(--t2);font-family:var(--fn);font-size:13px;font-weight:800;cursor:pointer;padding:8px}
+
+/* Search */
+.s-tabs{display:flex;gap:8px;padding:2px 14px 6px}
+.s-tab{flex:1;padding:9px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--t2);font-family:var(--fn);font-weight:800;font-size:13px;cursor:pointer}
+.s-tab.on{background:var(--a);border-color:var(--a);color:#fff}
+.sug-title{padding:12px 14px 8px;font-size:13px;font-weight:900;color:var(--t)}
+.sug-row{display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px}
+.sug-row::-webkit-scrollbar{display:none}
+.sug-vid{position:relative;flex:0 0 108px;height:176px;border-radius:12px;overflow:hidden;background:var(--s2);cursor:pointer}
+.sug-vid video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sug-play{position:absolute;top:8px;right:8px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.sug-likes{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:4px;color:#fff;font-size:11px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.grid-play{position:absolute;top:6px;right:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.chat-item.new-group .chat-av{background:var(--s2);color:var(--a)}
+
+/* Private account */
+.lock-ic{display:inline-block;vertical-align:middle;margin-left:5px;color:var(--t2)}
+.lock-ic .ic{display:inline-block;vertical-align:middle}
+.private-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:36px 24px;text-align:center;border-top:1px solid var(--bd);color:var(--t2)}
+.private-box b{color:var(--t);font-size:15px}
+.private-box span{font-size:12px}
+.req-row{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:12px 0 4px;border:1px solid var(--bd);background:var(--s2);border-radius:12px;cursor:pointer;color:var(--t);font-weight:800;font-size:13px}
+.req-row span{flex:1}
+.badge{background:var(--a);color:#fff;border-radius:10px;min-width:20px;padding:1px 7px;font-size:11px;text-align:center}
+
+/* Switches (private account / admin crown + tick) */
+.switch-row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.sw-t{flex:1}
+.sw-t b{display:block;font-size:14px;color:var(--t);font-weight:800}
+.sw-t span{font-size:11px;color:var(--t3);line-height:1.4}
+.switch{position:relative;width:46px;height:26px;border-radius:13px;background:var(--bd);border:none;cursor:pointer;flex-shrink:0;transition:background .2s;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch.on{background:var(--a)}
+.switch.on::after{transform:translateX(20px)}
+.admin-me-prev{font-size:14px;font-weight:900;color:var(--t);padding:2px 0 4px}
+
+/* Comments: pin, reply, like */
+.cmt-item{align-items:flex-start}
+.cmt-item.reply{padding-left:56px}
+.cmt-main{flex:1;min-width:0}
+.cmt-uname{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cmt-time{margin-top:0;font-weight:600}
+.cmt-pin{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--a)}
+.cmt-acts{display:flex;align-items:center;gap:14px;margin-top:5px;font-size:11px;color:var(--t3);font-weight:700}
+.cmt-acts button{background:none;border:none;padding:0;color:var(--t2);font-family:var(--fn);font-size:11px;font-weight:800;cursor:pointer}
+.cmt-like{background:none;border:none;color:var(--t2);padding:4px;cursor:pointer;flex-shrink:0;display:flex}
+.cmt-like.on{color:var(--red)}
+.cmt-more{display:block;background:none;border:none;color:var(--t2);font-family:var(--fn);font-size:11px;font-weight:800;padding:0 14px 10px 56px;cursor:pointer}
+.cmt-reply-bar{align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:var(--s2);border-top:1px solid var(--bd);font-size:12px;color:var(--t2);font-weight:700}
+.cmt-reply-bar button{background:none;border:none;color:var(--t2);cursor:pointer;display:flex;padding:2px}
+
+/* Story: viewers + likes */
+.story-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:20px;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.65));z-index:5}
+.story-foot.end{justify-content:flex-end}
+.story-stat{display:flex;align-items:center;gap:7px;background:none;border:none;color:#fff;font-family:var(--fn);font-size:15px;font-weight:800;cursor:pointer;padding:4px}
+.story-like{background:none;border:none;color:#fff;cursor:pointer;padding:6px;display:flex}
+.story-like.on{color:var(--red)}
+.story-sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:20}
+.story-sheet{position:absolute;left:0;right:0;bottom:0;max-height:62%;background:var(--s1);border-radius:20px 20px 0 0;z-index:21;display:flex;flex-direction:column;border-top:1px solid var(--bd)}
+.sheet-grab{width:38px;height:4px;border-radius:2px;background:var(--bd);margin:8px auto 4px}
+.sheet-title{display:flex;align-items:center;gap:6px;padding:8px 16px 12px;font-size:14px;font-weight:900;color:var(--t);border-bottom:1px solid var(--bd)}
+.sheet-title .ic:last-of-type{color:var(--red)}
+.sheet-dot{color:var(--t3)}
+.sheet-list{overflow-y:auto;padding:4px 0 14px}
+.sheet-row{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.sheet-heart{color:var(--red);display:flex}
+.sheet-empty{padding:28px;text-align:center;color:var(--t3);font-size:13px}
+
+/* Message ticks */
+.msg-time{display:flex;align-items:center;gap:4px}
+.msg-w.me .msg-time{justify-content:flex-end}
+.tick{display:inline-flex;align-items:center;gap:1px;color:var(--t3)}
+.tick i{font-style:normal;font-size:9px;font-weight:800}
+.tick.seen{color:#4da6ff}
+.tick.part{color:var(--t2)}
+.room-status.plain::before{display:none}
+
+/* Help */
+.help-intro{padding:16px 16px 8px;font-size:13px;color:var(--t2);line-height:1.5}
+.faq{padding:6px 14px}
+.faq-item{background:var(--s1);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.faq-item summary{padding:12px 14px;font-size:13px;font-weight:800;color:var(--t);cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item p{padding:0 14px 12px;font-size:12px;color:var(--t2);line-height:1.6}
+.help-form{margin:6px 14px 14px;padding:14px;background:var(--s1);border:1px solid var(--bd);border-radius:14px}
+.help-form h4,.help-mine h4{font-size:14px;font-weight:900;color:var(--t);margin-bottom:10px}
+.help-form select,.help-form textarea{width:100%;padding:11px 13px;background:var(--s2);border:1px solid var(--bd);border-radius:11px;color:var(--t);font-family:var(--fn);font-size:14px;outline:none;margin-bottom:10px;resize:none}
+.help-mine{margin:0 14px 24px}
+.help-card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:8px}
+.help-card.done{opacity:.7}
+.help-card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:13px;color:var(--t)}
+.chip{font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;background:var(--s2);border:1px solid var(--bd);color:var(--t2)}
+.chip.open{color:#ffcc44;border-color:rgba(255,204,68,.4)}
+.chip.resolved{color:var(--green);border-color:rgba(37,211,102,.4)}
+.help-msg{font-size:13px;color:var(--t);line-height:1.5;word-break:break-word}
+.help-meta{font-size:11px;color:var(--t3);margin-top:6px}
+.help-acts{display:flex;gap:8px;margin-top:10px}
+.help-acts button{flex:1;padding:8px;border-radius:9px;border:1px solid var(--bd);background:var(--s2);color:var(--t);font-family:var(--fn);font-size:12px;font-weight:800;cursor:pointer}
+
+/* ═══════════ UPDATE 3: ApnaAdda, Klyp, song, story editor, files, location, ticks ═══════════ */
+.logo-img{width:84px;height:84px;border-radius:22px;display:block;margin:0 auto 12px;box-shadow:0 10px 30px rgba(236,0,140,.35)}
+
+/* Awaaz on/off (tap karke band) */
+.snd-badge .ic.v-off,.snd-flash .ic.v-off{display:none}
+body.muted .snd-badge .ic.v-on,body.muted .snd-flash .ic.v-on{display:none}
+body.muted .snd-badge .ic.v-off,body.muted .snd-flash .ic.v-off{display:block}
+.post-media{position:relative}
+.post-media .snd-badge{position:absolute;right:10px;bottom:10px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.song-chip{position:absolute;left:10px;bottom:10px;max-width:68%;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:14px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:800;pointer-events:none}
+.song-chip span,.klyp-song span,.story-song span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snd-flash{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:4}
+.snd-flash.show{animation:sndflash .75s ease}
+@keyframes sndflash{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
+
+/* Klyp (reels) */
+.screen.klyp-screen{position:relative;overflow:hidden;padding:0}
+.klyp-scroll{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;background:#000}
+.klyp-scroll::-webkit-scrollbar{display:none}
+.klyp-item{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
+.klyp-vid{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.klyp-tap{position:absolute;inset:0;z-index:1}
+.klyp-info{position:absolute;left:0;right:70px;bottom:0;padding:70px 14px 16px;z-index:2;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;pointer-events:none}
+.klyp-info *{pointer-events:auto}
+.klyp-user{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.klyp-av{width:34px;height:34px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0}
+.klyp-av img{width:100%;height:100%;object-fit:cover}
+.klyp-cap{margin-top:8px;font-size:13px;line-height:1.4;color:#fff}
+.klyp-song{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:800;max-width:100%;color:#fff}
+.klyp-actions{position:absolute;right:8px;bottom:18px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:16px}
+.kbtn{background:none;border:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--fn);font-size:12px;font-weight:800;cursor:pointer;padding:2px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.kbtn.liked{color:var(--red)}
+.klyp-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--t2);text-align:center;padding:24px}
+.klyp-empty b{color:var(--t)}
+.klyp-empty .auth-btn{width:auto;padding:10px 22px}
+
+/* Story: song + sound button */
+.story-btns{margin-left:auto;display:flex;align-items:center;gap:2px}
+.story-btns .story-close{margin-left:0}
+.story-song{position:absolute;left:14px;bottom:72px;max-width:75%;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:800;z-index:5;pointer-events:none}
+
+/* Story editor + song picker */
+.sed{position:fixed;inset:0;z-index:600;background:#000;display:flex;flex-direction:column;color:#fff}
+.sed-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+.sed-title{font-weight:900;font-size:15px;color:#fff}
+.sed-tools{display:flex;gap:6px;min-width:40px;justify-content:flex-end}
+.sed-btn{width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sed-main{flex:1;min-height:0;display:flex;flex-direction:column}
+.sed-pick{flex:1;margin:16px;border:2px dashed var(--bd);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--t2);cursor:pointer;text-align:center}
+.sed-pick b{color:var(--t);font-size:15px}
+.sed-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 10px;overflow:hidden}
+.sed-box{position:relative;display:inline-block;line-height:0;max-width:100%;touch-action:none}
+.sed-media{display:block;max-width:100%;max-height:56vh;max-height:56dvh;border-radius:10px;background:#111}
+.sed-text{position:absolute;transform:translate(-50%,-50%);white-space:pre;font-family:var(--fn);font-weight:800;line-height:1.25;text-align:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:.1em .25em;border-radius:.3em;outline:2px dashed transparent;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.sed-text.sel{outline-color:rgba(255,255,255,.75)}
+.sed-text.bg{background:rgba(0,0,0,.55);padding:.18em .45em;text-shadow:none}
+.sed-panel{padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px));background:var(--s1);border-top:1px solid var(--bd)}
+.sed-panel textarea{width:100%;padding:10px 12px;background:var(--s2);border:1px solid var(--bd);border-radius:11px;color:var(--t);font-family:var(--fn);font-size:14px;outline:none;resize:none}
+.sed-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.sed-dot{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
+.sed-dot.on{border-color:#fff;transform:scale(1.15)}
+.sed-chip{padding:6px 12px;border-radius:14px;border:1px solid var(--bd);background:var(--s2);color:var(--t);font-weight:800;font-size:12px;cursor:pointer;font-family:var(--fn);display:flex;align-items:center}
+.sed-chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.sed-chip.del{color:var(--red)}
+.song-sel{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:6px 0 10px;background:var(--s2);border:1px solid var(--bd);border-radius:12px;color:var(--t);font-size:13px;font-weight:800}
+.song-sel span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-sel button{background:none;border:none;color:var(--t2);cursor:pointer;display:flex;padding:2px}
+.song-add{display:flex;align-items:center;gap:8px;width:100%;padding:11px 13px;background:var(--s2);border:1px dashed var(--bd);border-radius:12px;color:var(--t);font-family:var(--fn);font-weight:800;font-size:13px;cursor:pointer}
+.spick{position:fixed;inset:0;z-index:700;background:var(--bg);display:flex;flex-direction:column}
+.spick-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--bd)}
+.spick-hdr .sed-title{color:var(--t)}
+.spick-search{display:flex;gap:8px;padding:12px 14px 6px}
+.spick-search input{flex:1;padding:11px 13px;background:var(--s2);border:1px solid var(--bd);border-radius:12px;color:var(--t);font-family:var(--fn);font-size:14px;outline:none}
+.spick-file{display:flex;align-items:center;gap:8px;margin:6px 14px;padding:10px 12px;background:var(--s2);border:1px solid var(--bd);border-radius:12px;color:var(--t);font-family:var(--fn);font-weight:800;font-size:13px;cursor:pointer}
+.spick-list{flex:1;overflow-y:auto;padding:6px 0 20px}
+.song-row{display:flex;align-items:center;gap:10px;padding:8px 14px}
+.song-play{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--s2);color:var(--t);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0}
+.song-art{width:44px;height:44px;border-radius:8px;background:var(--s2);object-fit:cover;flex-shrink:0}
+.song-meta{flex:1;min-width:0}
+.song-meta b{display:block;font-size:13px;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-meta span{font-size:11px;color:var(--t3)}
+
+/* Chat: attach menu, file, location, live */
+.attach-sheet{display:none;gap:10px;padding:12px 14px;background:var(--s1);border-top:1px solid var(--bd);justify-content:space-around}
+.att-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;background:var(--s2);border:1px solid var(--bd);border-radius:14px;color:var(--t);font-family:var(--fn);font-size:11px;font-weight:800;cursor:pointer}
+.att-item .ic{color:var(--a)}
+.up-chip{display:flex;align-items:center;gap:10px;margin:6px 12px 0;padding:10px 12px;background:var(--s2);border:1px solid var(--bd);border-radius:12px;color:var(--t)}
+.up-meta{flex:1;min-width:0}
+.up-meta b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-meta span{font-size:11px;color:var(--t2)}
+.up-meta i{display:block;height:3px;border-radius:2px;background:var(--a);margin-top:6px;transition:width .2s}
+.file-card{display:flex;align-items:center;gap:10px;min-width:200px;max-width:260px;padding:10px 12px;background:rgba(255,255,255,.07);border:1px solid var(--bd);border-radius:14px;color:inherit;text-decoration:none}
+.file-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.file-meta{flex:1;min-width:0}
+.file-meta b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-meta span{font-size:11px;opacity:.7}
+.file-dl{opacity:.85;flex-shrink:0}
+.loc-card{display:flex;align-items:center;gap:10px;min-width:210px;padding:8px;background:rgba(255,255,255,.07);border:1px solid var(--bd);border-radius:14px;cursor:pointer}
+.loc-map{position:relative;width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,#1b3a2c,#17304a);display:flex;align-items:center;justify-content:center;color:#ff5a6e;flex-shrink:0;overflow:hidden}
+.loc-map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:13px 13px}
+.loc-map .ic{position:relative;z-index:1}
+.loc-pulse{position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:#25d366;box-shadow:0 0 0 0 rgba(37,211,102,.7);animation:locpulse 1.6s infinite}
+@keyframes locpulse{70%{box-shadow:0 0 0 8px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.loc-info{min-width:0}
+.loc-info b{display:block;font-size:13px}
+.loc-info span{font-size:11px;opacity:.75;display:block;margin-top:2px}
+.loc-card.live .loc-info b{color:#25d366}
+.live-banner{display:flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(37,211,102,.12);border-top:1px solid rgba(37,211,102,.35);color:#25d366;font-size:12px;font-weight:800}
+.live-banner span{flex:1}
+.live-banner button{background:#25d366;color:#04210f;border:none;border-radius:12px;padding:5px 12px;font-weight:900;font-family:var(--fn);cursor:pointer}
+.live-dlg-bg{position:fixed;inset:0;z-index:750;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px}
+.live-dlg{width:100%;max-width:340px;background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--t)}
+.live-dlg b{font-size:16px}
+.live-dlg span{font-size:12px;color:var(--t2);line-height:1.5}
+.live-dlg button{padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--s2);color:var(--t);font-family:var(--fn);font-weight:800;font-size:14px;cursor:pointer}
+.live-dlg button.cancel{color:var(--t2)}
+.mapv{position:fixed;inset:0;z-index:720;background:var(--bg);display:flex;flex-direction:column}
+.mapv .spick-hdr .sed-title{color:var(--t)}
+.map-frame{flex:1;width:100%;border:0;background:#111}
+.map-foot{padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));background:var(--s1);border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:10px;color:var(--t);font-size:13px;font-weight:800}
+.map-open{display:block;text-align:center;text-decoration:none}
+
+/* Ticks + sach ka online status + unread */
+.tick.deliv{color:var(--t3)}
+.room-status::before{display:none}
+.room-status.on{color:var(--green)}
+.room-status.on::before{display:inline-block}
+.chat-item.unread .chat-prev{color:var(--t);font-weight:800}
+.unread-dot{width:10px;height:10px;border-radius:50%;background:var(--a);flex-shrink:0}
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<meta name="theme-color" content="#0a0a0a">
+</head>
+<body>
+<div id="root"><div class="loading"><div class="spinner"></div><p>Loading ApnaAdda...</p></div></div>
+<div id="ovl"></div><div id="ovl2"></div><div id="ovl3"></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, setDoc, getDoc, getDocs, updateDoc, arrayUnion, arrayRemove, where, deleteDoc, Timestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const FB = {
+  apiKey:"AIzaSyCZ7mcpaXf750sV8S7Q59Ys-EQ_ZyNef1M",
+  authDomain:"sahil-chat1094.firebaseapp.com",
+  projectId:"sahil-chat1094",
+  storageBucket:"sahil-chat1094.firebasestorage.app",
+  messagingSenderId:"816695455704",
+  appId:"1:816695455704:web:795656a53e7c349538ccad"
+};
+const CLOUD_NAME    = "dlk2hvptj";
+const UPLOAD_PRESET = "Connectify";
+const ADMIN_USERNAME = "connectify"; // 👑 Owner account
+
+const app  = initializeApp(FB);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+const gPro = new GoogleAuthProvider();
+
+// ── PERSISTENCE (Auto-login fix) ──────────────────────────────────────
+setPersistence(auth, browserLocalPersistence).catch(console.error);
+
+// ── STATE ─────────────────────────────────────────────────────────────
+let cu=null, myData=null;
+let allUsers=[], posts=[], rooms=[], stories=[];
+let lightboxSrc=null, lightboxType="image", storyViewing=null, storySheet=false;
+let showComments=null, showNewPost=false;
+let showNewStory=false, showEditProfile=false, showNewGroup=false;
+let showRequests=false, showHelp=false, showHelpAdmin=false;
+let pendingMsgPhoto=null;
+let searchQ="", searchTab="accounts", authIsReg=false, authErr="";
+let msgUnsubs={}, roomUnsub=null, postUnsub=null, storyUnsub=null;
+let selGroupUsers=new Set();
+let showUserList=null; // {uid, type:'followers'|'following'} — screen par Supporters / Supporting dikhta hai
+let adminSearchQ="";
+let replyingTo=null;              // comment reply: {id, uname}
+const expandedReplies=new Set();  // jin comments ke replies khule hain
+let roomMsgs={};                  // roomId -> messages (ticks ke liye)
+let helpMine=[], helpAll=[];
+
+const root=document.getElementById("root");
+
+// ── NAVIGATION ────────────────────────────────────────────────────────
+// navStack = pichli screens (user profile / chat room se wapas jaane ke liye)
+let navStack=[];
+let currentScreen={screen:"feed",data:null};
+const TABS=["feed","klyp","search","messages","profile"];
+const scrollMem={}; // har screen ka scroll — wapas aane par wahin milega
+
+function saveScroll(){
+  const el=root.querySelector("[data-sc]");
+  if(el)scrollMem[el.dataset.sc]=el.scrollTop;
+}
+function restoreScroll(){
+  const el=root.querySelector("[data-sc]");
+  if(el)el.scrollTop=scrollMem[el.dataset.sc]||0;
+}
+function pushScreen(screen,data=null){
+  navStack.push({screen:currentScreen.screen,data:currentScreen.data});
+  currentScreen={screen,data};
+  if(screen==="userProfile")delete scrollMem["profile:"+jid(data)];
+  render();
+}
+function popScreen(){
+  if(!navStack.length)return false;
+  currentScreen=navStack.pop();
+  render();
+  return true;
+}
+window.goTab=tab=>{
+  saveScroll();
+  scrollMem["main:"+tab]=0;
+  navStack=[];
+  currentScreen={screen:tab,data:null};
+  render(true);
+};
+
+// ── BACK (phone ka back button + ← buttons) ───────────────────────────
+// Kram: popup/overlay band → pichli screen → Home → (Home par) bahar
+function overlayOpen(){
+  return !!(lightboxSrc||storyViewing||showComments||showUserList||showRequests||showHelp||showHelpAdmin||showNewPost||showNewStory||showEditProfile||showNewGroup||ed||songPickerOpen||mapView||liveDlgOpen);
+}
+function backStep(){
+  if(liveDlgOpen){closeLiveDlg();return true;}
+  if(mapView){closeMap();return true;}
+  if(songPickerOpen){closeSongPicker();return true;}
+  if(attachOpen){closeAttach();return true;}
+  if(ed){closeEditor();return true;}
+  if(lightboxSrc){lightboxSrc=null;render();return true;}
+  if(storySheet){closeStorySheet();return true;}
+  if(storyViewing){stopStory();stopSong();storyViewing=null;render();return true;}
+  if(showComments){showComments=null;replyingTo=null;render();return true;}
+  if(showUserList){showUserList=null;render();return true;}
+  if(showRequests){showRequests=false;render();return true;}
+  if(showHelp){showHelp=false;render();return true;}
+  if(showHelpAdmin){showHelpAdmin=false;render();return true;}
+  if(showNewPost||showNewStory||showEditProfile||showNewGroup){
+    showNewPost=showNewStory=showEditProfile=showNewGroup=false;
+    selGroupUsers.clear();
+    render();return true;
+  }
+  if(popScreen())return true;
+  if(currentScreen.screen!=="feed"){
+    currentScreen={screen:"feed",data:null};
+    render();return true;
+  }
+  return false; // Home par hain aur kuch khula nahi
+}
+
+// Phone ka back dabane par app seedha band na ho — History API se ek "guard" entry rakhte hain.
+// (Chrome ke liye guard user ke tap ke baad hi lagta hai.)
+let guardArmed=false, exitTimer=null;
+function armGuard(){
+  if(guardArmed)return;
+  try{history.pushState({apnaadda:1},"");guardArmed=true;}catch(e){}
+}
+document.addEventListener("click",()=>{if(cu)armGuard();},true);
+window.addEventListener("popstate",()=>{
+  guardArmed=false;
+  if(!cu)return;
+  if(backStep()){armGuard();return;}
+  showToast("Bahar jaane ke liye ek baar aur Back dabao");
+  clearTimeout(exitTimer);
+  exitTimer=setTimeout(armGuard,2500);
+});
+window.goBack=()=>{backStep();};
+window.handleBack=window.goBack;
+
+// ── HELPERS ───────────────────────────────────────────────────────────
+// User ka likha text HTML mein daalne se pehle safe banao
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jid=s=>String(s??"").replace(/[^\w-]/g,"");            // onclick ke andar id ke liye (sirf safe characters)
+const encAttr=s=>encodeURIComponent(s??"").replace(/'/g,"%27");
+const toMs=ts=>!ts?0:ts.toMillis?ts.toMillis():ts.toDate?ts.toDate().getTime():(new Date(ts).getTime()||0);
+const fmtTime=ts=>{const ms=toMs(ts);return ms?new Date(ms).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";};
+const fmtDate=ts=>{const ms=toMs(ts);return ms?new Date(ms).toLocaleDateString():"";};
+const relTime=ts=>{
+  const ms=toMs(ts);if(!ms)return "";
+  const m=Math.floor((Date.now()-ms)/60000);
+  if(m<1)return "Abhi";
+  if(m<60)return m+" min";
+  const h=Math.floor(m/60);
+  if(h<24)return h+" ghante";
+  const d=Math.floor(h/24);
+  return d<7?d+" din":new Date(ms).toLocaleDateString();
+};
+const getUser=uid=>allUsers.find(u=>u.id===uid)||{};
+const isFollowing=uid=>myData?.following?.includes(uid)||false;
+const isSaved=id=>myData?.saved?.includes(id)||false;
+const isAdmin=()=>myData?.username===ADMIN_USERNAME;
+const needsUsername=()=>!!(cu&&myData&&!myData.username);
+// Support state: supporting / requested (private account ko request gayi) / none
+const supportState=uid=>isFollowing(uid)?"supporting":((getUser(uid).supportRequests||[]).includes(cu.uid)?"requested":"none");
+const supportLabel=uid=>{const s=supportState(uid);return s==="supporting"?"Supporting":s==="requested"?"Requested":"Support";};
+const miniSupportBtn=uid=>`<button class="mini-follow-btn ${supportState(uid)==="none"?"btn-follow":"btn-following"}" onclick="event.stopPropagation();toggleFollow('${jid(uid)}')">${supportLabel(uid)}</button>`;
+// Private account: sirf khud, supporters aur admin dekh sakte hain
+const canSeeUser=uid=>uid===cu.uid||isAdmin()||!getUser(uid).isPrivate||isFollowing(uid);
+const visiblePosts=()=>posts.filter(p=>canSeeUser(p.uid));
+const lockMark=u=>u?.isPrivate?`<span class="lock-ic">${icon("lock",12)}</span>`:"";
+
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById("toast");
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+// SVG icons (emoji ki jagah)
+const ICONS={
+  home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  plusSquare:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
+  chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  send:'<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>',
+  heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+  bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  back:'<path d="M15 18l-6-6 6-6"/>',
+  chevR:'<path d="M9 18l6-6-6-6"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  edit:'<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+  clip:'<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+  more:'<circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
+  camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  pushpin:'<path d="M12 17v5"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24z"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  play:'<path d="M6 4l14 8-14 8z"/>',
+  help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  check:'<path d="M20 6L9 17l-5-5"/>',
+  checks:'<path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  volume2:'<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>',
+  volumeX:'<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M23 9l-6 6M17 9l6 6"/>',
+  type:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+  reel:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 9h18"/><path d="M8.5 3L11 9M14 3l2.5 6"/><path d="M10.5 13l4 2.5-4 2.5z"/>',
+  pause:'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+  file:'<path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/>',
+  navigation:'<path d="M3 11l19-9-9 19-2-8z"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>'
+};
+const icon=(n,s=22,cls="")=>`<svg class="ic${cls?" "+cls:""}" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
+
+// Avatar: photo → emoji (jo user ne chuna) → user icon
+const avInner=(u,s=18)=>u?.photoURL?`<img src="${esc(u.photoURL)}"/>`:(u?.emoji?esc(u.emoji):icon("user",s));
+const avEl=(u,size="46px")=>{
+  const s=parseInt(size);
+  if(u?.photoURL)return `<div style="width:${size};height:${size};border-radius:50%;overflow:hidden;flex-shrink:0"><img src="${esc(u.photoURL)}" style="width:100%;height:100%;object-fit:cover"/></div>`;
+  return `<div style="width:${size};height:${size};border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));display:flex;align-items:center;justify-content:center;font-size:${s/2.2}px;flex-shrink:0;color:#fff">${u?.emoji?esc(u.emoji):icon("user",Math.round(s*0.5))}</div>`;
+};
+
+const uploadMedia=async(file,kind)=>{
+  const fd=new FormData();
+  fd.append("file",file);fd.append("upload_preset",UPLOAD_PRESET);fd.append("cloud_name",CLOUD_NAME);
+  const t=file.type||"";
+  const isVid=kind==="video"||t.startsWith("video/")||t.startsWith("audio/");
+  const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${isVid?"video":"image"}/upload`,{method:"POST",body:fd});
+  const data=await res.json();
+  if(data.error)throw new Error(data.error.message);
+  return {url:data.secure_url,type:t.startsWith("audio/")?"audio":(isVid?"video":"image")};
+};
+
+// Blue tick SVG badge - bilkul Instagram jaisa
+const BLUE_BADGE = `<svg width="14" height="14" viewBox="0 0 22 22" style="display:inline-block;vertical-align:middle;margin-left:3px" xmlns="http://www.w3.org/2000/svg"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.438 1.69-.882.445-.47.749-1.055.878-1.688.13-.633.08-1.29-.144-1.896.587-.274 1.087-.705 1.443-1.245.356-.54.555-1.17.574-1.817zm-9.217 3.97l-3.65-3.648 1.062-1.063 2.588 2.587 4.634-4.637 1.063 1.062z" fill="#1d9bf0"/></svg>`;
+
+// Crown sirf "connectify" (admin) ke liye — admin chahe toh band kar sakta hai (showCrown:false)
+const hasCrown=u=>!!u&&u.username===ADMIN_USERNAME&&u.showCrown!==false;
+const unameDisplay=u=>{
+  if(!u)return "";
+  let s=`@${esc(u.username||u.name)}`;
+  if(hasCrown(u))s+=" 👑";
+  if(u.blueTick)s+=BLUE_BADGE;
+  return s;
+};
+
+// ── RENDER ────────────────────────────────────────────────────────────
+function render(skipSave){
+  if(!skipSave)saveScroll();
+  releaseMedia();
+  if(!cu){stopSong();renderAuth();return;}
+  if(needsUsername()){stopSong();renderUsernameSetup();return;}
+  if(lightboxSrc){
+    stopSong();
+    root.innerHTML=`<div class="lb" onclick="closeLB()">${lightboxType==="video"?`<video src="${esc(lightboxSrc)}" controls autoplay playsinline onclick="event.stopPropagation()"></video>`:`<img src="${esc(lightboxSrc)}"/>`}<button class="lb-close" aria-label="Band karo">${icon("x",22)}</button></div>`;
+    return;
+  }
+  if(storyViewing){renderStoryViewer();return;}
+  if(showComments){stopSong();renderComments();return;}
+  if(showUserList){stopSong();renderUserList();return;}
+  if(showRequests){stopSong();renderRequests();return;}
+  if(showHelp){stopSong();renderHelp();return;}
+  if(showHelpAdmin){stopSong();renderHelpAdmin();return;}
+
+  const scr=currentScreen.screen, data=currentScreen.data;
+  if(scr!=="chatRoom"){stopMsgListeners();stopPresenceWatch();}
+  if(scr==="userProfile"){stopSong();renderUserProfile(data);return;}
+  if(scr==="chatRoom"){stopSong();renderChatRoom(data);return;}
+  const tab=TABS.includes(scr)?scr:"feed";
+  if(overlayOpen()||(tab!=="feed"&&tab!=="klyp"))stopSong();
+  renderMain(tab);
+}
+
+// ── AUTH ──────────────────────────────────────────────────────────────
+function renderAuth(){
+  root.innerHTML=`
+  <div class="auth-screen">
+    <div class="auth-box">
+      <div class="auth-logo"><img class="logo-img" src="data:image/webp;base64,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" alt="ApnaAdda"/><h1>ApnaAdda</h1><p>Apni duniya • Share karo • Connect karo</p></div>
+      <button class="google-btn" id="gBtn" onclick="googleLogin()">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Google se Login
+      </button>
+      <div class="divider"><div class="divider-line"></div><span class="divider-text">YA</span><div class="divider-line"></div></div>
+      <div class="tabs">
+        <button class="tab ${!authIsReg?"on":""}" onclick="setAuthTab(false)">Login</button>
+        <button class="tab ${authIsReg?"on":""}" onclick="setAuthTab(true)">Register</button>
+      </div>
+      ${authErr?`<div class="err">${esc(authErr)}</div>`:""}
+      ${authIsReg?`
+        <div class="field"><label>Poora Naam</label><input type="text" id="nameI" placeholder="Sahil Yadav"/></div>
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="unameI" placeholder="sahil_yadav" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9._]/g,'')"/>
+          <div class="field-hint">Sirf lowercase letters, numbers, _ aur . use karo</div>
+        </div>
+      `:""}
+      <div class="field"><label>Email</label><input type="email" id="emailI" placeholder="email@example.com"/></div>
+      <div class="field"><label>Password</label><input type="password" id="passI" placeholder="password (6+ chars)..." onkeydown="if(event.key==='Enter')emailAuth()"/></div>
+      <button class="auth-btn" id="authBtn" onclick="emailAuth()">${authIsReg?"Account Banao":"Login Karo"}</button>
+    </div>
+  </div>`;
+}
+
+window.setAuthTab=r=>{authIsReg=r;authErr="";render();};
+
+const AVATAR_EMOJIS=["😎","🤩","🔥","💪","⚡","🌟","🎯","🚀","💎","🦁","🐯","🦊"];
+// Naye user ka doc — username KHALI rehta hai, user ko khud chunna padta hai
+const baseUserDoc=user=>({
+  name:user.displayName||"User",username:"",email:user.email||"",photoURL:user.photoURL||null,
+  emoji:AVATAR_EMOJIS[Math.floor(Math.random()*AVATAR_EMOJIS.length)],bio:"",uid:user.uid,
+  following:[],followers:[],supportRequests:[],isPrivate:false,blueTick:false,
+  createdAt:serverTimestamp(),online:true
+});
+
+window.googleLogin=async()=>{
+  const btn=document.getElementById("gBtn");
+  if(btn){btn.disabled=true;btn.textContent="Ruko...";}
+  try{
+    const res=await signInWithPopup(auth,gPro);
+    const user=res.user;
+    const ref=doc(db,"users",user.uid);
+    const snap=await getDoc(ref);
+    if(!snap.exists()){
+      // Gmail ke naam se username apne aap NAHI banta — user ko khud daalna padega
+      await setDoc(ref,baseUserDoc(user));
+    }else{
+      const d=snap.data();
+      await updateDoc(ref,{online:true,...(d.photoURL?{}:{photoURL:user.photoURL||null})});
+    }
+  }catch(e){authErr="Google login failed. "+e.message;render();}
+};
+
+window.emailAuth=async()=>{
+  const btn=document.getElementById("authBtn");
+  const email=document.getElementById("emailI")?.value.trim();
+  const pass=document.getElementById("passI")?.value;
+  const name=document.getElementById("nameI")?.value.trim();
+  const uname=document.getElementById("unameI")?.value.trim();
+  if(!email||!pass){authErr="Email aur password chahiye!";render();return;}
+  if(authIsReg){
+    if(!name){authErr="Naam daalo!";render();return;}
+    if(!uname||uname.length<3){authErr="Username 3+ chars ka hona chahiye!";render();return;}
+    if(uname===ADMIN_USERNAME){authErr="Yeh username nahi le sakte, koi aur chuno!";render();return;}
+  }
+  if(btn){btn.disabled=true;btn.textContent="Ruko...";}
+  try{
+    if(authIsReg){
+      const usnap=await getDocs(query(collection(db,"users"),where("username","==",uname)));
+      if(!usnap.empty){authErr="Yeh username already le chuka hai koi!";render();return;}
+      const cred=await createUserWithEmailAndPassword(auth,email,pass);
+      await updateProfile(cred.user,{displayName:name});
+      await setDoc(doc(db,"users",cred.user.uid),{
+        ...baseUserDoc({uid:cred.user.uid,displayName:name,email,photoURL:null}),username:uname
+      });
+    }else{
+      await signInWithEmailAndPassword(auth,email,pass);
+    }
+  }catch(e){
+    authErr=e.code==="auth/user-not-found"?"User nahi mila! Pehle register karo.":e.code==="auth/wrong-password"?"Password galat hai!":e.code==="auth/invalid-credential"?"Email ya password galat hai!":e.code==="auth/email-already-in-use"?"Email already use ho rahi hai!":e.code==="auth/weak-password"?"Password 6+ chars ka hona chahiye!":e.message;
+    render();
+  }
+};
+
+// Google se aaye naye user ke liye: apna username chuno
+function renderUsernameSetup(){
+  root.innerHTML=`
+  <div class="auth-screen">
+    <div class="auth-box">
+      <div class="auth-logo"><div class="logo-mark">${icon("user",32)}</div><h1>Username chuno</h1><p>Ye tumhari pehchaan hogi. Log isi se tumhe dhundhenge.</p></div>
+      ${authErr?`<div class="err">${esc(authErr)}</div>`:""}
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="newUname" placeholder="sahil_yadav" maxlength="20" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"
+          oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9._]/g,'')" onkeydown="if(event.key==='Enter')saveUsername()"/>
+        <div class="field-hint">3 se 20 characters: a-z, 0-9, _ aur .  (baad mein Edit Profile se badal sakte ho)</div>
+      </div>
+      <button class="auth-btn" id="unameBtn" onclick="saveUsername()">Aage Badho</button>
+      <button class="link-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </div>`;
+}
+window.saveUsername=async()=>{
+  const uname=(document.getElementById("newUname")?.value||"").trim().toLowerCase();
+  const btn=document.getElementById("unameBtn");
+  const fail=m=>{authErr=m;render();const i=document.getElementById("newUname");if(i)i.value=uname;};
+  if(!/^[a-z0-9._]{3,20}$/.test(uname))return fail("Username 3 se 20 characters ka hona chahiye (a-z, 0-9, _ aur .)");
+  if(uname===ADMIN_USERNAME)return fail("Yeh username nahi le sakte, koi aur chuno");
+  if(btn){btn.disabled=true;btn.textContent="Ruko...";}
+  try{
+    const q=await getDocs(query(collection(db,"users"),where("username","==",uname)));
+    if(q.docs.some(d=>d.id!==cu.uid))return fail("Yeh username already kisi aur ka hai!");
+    await updateDoc(doc(db,"users",cu.uid),{username:uname});
+    authErr="";
+    await refreshUsers();
+    render();
+  }catch(e){fail("Save nahi hua: "+e.message);}
+};
+
+// ── MAIN ──────────────────────────────────────────────────────────────
+function renderMain(tab){
+  let topbar="", content="";
+  if(tab==="feed"){
+    topbar=`<div class="topbar"><h2>ApnaAdda</h2><button class="icon-btn" onclick="goNewPost()" aria-label="Naya post">${icon("plus",24)}</button><button class="icon-btn" onclick="goTab('messages')" aria-label="Messages">${icon("chat",22)}</button></div>`;
+    content=renderFeed();
+  }else if(tab==="klyp"){
+    topbar=`<div class="topbar"><h2>Klyps</h2><button class="icon-btn" onclick="goNewKlyp()" aria-label="Naya klyp">${icon("plus",24)}</button></div>`;
+    content=renderKlyps();
+  }else if(tab==="search"){
+    topbar=`<div class="topbar"><h2>Search</h2></div>`;
+    content=renderSearch();
+  }else if(tab==="messages"){
+    topbar=`<div class="topbar"><h2>Messages</h2><button class="icon-btn" onclick="openGroupModal()" aria-label="Naya group">${icon("plus",24)}</button></div>`;
+    content=renderMsgList();
+  }else if(tab==="profile"){
+    topbar=`<div class="topbar"><h2>@${esc(myData?.username||"profile")}</h2><button class="icon-btn" onclick="showEditProf()" aria-label="Profile edit">${icon("edit",21)}</button><button class="icon-btn" onclick="openHelp()" aria-label="Help">${icon("help",22)}</button><button class="icon-btn" onclick="doLogout()" aria-label="Logout">${icon("logout",21)}</button></div>`;
+    content=renderMyProfile();
+  }
+  const navBtn=(t,ic,label)=>`<button class="nav-btn ${tab===t?"on":""}" onclick="goTab('${t}')"><span class="nav-icon">${ic}</span>${label}</button>`;
+  const screenOpen=tab==="klyp"?`<div class="screen klyp-screen" id="mainScreen">`:`<div class="screen" id="mainScreen" data-sc="main:${tab}">`;
+  root.innerHTML=`
+    <div class="app">
+      ${topbar}
+      ${screenOpen}${content}</div>
+      <div class="bottom-nav">
+        ${navBtn("feed",icon("home",24),"Home")}
+        ${navBtn("klyp",icon("reel",24),"Klyp")}
+        ${navBtn("search",icon("search",24),"Search")}
+        ${navBtn("messages",icon("chat",24),"Chat")}
+        ${navBtn("profile",myData?.photoURL?`<img src="${esc(myData.photoURL)}"/>`:icon("user",24),"Profile")}
+      </div>
+    </div>
+    ${showNewPost?renderNewPostModal():""}
+    ${showEditProfile?renderEditProfileModal():""}
+    ${showNewGroup?renderGroupModal():""}`;
+  restoreScroll();
+  if(!overlayOpen())setupMedia(tab);
+}
+
+// ── STORIES: data ─────────────────────────────────────────────────────
+const STORY_TTL=24*60*60*1000;   // story 24 ghante tak (Instagram jaisa)
+const STORY_IMG_MS=5000;         // photo story 5 sec
+let storyTimer=null, storyQueue=[], storyToken=0;
+let storyStartedAt=0, storyDur=0, storyRemaining=0;
+const viewedSent=new Set();
+let seenStories=new Set();
+try{seenStories=new Set(JSON.parse(localStorage.getItem("apnaadda_seen_stories")||"[]"));}catch(e){}
+
+const storiesOf=uid=>stories.filter(s=>s.uid===uid).sort((a,b)=>a.ts-b.ts);
+const allSeen=uid=>storiesOf(uid).every(s=>seenStories.has(s.id));
+function markSeen(id){
+  if(seenStories.has(id))return;
+  seenStories.add(id);
+  try{localStorage.setItem("apnaadda_seen_stories",JSON.stringify([...seenStories].slice(-300)));}catch(e){}
+}
+// Tray ka order: pehle meri (agar hai), phir jin ki story abhi tak nahi dekhi, phir baaki
+function trayUids(){
+  const others=allUsers
+    .filter(u=>u.id!==cu.uid&&isFollowing(u.id)&&storiesOf(u.id).length)
+    .map(u=>({id:u.id,seen:allSeen(u.id),last:storiesOf(u.id).slice(-1)[0].ts}))
+    .sort((a,b)=>(a.seen-b.seen)||(b.last-a.last))
+    .map(o=>o.id);
+  return storiesOf(cu.uid).length?[cu.uid,...others]:others;
+}
+function timeAgo(ms){
+  const m=Math.floor((Date.now()-ms)/60000);
+  if(m<1)return "Abhi";
+  if(m<60)return m+" min pehle";
+  return Math.floor(m/60)+" ghante pehle";
+}
+
+// ── FEED ──────────────────────────────────────────────────────────────
+function renderFeed(){
+  const mine=storiesOf(cu.uid);
+  let html=`<div class="stories-wrap">
+    <div class="story-item" onclick="${mine.length?`viewStory('${jid(cu.uid)}')`:"goNewStory()"}">
+      <div class="story-ring ${mine.length?"mine":"none"}">
+        <div class="story-av">${avInner(myData,22)}</div>
+        <button class="story-add" onclick="event.stopPropagation();goNewStory()" aria-label="Story lagao">${icon("plus",12)}</button>
+      </div>
+      <div class="story-name">Tumhari</div>
+    </div>
+    ${trayUids().filter(id=>id!==cu.uid).map(id=>{
+      const u=getUser(id);
+      return `<div class="story-item" onclick="viewStory('${jid(id)}')">
+        <div class="story-ring ${allSeen(id)?"seen":"unseen"}"><div class="story-av">${avInner(u,22)}</div></div>
+        <div class="story-name">${esc(u.username||u.name)}</div>
+      </div>`;
+    }).join("")}
+  </div>`;
+
+  const feedPosts=posts.filter(p=>p.uid===cu.uid||(myData?.following||[]).includes(p.uid));
+  if(!feedPosts.length){html+=`<div class="empty-state"><div class="e-icon">${icon("camera",48)}</div><div class="e-text">Koi post nahi!<br/>Kisi ko support karo ya post karo.</div></div>`;return html;}
+
+  feedPosts.forEach(p=>{
+    const user=getUser(p.uid);
+    const liked=(p.likes||[]).includes(cu.uid);
+    const saved=isSaved(p.id);
+    const mtype=p.mediaType==="video"?"video":"image";
+    const pid=jid(p.id), puid=jid(p.uid);
+    const hasSong=!!p.songUrl;
+    const hasAudio=mtype==="video"||hasSong;
+    html+=`<div class="post-card">
+      <div class="post-header">
+        <div class="post-av" onclick="goProfile('${puid}')">${avInner(user,18)}</div>
+        <div style="flex:1;cursor:pointer" onclick="goProfile('${puid}')">
+          <div class="post-uname">${unameDisplay(user)}</div>
+          ${p.location?`<div class="post-loc">${icon("pin",11)}<span>${esc(p.location)}</span></div>`:""}
+        </div>
+        <button class="post-more" aria-label="More">${icon("more",20)}</button>
+      </div>
+      <div class="post-media" data-pid="${pid}"${hasSong?` data-songurl="${esc(p.songUrl)}"`:""} onclick="mediaTap('${pid}',this)">
+        ${mtype==="video"?`<video src="${esc(p.mediaUrl)}" loop playsinline preload="metadata" data-vol="1"${hasSong?' data-hassong="1" muted':""}></video>`:`<img src="${esc(p.mediaUrl)}" loading="lazy"/>`}
+        ${hasAudio?`<div class="snd-flash">${icon("volume2",34,"v-on")}${icon("volumeX",34,"v-off")}</div><div class="snd-badge">${icon("volume2",15,"v-on")}${icon("volumeX",15,"v-off")}</div>`:""}
+        ${hasSong?`<div class="song-chip">${icon("music",12)}<span>${songText(p)}</span></div>`:""}
+      </div>
+      <div class="post-actions">
+        <button class="action-btn ${liked?"liked":""}" id="lb_${pid}" onclick="toggleLike('${pid}')" aria-label="Like">${icon("heart",26,liked?"fill":"")}</button>
+        <button class="action-btn" onclick="openCmts('${pid}')" aria-label="Comment">${icon("chat",26)}</button>
+        <button class="action-btn" onclick="sharePost('${pid}')" aria-label="Share">${icon("send",25)}</button>
+        <button class="action-btn save-btn ${saved?"on":""}" id="sv_${pid}" onclick="toggleSave('${pid}')" aria-label="Save">${icon("bookmark",25,saved?"fill":"")}</button>
+      </div>
+      <div class="post-likes" id="lk_${pid}">${(p.likes||[]).length} likes</div>
+      ${p.caption?`<div class="post-caption"><b>${unameDisplay(user)}</b> ${esc(p.caption)}</div>`:""}
+      <div class="view-cmts" id="cm_${pid}" onclick="openCmts('${pid}')">${(p.comments||[]).length?`${(p.comments||[]).length} comments dekho`:"Pehla comment karo"}</div>
+      ${isAdmin()?`<button class="admin-del-btn" onclick="adminDelPost('${pid}')">${icon("trash",14)}Post Delete Karo (Admin)</button>`:""}
+      <div class="post-time">${fmtDate(p.createdAt)}</div>
+    </div>`;
+  });
+  return html;
+}
+
+// ── SEARCH (accounts + posts + video suggestions) ─────────────────────
+function postMatches(p,ql){
+  if(!ql)return true;
+  const u=getUser(p.uid);
+  return (p.caption||"").toLowerCase().includes(ql)||(p.location||"").toLowerCase().includes(ql)||(u.username||"").toLowerCase().includes(ql)||(u.name||"").toLowerCase().includes(ql);
+}
+const newest=(a,b)=>toMs(b.createdAt)-toMs(a.createdAt);
+
+// Search bar ke neeche videos: khali search = "Suggested videos", likhne par = matching "Videos"
+function videoStripHTML(q){
+  const ql=q.trim().toLowerCase();
+  let vids=visiblePosts().filter(p=>p.mediaType==="video"&&p.uid!==cu.uid&&postMatches(p,ql));
+  vids.sort(ql?newest:((a,b)=>((b.likes||[]).length-(a.likes||[]).length)||newest(a,b)));
+  vids=vids.slice(0,12);
+  if(!vids.length)return "";
+  return `<div class="sug-title">${ql?"Videos":"Suggested videos"}</div>
+    <div class="sug-row">${vids.map(p=>`<div class="sug-vid" onclick="openLB('${encAttr(p.mediaUrl)}','video')">
+      <video src="${esc(p.mediaUrl)}#t=0.1" muted playsinline preload="metadata"></video>
+      <div class="sug-play">${icon("play",16,"fill")}</div>
+      <div class="sug-likes">${icon("heart",11,"fill")} ${(p.likes||[]).length}</div>
+    </div>`).join("")}</div>`;
+}
+function searchRows(q){
+  const ql=(q||"").trim().toLowerCase().replace(/^@/,"");
+  const filtered=allUsers.filter(u=>u.id!==cu.uid&&u.username&&(!ql||(u.username||"").toLowerCase().includes(ql)||(u.name||"").toLowerCase().includes(ql)));
+  if(!filtered.length)return `<div class="empty-state"><div class="e-icon">${icon("users",48)}</div><div class="e-text">Koi account nahi mila!</div></div>`;
+  return filtered.map(u=>`<div class="people-item" onclick="goProfile('${jid(u.id)}')">
+      ${avEl(u)}
+      <div style="flex:1;min-width:0">
+        <div class="people-uname">${unameDisplay(u)}${lockMark(u)}</div>
+        <div class="people-name">${esc(u.name)}</div>
+        <div class="people-fol">${(u.followers||[]).length} supporters</div>
+      </div>
+      ${miniSupportBtn(u.id)}
+    </div>`).join("");
+}
+function postsResultsHTML(q){
+  const ql=q.trim().toLowerCase().replace(/^@/,"");
+  const list=visiblePosts().filter(p=>postMatches(p,ql)).sort(newest);
+  if(!list.length)return `<div class="empty-state"><div class="e-icon">${icon("camera",48)}</div><div class="e-text">Koi post nahi mili!</div></div>`;
+  return `<div class="posts-grid">${postsGrid(list,"")}</div>`;
+}
+function searchBodyHTML(){
+  return videoStripHTML(searchQ)+(searchTab==="accounts"?searchRows(searchQ):postsResultsHTML(searchQ));
+}
+function renderSearch(){
+  return `<div class="search-bar">
+    <input class="search-input" id="searchInp" placeholder="Accounts ya posts search karo..."
+      value="${esc(searchQ)}"
+      oninput="updateSearch(this.value)"
+      onfocus="this.setSelectionRange(this.value.length,this.value.length)"
+      inputmode="search"
+      autocomplete="off"
+      autocorrect="off"
+      spellcheck="false"
+    />
+  </div>
+  <div class="s-tabs">
+    <button class="s-tab ${searchTab==="accounts"?"on":""}" onclick="setSearchTab('accounts')">Accounts</button>
+    <button class="s-tab ${searchTab==="posts"?"on":""}" onclick="setSearchTab('posts')">Posts</button>
+  </div>
+  <div id="searchBody">${searchBodyHTML()}</div>`;
+}
+// Sirf neeche ka hissa update karo, keyboard band mat ho
+window.updateSearch=q=>{
+  searchQ=q;
+  const el=document.getElementById("searchBody");
+  if(el)el.innerHTML=searchBodyHTML();
+};
+window.setSearchTab=t=>{searchTab=t==="posts"?"posts":"accounts";render();};
+
+// ── MESSAGES LIST ─────────────────────────────────────────────────────
+const roomsSorted=()=>[...rooms].sort((a,b)=>toMs(b.lastAt)-toMs(a.lastAt));
+const isUnread=r=>!!r.lastUid&&r.lastUid!==cu.uid&&toMs(r.lastAt)>toMs(r.seen&&r.seen[cu.uid]);
+function renderMsgList(){
+  const newGroup=`<div class="chat-item new-group" onclick="openGroupModal()">
+      <div class="chat-av">${icon("users",20)}</div>
+      <div style="flex:1;min-width:0"><div class="chat-uname">Naya Group banao</div><div class="chat-prev">Doston ke saath group chat</div></div>
+    </div>`;
+  if(!rooms.length)return newGroup+`<div class="empty-state"><div class="e-icon">${icon("chat",48)}</div><div class="e-text">Koi message nahi!<br/>Profile pe jao aur message karo.</div></div>`;
+  return newGroup+roomsSorted().map(r=>{
+    const oid=r.type==="dm"?r.members?.find(m=>m!==cu.uid):null;
+    const other=oid?getUser(oid):{};
+    const uname=r.type==="group"?esc(r.name):`@${esc(other.username||other.name||"user")}`;
+    const unread=isUnread(r);
+    const prev=r.lastText||(r.type==="group"?`${(r.members||[]).length} members`:(other.name||""));
+    return `<div class="chat-item${unread?" unread":""}" onclick="goRoom('${jid(r.id)}')">
+      <div class="chat-av">${r.type==="group"?icon("users",20):avInner(other,20)}</div>
+      <div style="flex:1;min-width:0"><div class="chat-uname">${uname}</div><div class="chat-prev">${esc(prev)}</div></div>
+      ${unread?`<span class="unread-dot"></span>`:""}
+    </div>`;
+  }).join("");
+}
+
+// ── MY PROFILE ────────────────────────────────────────────────────────
+function postsGrid(list,emptyText){
+  return list.map(p=>`<div class="grid-post" onclick="openLB('${encAttr(p.mediaUrl)}','${p.mediaType==="video"?"video":"image"}')">
+      ${p.mediaType==="video"?`<video src="${esc(p.mediaUrl)}" muted></video><div class="grid-play">${icon("play",14,"fill")}</div>`:`<img src="${esc(p.mediaUrl)}" loading="lazy"/>`}
+      <div class="grid-post-ov">${icon("heart",14,"fill")} ${(p.likes||[]).length}</div>
+    </div>`).join("")||`<div style="grid-column:span 3;padding:40px;text-align:center;color:var(--t3);font-size:13px">${emptyText}</div>`;
+}
+function renderMyProfile(){
+  const myPosts=posts.filter(p=>p.uid===cu.uid);
+  const reqN=(myData?.supportRequests||[]).length;
+  return `
+    <div style="position:relative">
+      <div class="prof-cover"></div>
+      <div class="prof-av-wrap"><div class="prof-pic">${avInner(myData,34)}</div></div>
+    </div>
+    <div class="prof-body">
+      <div class="prof-name-row">
+        <div class="prof-name">${esc(myData?.name||"User")}</div>
+      </div>
+      <div class="prof-uname-tag">@${esc(myData?.username||"username")}${lockMark(myData)}</div>
+      ${myData?.bio?`<div class="prof-bio">${esc(myData.bio)}</div>`:""}
+      <div class="prof-stats">
+        <div class="stat-item"><span class="stat-num">${myPosts.length}</span><span class="stat-lbl">Posts</span></div>
+        <div class="stat-item" onclick="openUserList('${jid(cu.uid)}','followers')"><span class="stat-num">${(myData?.followers||[]).length}</span><span class="stat-lbl">Supporters</span></div>
+        <div class="stat-item" onclick="openUserList('${jid(cu.uid)}','following')"><span class="stat-num">${(myData?.following||[]).length}</span><span class="stat-lbl">Supporting</span></div>
+      </div>
+      <div class="prof-btns">
+        <button class="prof-btn" onclick="showEditProf()">${icon("edit",15)}Edit Profile</button>
+        <button class="prof-btn" onclick="goNewPost()">${icon("plus",16)}Post Karo</button>
+      </div>
+      ${(myData?.isPrivate||reqN)?`<div class="req-row" onclick="openRequests()">${icon("users",18)}<span>Support Requests</span>${reqN?`<b class="badge">${reqN}</b>`:""}${icon("chevR",18)}</div>`:""}
+    </div>
+    ${isAdmin()?renderAdminPanel():""}
+    <div class="posts-grid">${postsGrid(myPosts,"Koi post nahi abhi")}</div>`;
+}
+
+// ── ADMIN PANEL ────────────────────────────────────────────────────────
+function adminListHTML(){
+  const q=adminSearchQ.toLowerCase();
+  const others=allUsers.filter(u=>u.id!==cu.uid&&(!q||(u.username||"").includes(q)));
+  return others.slice(0,10).map(u=>`
+      <div class="admin-user-item">
+        ${avEl(u,"32px")}
+        <span style="flex:1;font-size:13px;color:var(--t);font-weight:700">@${esc(u.username||u.name)}</span>
+        <button class="tick-btn ${u.blueTick?"rem":"add"}" onclick="toggleBlueTick('${jid(u.id)}',${u.blueTick?"true":"false"})">${u.blueTick?"Tick Hatao":"Blue Tick Do"}</button>
+      </div>`).join("");
+}
+function renderAdminPanel(){
+  const crownOn=myData?.showCrown!==false;
+  return `<div class="admin-panel">
+    <h4>Admin Controls — Sirf Tumhare Liye</h4>
+    <div class="admin-me-prev">${unameDisplay(myData)}</div>
+    <div class="switch-row"><div class="sw-t"><b>Crown</b><span>Naam ke saath crown dikhao</span></div><button class="switch ${crownOn?"on":""}" onclick="toggleMyCrown()" aria-label="Crown on off"></button></div>
+    <div class="switch-row"><div class="sw-t"><b>Blue tick</b><span>Apne naam par blue tick lagao</span></div><button class="switch ${myData?.blueTick?"on":""}" onclick="toggleMyTick()" aria-label="Blue tick on off"></button></div>
+    <div class="req-row" onclick="openHelpAdmin()">${icon("help",18)}<span>Help Requests</span>${icon("chevR",18)}</div>
+    <input class="admin-search" placeholder="Username se user dhundho..." value="${esc(adminSearchQ)}" oninput="updateAdminSearch(this.value)"/>
+    <div id="adminList">${adminListHTML()}</div>
+  </div>`;
+}
+// Sirf list update karo, search box ka focus na jaye
+window.updateAdminSearch=q=>{adminSearchQ=q;const el=document.getElementById("adminList");if(el)el.innerHTML=adminListHTML();};
+
+async function refreshUsers(){
+  const snap=await getDocs(collection(db,"users"));
+  allUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
+  myData=allUsers.find(u=>u.id===cu.uid);
+  lastUserSig=userSig();
+}
+
+// Admin apne liye crown on/off aur blue tick
+window.toggleMyCrown=async()=>{
+  if(!isAdmin())return;
+  try{
+    await updateDoc(doc(db,"users",cu.uid),{showCrown:myData.showCrown===false});
+    await refreshUsers();render();
+  }catch(e){showToast("Nahi ho paya, dobara try karo");}
+};
+window.toggleMyTick=async()=>{
+  if(!isAdmin())return;
+  try{
+    await updateDoc(doc(db,"users",cu.uid),{blueTick:!myData.blueTick});
+    await refreshUsers();render();
+  }catch(e){showToast("Nahi ho paya, dobara try karo");}
+};
+window.toggleBlueTick=async(uid,hasTick)=>{
+  if(!isAdmin()){alert("Sirf admin yeh kar sakta hai!");return;}
+  await updateDoc(doc(db,"users",uid),{blueTick:!hasTick});
+  await refreshUsers();
+  render();
+};
+window.adminDelPost=async postId=>{
+  if(!isAdmin()){alert("Sirf admin yeh kar sakta hai!");return;}
+  if(!confirm("Yeh post delete karna chahte ho?"))return;
+  await deleteDoc(doc(db,"posts",postId));
+  posts=posts.filter(p=>p.id!==postId);
+  render();
+};
+
+// ── USER PROFILE ──────────────────────────────────────────────────────
+function renderUserProfile(uid){
+  const u=getUser(uid);
+  const sId=jid(uid);
+  const canSee=canSeeUser(uid);
+  const uPosts=posts.filter(p=>p.uid===uid);
+  const listClick=type=>canSee?`onclick="openUserList('${sId}','${type}')"`:"";
+  root.innerHTML=`
+    <div class="app">
+      <div class="topbar">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <h2>${hasCrown(u)?"👑 ":""}@${esc(u.username||u.name)}</h2>
+      </div>
+      <div class="screen" data-sc="profile:${sId}">
+        <div style="position:relative">
+          <div class="prof-cover"></div>
+          <div class="prof-av-wrap"><div class="prof-pic">${avInner(u,34)}</div></div>
+        </div>
+        <div class="prof-body">
+          <div class="prof-name-row">
+            <div class="prof-name">${esc(u.name)}</div>
+          </div>
+          <div class="prof-uname-tag">@${esc(u.username||u.name)}${lockMark(u)}</div>
+          ${u.bio?`<div class="prof-bio">${esc(u.bio)}</div>`:""}
+          <div class="prof-stats">
+            <div class="stat-item"><span class="stat-num">${uPosts.length}</span><span class="stat-lbl">Posts</span></div>
+            <div class="stat-item" ${listClick("followers")}><span class="stat-num">${(u.followers||[]).length}</span><span class="stat-lbl">Supporters</span></div>
+            <div class="stat-item" ${listClick("following")}><span class="stat-num">${(u.following||[]).length}</span><span class="stat-lbl">Supporting</span></div>
+          </div>
+          <div class="prof-btns">
+            <button class="prof-btn ${supportState(uid)==="none"?"follow-btn-p":""}" onclick="toggleFollow('${sId}')">${supportLabel(uid)}</button>
+            <button class="prof-btn" onclick="startDM('${sId}')">${icon("chat",16)}Message</button>
+          </div>
+        </div>
+        ${canSee
+          ?`<div class="posts-grid">${postsGrid(uPosts,"Koi post nahi")}</div>`
+          :`<div class="private-box">${icon("lock",38)}<b>Ye account private hai</b><span>Posts aur stories dekhne ke liye Support karo</span></div>`}
+        ${isAdmin()?`<div class="admin-panel"><h4>Admin: Is User ke Liye</h4>
+          <button class="tick-btn ${u.blueTick?"rem":"add"}" onclick="toggleBlueTick('${sId}',${u.blueTick?"true":"false"})" style="width:100%;padding:10px;border-radius:10px">${u.blueTick?"Blue Tick Hatao":"Blue Tick Do"}</button>
+        </div>`:""}
+      </div>
+    </div>`;
+  restoreScroll();
+}
+
+window.goProfile=uid=>{
+  if(uid===cu.uid){goTab("profile");return;}
+  pushScreen("userProfile",uid);
+};
+
+// ── SUPPORTERS / SUPPORTING LIST ──────────────────────────────────────
+window.openUserList=(uid,type)=>{
+  if(!canSeeUser(uid)){showToast("Ye account private hai");return;}
+  showUserList={uid,type};
+  delete scrollMem[`list:${jid(uid)}:${type}`];
+  render();
+};
+function renderUserList(){
+  const {uid,type}=showUserList;
+  const u=getUser(uid);
+  const ids=type==="followers"?(u.followers||[]):(u.following||[]);
+  const users=ids.map(id=>getUser(id)).filter(x=>x.id);
+  root.innerHTML=`
+    <div class="user-list-screen">
+      <div class="user-list-hdr">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <h3>${type==="followers"?"Supporters":"Supporting"} (${users.length})</h3>
+        <div style="width:34px"></div>
+      </div>
+      <div class="screen" data-sc="list:${jid(uid)}:${type}">
+        ${users.length?users.map(x=>`
+          <div class="people-item" onclick="closeUserList();goProfile('${jid(x.id)}')">
+            ${avEl(x)}
+            <div style="flex:1;min-width:0">
+              <div class="people-uname">${unameDisplay(x)}${lockMark(x)}</div>
+              <div class="people-name">${esc(x.name)}</div>
+            </div>
+            ${x.id!==cu.uid?miniSupportBtn(x.id):""}
+          </div>`).join(""):`<div class="empty-state"><div class="e-icon">${icon("users",48)}</div><div class="e-text">Koi nahi abhi</div></div>`}
+      </div>
+    </div>`;
+  restoreScroll();
+}
+window.closeUserList=()=>{showUserList=null;render();};
+
+// ── SUPPORT (pehle Follow) + private account requests ─────────────────
+// Database ke field naam (followers / following) wahi hain — purana data safe rahega
+window.toggleFollow=async uid=>{
+  const st=supportState(uid);
+  try{
+    if(st==="supporting"){
+      await updateDoc(doc(db,"users",cu.uid),{following:arrayRemove(uid)});
+      await updateDoc(doc(db,"users",uid),{followers:arrayRemove(cu.uid)});
+    }else if(st==="requested"){
+      await updateDoc(doc(db,"users",uid),{supportRequests:arrayRemove(cu.uid)});
+      showToast("Request wapas le li");
+    }else if(getUser(uid).isPrivate){
+      await updateDoc(doc(db,"users",uid),{supportRequests:arrayUnion(cu.uid)});
+      showToast("Request bhej di — accept hone par dikhega");
+    }else{
+      await updateDoc(doc(db,"users",cu.uid),{following:arrayUnion(uid)});
+      await updateDoc(doc(db,"users",uid),{followers:arrayUnion(cu.uid)});
+    }
+    await refreshUsers();
+    render();
+  }catch(e){showToast("Kuch gadbad ho gayi, dobara try karo");}
+};
+
+window.openRequests=()=>{showRequests=true;delete scrollMem["requests"];render();};
+window.closeRequests=()=>{showRequests=false;render();};
+function renderRequests(){
+  const users=(myData?.supportRequests||[]).map(id=>getUser(id)).filter(x=>x.id);
+  root.innerHTML=`
+    <div class="user-list-screen">
+      <div class="user-list-hdr">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <h3>Support Requests (${users.length})</h3>
+        <div style="width:34px"></div>
+      </div>
+      <div class="screen" data-sc="requests">
+        ${users.length?users.map(x=>`
+          <div class="people-item" onclick="closeRequests();goProfile('${jid(x.id)}')">
+            ${avEl(x)}
+            <div style="flex:1;min-width:0">
+              <div class="people-uname">${unameDisplay(x)}</div>
+              <div class="people-name">${esc(x.name)}</div>
+            </div>
+            <button class="mini-follow-btn btn-follow" onclick="event.stopPropagation();acceptRequest('${jid(x.id)}')">Accept</button>
+            <button class="mini-follow-btn btn-following" onclick="event.stopPropagation();declineRequest('${jid(x.id)}')">Delete</button>
+          </div>`).join(""):`<div class="empty-state"><div class="e-icon">${icon("users",48)}</div><div class="e-text">Koi request nahi</div></div>`}
+      </div>
+    </div>`;
+  restoreScroll();
+}
+window.acceptRequest=async uid=>{
+  try{
+    await updateDoc(doc(db,"users",cu.uid),{supportRequests:arrayRemove(uid),followers:arrayUnion(uid)});
+    await updateDoc(doc(db,"users",uid),{following:arrayUnion(cu.uid)});
+    await refreshUsers();render();
+    showToast("Request accept ho gayi");
+  }catch(e){showToast("Nahi ho paya, dobara try karo");}
+};
+window.declineRequest=async uid=>{
+  try{
+    await updateDoc(doc(db,"users",cu.uid),{supportRequests:arrayRemove(uid)});
+    await refreshUsers();render();
+  }catch(e){showToast("Nahi ho paya, dobara try karo");}
+};
+
+// ── LIKE / SAVE / SHARE ───────────────────────────────────────────────
+window.toggleLike=async postId=>{
+  const p=posts.find(x=>x.id===postId);if(!p)return;
+  const liked=(p.likes||[]).includes(cu.uid);
+  if(liked)await updateDoc(doc(db,"posts",postId),{likes:arrayRemove(cu.uid)});
+  else await updateDoc(doc(db,"posts",postId),{likes:arrayUnion(cu.uid)});
+};
+window.toggleSave=async postId=>{
+  const was=isSaved(postId);
+  try{
+    await updateDoc(doc(db,"users",cu.uid),{saved:was?arrayRemove(postId):arrayUnion(postId)});
+    const cur=myData.saved||[];
+    myData.saved=was?cur.filter(x=>x!==postId):[...cur,postId];
+    const b=document.getElementById("sv_"+jid(postId));
+    if(b){b.innerHTML=icon("bookmark",25,was?"":"fill");if(was)b.classList.remove("on");else b.classList.add("on");}
+    showToast(was?"Save hata diya":"Save ho gaya");
+  }catch(e){showToast("Save nahi ho paya");}
+};
+window.sharePost=async postId=>{
+  const p=posts.find(x=>x.id===postId);if(!p)return;
+  try{
+    if(navigator.share){await navigator.share({title:"ApnaAdda",text:p.caption||"",url:p.mediaUrl});return;}
+    await navigator.clipboard.writeText(p.mediaUrl);
+    showToast("Link copy ho gaya");
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+    showToast("Share nahi ho paya");
+  }
+};
+
+// ── HELP (users madad maang sakte hain) ───────────────────────────────
+const HELP_FAQ=[
+  ["Story kaise lagaun?","Home par 'Tumhari' wale circle ya + dabao, photo ya video chuno. Photo par Aa se text likho aur music wale icon se song lagao. Story 24 ghante baad apne aap gayab ho jati hai."],
+  ["Meri story kisne dekhi?","Apni story kholo aur neeche aankh wale icon par tap karo — dekhne wale aur like karne wale dikh jayenge."],
+  ["Song ya awaaz band kaise karu?","Post, Klyp ya story par tap karo (ya speaker wala icon dabao) — awaaz band ho jayegi. Dobara tap karne par chalu."],
+  ["Klyp kya hai?","Niche Klyp tab me chhoti videos upar-neeche swipe karke dekho. + dabakar apna Klyp daalo."],
+  ["Chat me file ya location kaise bhejun?","Chat me clip wale icon par tap karo: Photo, File (html, apk, kuch bhi), Location ya Live location chuno. Live location tabhi update hoti hai jab app khula ho."],
+  ["Account private kaise karu?","Profile mein Edit icon dabao aur 'Private account' on karo. Phir naye log Request bhejenge, tum Support Requests mein Accept ya Delete kar sakte ho."],
+  ["Username kaise badlu?","Profile mein Edit icon dabao aur username badlo (agar koi aur use na kar raha ho)."],
+  ["Comment pin ya reply kaise karu?","Comments kholo — kisi bhi comment par 'Reply' dabao. Apni post par 'Pin' se comment upar laga sakte ho (max 3)."],
+  ["Message ke tick ka matlab?","Ghadi = bhej raha hai, ek tick = mere phone se gaya, do tick = unke phone me pahuncha, do neele tick = unhone dekh liya."],
+  ["Kisi se kaise judu?","Search mein username dhundo aur 'Support' dabao. Private account par Request jayegi."]
+];
+window.openHelp=()=>{showHelp=true;helpMine=[];delete scrollMem["help"];render();loadHelpMine();};
+function helpMineHTML(){
+  if(!helpMine.length)return `<div class="sheet-empty">Abhi koi request nahi</div>`;
+  return helpMine.map(h=>`<div class="help-card ${h.status==="resolved"?"done":""}">
+      <div class="help-card-top"><span class="chip">${esc(h.category)}</span><span class="chip ${h.status==="resolved"?"resolved":"open"}">${h.status==="resolved"?"Solve ho gaya":"Pending"}</span></div>
+      <div class="help-msg">${esc(h.message)}</div>
+      <div class="help-meta">${relTime(h.createdAt)}</div>
+    </div>`).join("");
+}
+async function loadHelpMine(){
+  try{
+    const snap=await getDocs(query(collection(db,"help_requests"),where("uid","==",cu.uid)));
+    helpMine=snap.docs.map(d=>({id:d.id,...d.data()})).sort(newest);
+  }catch(e){helpMine=[];}
+  const el=document.getElementById("helpMine");
+  if(el)el.innerHTML=helpMineHTML();
+}
+function renderHelp(){
+  root.innerHTML=`
+    <div class="cmts-screen">
+      <div class="cmts-hdr">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <span style="flex:1;text-align:center;font-weight:900;color:var(--t)">Help</span>
+        <div style="width:34px"></div>
+      </div>
+      <div class="screen" data-sc="help">
+        <div class="help-intro">Koi dikkat hai? Pehle neeche ke jawab dekho. Na mile toh apni problem humein bhejo, hum madad karenge.</div>
+        <div class="faq">${HELP_FAQ.map(([q,a])=>`<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+        <div class="help-form">
+          <h4>Problem batao</h4>
+          <select id="helpCat"><option>Login / Account</option><option>Post / Story</option><option>Message / Chat</option><option>Kuch aur</option></select>
+          <textarea id="helpMsg" rows="4" maxlength="500" placeholder="Apni dikkat likho..."></textarea>
+          <button class="auth-btn" id="helpBtn" onclick="sendHelp()">Bhejo</button>
+        </div>
+        <div class="help-mine"><h4>Meri requests</h4><div id="helpMine">${helpMineHTML()}</div></div>
+      </div>
+    </div>`;
+  restoreScroll();
+}
+window.sendHelp=async()=>{
+  const cat=document.getElementById("helpCat")?.value||"Kuch aur";
+  const msgEl=document.getElementById("helpMsg");
+  const message=(msgEl?.value||"").trim();
+  const btn=document.getElementById("helpBtn");
+  if(message.length<10){showToast("Apni dikkat thodi detail mein likho (10+ akshar)");return;}
+  if(btn){btn.disabled=true;btn.textContent="Bhej rahe hain...";}
+  try{
+    await addDoc(collection(db,"help_requests"),{uid:cu.uid,username:myData?.username||"",name:myData?.name||"",email:cu.email||myData?.email||"",category:cat,message,status:"open",createdAt:serverTimestamp()});
+    if(msgEl)msgEl.value="";
+    showToast("Request bhej di — jaldi madad milegi");
+    await loadHelpMine();
+  }catch(e){showToast("Request nahi gayi, dobara try karo");}
+  if(btn){btn.disabled=false;btn.textContent="Bhejo";}
+};
+
+// Admin: aayi hui help requests
+window.openHelpAdmin=()=>{
+  if(!isAdmin())return;
+  showHelpAdmin=true;helpAll=[];delete scrollMem["helpAdmin"];
+  render();loadHelpAll();
+};
+function helpAdminHTML(){
+  if(!helpAll.length)return `<div class="sheet-empty">Koi help request nahi</div>`;
+  return helpAll.map(h=>{
+    const done=h.status==="resolved";
+    return `<div class="help-card ${done?"done":""}">
+      <div class="help-card-top"><b>@${esc(h.username||h.name||"user")}</b><span class="chip">${esc(h.category)}</span><span class="chip ${done?"resolved":"open"}">${done?"Solve":"Open"}</span></div>
+      <div class="help-msg">${esc(h.message)}</div>
+      <div class="help-meta">${esc(h.email||"")} • ${relTime(h.createdAt)}</div>
+      <div class="help-acts">
+        <button onclick="helpMessageUser('${jid(h.uid)}')">Message karo</button>
+        <button onclick="resolveHelp('${jid(h.id)}',${done?"false":"true"})">${done?"Dobara kholo":"Solve ho gaya"}</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+async function loadHelpAll(){
+  try{
+    const snap=await getDocs(collection(db,"help_requests"));
+    helpAll=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((a.status==="resolved")-(b.status==="resolved"))||newest(a,b));
+  }catch(e){helpAll=[];showToast("Requests load nahi hui");}
+  const el=document.getElementById("helpAdminList");
+  if(el)el.innerHTML=helpAdminHTML();
+}
+function renderHelpAdmin(){
+  root.innerHTML=`
+    <div class="user-list-screen">
+      <div class="user-list-hdr">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <h3>Help Requests</h3>
+        <div style="width:34px"></div>
+      </div>
+      <div class="screen" data-sc="helpAdmin"><div style="padding:12px 14px" id="helpAdminList">${helpAdminHTML()}</div></div>
+    </div>`;
+  restoreScroll();
+}
+window.resolveHelp=async(id,done)=>{
+  try{await updateDoc(doc(db,"help_requests",id),{status:done?"resolved":"open"});}
+  catch(e){showToast("Nahi ho paya, dobara try karo");return;}
+  const h=helpAll.find(x=>x.id===id);
+  if(h)h.status=done?"resolved":"open";
+  helpAll.sort((a,b)=>((a.status==="resolved")-(b.status==="resolved"))||newest(a,b));
+  const el=document.getElementById("helpAdminList");
+  if(el)el.innerHTML=helpAdminHTML();
+};
+window.helpMessageUser=uid=>{showHelpAdmin=false;startDM(uid);};
+
+// ── COMMENTS (pin, reply, like) ───────────────────────────────────────
+const cmtId=c=>String(c.id||`${c.uid}_${c.ts}`).replace(/[^\w.:-]/g,"_");   // purane comments ki bhi id ban jati hai
+const newCid=()=>"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const normComments=list=>(list||[]).map(c=>({...c,id:cmtId(c),likes:Array.isArray(c.likes)?c.likes:[],replyTo:c.replyTo?String(c.replyTo).replace(/[^\w.:-]/g,"_"):null,pinned:!!c.pinned}));
+const canPin=p=>!!p&&(p.uid===cu.uid||isAdmin());
+const replyBarInner=()=>replyingTo?`<span>@${esc(replyingTo.uname)} ko reply</span><button onclick="cancelReply()" aria-label="Cancel">${icon("x",16)}</button>`:"";
+
+function cmtRowHTML(c,p,isReply){
+  const u=getUser(c.uid);
+  const liked=c.likes.includes(cu.uid);
+  return `<div class="cmt-item${isReply?" reply":""}">
+    <div class="cmt-av">${avInner(u,16)}</div>
+    <div class="cmt-main">
+      <div class="cmt-uname">${unameDisplay(u)}<span class="cmt-time">${relTime(c.ts)}</span>${c.pinned?`<span class="cmt-pin">${icon("pushpin",11)}Pinned</span>`:""}</div>
+      <div class="cmt-text">${esc(c.text)}</div>
+      <div class="cmt-acts">
+        ${c.likes.length?`<span>${c.likes.length} ${c.likes.length===1?"like":"likes"}</span>`:""}
+        <button onclick="startReply('${c.id}')">Reply</button>
+        ${canPin(p)&&!isReply?`<button onclick="togglePin('${c.id}')">${c.pinned?"Unpin":"Pin"}</button>`:""}
+      </div>
+    </div>
+    <button class="cmt-like${liked?" on":""}" onclick="toggleCmtLike('${c.id}')" aria-label="Comment like">${icon("heart",17,liked?"fill":"")}</button>
+  </div>`;
+}
+function cmtListHTML(){
+  const p=posts.find(x=>x.id===showComments);
+  const list=normComments(p?.comments);
+  if(!list.length)return `<div class="empty-state"><div class="e-icon">${icon("chat",48)}</div><div class="e-text">Pehle comment karo!</div></div>`;
+  const tops=list.filter(c=>!c.replyTo||!list.some(x=>x.id===c.replyTo));
+  const order=[...tops.filter(c=>c.pinned),...tops.filter(c=>!c.pinned)];   // pin kiye hue sabse upar
+  return order.map(c=>{
+    const reps=list.filter(r=>r.replyTo===c.id);
+    const open=expandedReplies.has(c.id);
+    return cmtRowHTML(c,p,false)
+      +(reps.length?`<button class="cmt-more" onclick="toggleReplies('${c.id}')">${open?"Replies chhupao":`${reps.length} ${reps.length===1?"reply":"replies"} dekho`}</button>`:"")
+      +(open?reps.map(r=>cmtRowHTML(r,p,true)).join(""):"");
+  }).join("");
+}
+function updateCmtList(){const el=document.getElementById("cmtList");if(el)el.innerHTML=cmtListHTML();}
+window.openCmts=postId=>{showComments=postId;replyingTo=null;delete scrollMem["cmts:"+jid(postId)];render();};
+function renderComments(){
+  root.innerHTML=`
+    <div class="cmts-screen">
+      <div class="cmts-hdr">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <span style="flex:1;text-align:center;font-weight:900;color:var(--t)">Comments</span>
+        <div style="width:34px"></div>
+      </div>
+      <div class="screen" id="cmtList" data-sc="cmts:${jid(showComments)}">${cmtListHTML()}</div>
+      <div id="cmtReplyBar" class="cmt-reply-bar" style="display:${replyingTo?"flex":"none"}">${replyBarInner()}</div>
+      <div class="cmt-input-area">
+        <input class="cmt-input" id="cmtInp" placeholder="Comment likho..." onkeydown="if(event.key==='Enter')addComment('${jid(showComments)}')"/>
+        <button class="cmt-send" onclick="addComment('${jid(showComments)}')">Post</button>
+      </div>
+    </div>`;
+  restoreScroll();
+}
+window.closeCmts=()=>{showComments=null;replyingTo=null;render();};
+
+// Comment par badlav (like / pin) — pehle turant screen par, phir database mein (transaction se, taaki koi comment na khoye)
+async function mutateComments(postId,fn){
+  const idx=posts.findIndex(p=>p.id===postId);
+  if(idx>=0){posts[idx]={...posts[idx],comments:fn(normComments(posts[idx].comments))};updateCmtList();}
+  try{
+    await runTransaction(db,async tx=>{
+      const ref=doc(db,"posts",postId);
+      const snap=await tx.get(ref);
+      tx.update(ref,{comments:fn(normComments(snap.data().comments))});
+    });
+  }catch(e){showToast("Nahi ho paya, dobara try karo");}
+}
+window.toggleCmtLike=cid=>mutateComments(showComments,list=>list.map(c=>c.id!==cid?c:{
+  ...c,likes:c.likes.includes(cu.uid)?c.likes.filter(x=>x!==cu.uid):[...c.likes,cu.uid]
+}));
+window.togglePin=cid=>{
+  const p=posts.find(x=>x.id===showComments);
+  if(!canPin(p))return;
+  const list=normComments(p.comments);
+  const c=list.find(x=>x.id===cid);if(!c)return;
+  if(!c.pinned&&list.filter(x=>x.pinned&&!x.replyTo).length>=3){showToast("Sirf 3 comment pin ho sakte hain");return;}
+  mutateComments(showComments,l=>l.map(x=>x.id===cid?{...x,pinned:!x.pinned}:x));
+  showToast(c.pinned?"Unpin ho gaya":"Pin ho gaya");
+};
+window.toggleReplies=cid=>{
+  if(expandedReplies.has(cid))expandedReplies.delete(cid);else expandedReplies.add(cid);
+  updateCmtList();
+};
+window.startReply=cid=>{
+  const p=posts.find(x=>x.id===showComments);
+  const list=normComments(p?.comments);
+  const c=list.find(x=>x.id===cid);if(!c)return;
+  const parent=c.replyTo&&list.some(x=>x.id===c.replyTo)?c.replyTo:c.id;   // reply ke andar reply bhi usi comment ke neeche
+  const u=getUser(c.uid);
+  replyingTo={id:parent,uname:u.username||u.name||"user"};
+  expandedReplies.add(parent);
+  updateCmtList();
+  const bar=document.getElementById("cmtReplyBar");
+  if(bar){bar.style.display="flex";bar.innerHTML=replyBarInner();}
+  const inp=document.getElementById("cmtInp");
+  if(inp){inp.value=`@${replyingTo.uname} `;inp.focus();}
+};
+window.cancelReply=()=>{
+  replyingTo=null;
+  const bar=document.getElementById("cmtReplyBar");
+  if(bar){bar.style.display="none";bar.innerHTML="";}
+};
+window.addComment=async postId=>{
+  const inp=document.getElementById("cmtInp");
+  const text=(inp?.value||"").trim();if(!text)return;
+  inp.value="";
+  const isReply=!!replyingTo;
+  const cmt={id:newCid(),uid:cu.uid,text,ts:new Date().toISOString(),likes:[],replyTo:replyingTo?replyingTo.id:null,pinned:false};
+  if(isReply){expandedReplies.add(replyingTo.id);window.cancelReply();}
+  const idx=posts.findIndex(p=>p.id===postId);
+  if(idx>=0)posts[idx]={...posts[idx],comments:[...(posts[idx].comments||[]),cmt]};
+  updateCmtList();
+  const l=document.getElementById("cmtList");if(l&&!isReply)l.scrollTop=l.scrollHeight;
+  try{await updateDoc(doc(db,"posts",postId),{comments:arrayUnion(cmt)});}
+  catch(e){showToast("Comment nahi gaya, dobara try karo");}
+};
+
+// ── STORY: viewer (asli stories, dekhne wale + likes + song) ──────────
+function stopStory(){clearTimeout(storyTimer);storyTimer=null;}
+const currentStory=()=>storyViewing?(storiesOf(storyViewing.uid)[storyViewing.idx]||null):null;
+
+// Dusre ki story dekhi — database mein "dekha" likh do (owner ko list dikhegi)
+function markViewed(s){
+  if(!s||s.uid===cu.uid||s.viewers.includes(cu.uid)||viewedSent.has(s.id))return;
+  viewedSent.add(s.id);
+  updateDoc(doc(db,"stories",s.id),{viewers:arrayUnion(cu.uid)}).catch(e=>console.warn("Story view save nahi hua (Firestore rules check karo):",e));
+}
+
+window.viewStory=uid=>{
+  const list=storiesOf(uid);
+  if(!list.length)return;
+  storyQueue=trayUids();
+  const first=list.findIndex(s=>!seenStories.has(s.id));
+  storyViewing={uid,idx:first<0?0:first};
+  render();
+};
+
+function renderStoryViewer(){
+  stopStory();
+  stopSong();
+  const token=++storyToken;
+  storyStartedAt=0;storyDur=0;storyRemaining=0;storySheet=false;
+  const uid=storyViewing.uid;
+  const list=storiesOf(uid);
+  if(!list.length){storyViewing=null;render();return;}
+  const idx=Math.max(0,Math.min(storyViewing.idx,list.length-1));
+  storyViewing.idx=idx;
+  const s=list[idx], u=getUser(uid);
+  const mine=uid===cu.uid;
+  const hasSong=!!s.songUrl;
+  markSeen(s.id);
+  markViewed(s);
+  const liked=s.likes.includes(cu.uid);
+  const media=s.mediaType==="video"
+    ?`<video src="${esc(s.mediaUrl)}" playsinline data-vol="1"${hasSong?' data-hassong="1" muted':""} onloadedmetadata="storyVideoReady(this,${token})" onended="storyNext(${token})" onerror="storyNext(${token})"></video>`
+    :`<img src="${esc(s.mediaUrl)}" onload="startStory(${STORY_IMG_MS},${token})" onerror="storyNext(${token})"/>`;
+  const foot=mine
+    ?`<div class="story-foot">
+        <button class="story-stat" onclick="openStoryViewers()" aria-label="Kisne dekha">${icon("eye",22)}<span id="stViews">${s.viewers.length}</span></button>
+        <button class="story-stat" onclick="openStoryViewers()" aria-label="Kisne like kiya">${icon("heart",22)}<span id="stLikes">${s.likes.length}</span></button>
+      </div>`
+    :`<div class="story-foot end">
+        <button class="story-like ${liked?"on":""}" id="storyLikeBtn" onclick="likeStory()" aria-label="Story like karo">${icon("heart",30,liked?"fill":"")}</button>
+      </div>`;
+  const snd=hasSong||s.mediaType==="video"
+    ?`<button class="story-close snd-badge" onclick="toggleSound()" aria-label="Awaaz band ya chalu">${icon("volume2",22,"v-on")}${icon("volumeX",22,"v-off")}</button>`:"";
+  root.innerHTML=`
+    <div class="story-viewer">
+      <div class="story-bar">${list.map((_,i)=>`<div class="story-seg ${i<idx?"done":""}">${i===idx?`<i class="story-fill"></i>`:""}</div>`).join("")}</div>
+      <div class="story-top">
+        <div class="story-av-sm">${avInner(u,18)}</div>
+        <div><div class="story-uname-t">@${esc(u.username||u.name||"user")}</div><div class="story-time-t">${timeAgo(s.ts)}</div></div>
+        <div class="story-btns">${snd}<button class="story-close" onclick="closeStory()" aria-label="Band karo">${icon("x",26)}</button></div>
+      </div>
+      <div class="story-body">
+        ${media}
+        <div class="story-tap prev" onclick="storyPrev()"></div>
+        <div class="story-tap next" onclick="storyNext()"></div>
+        ${hasSong?`<div class="story-song">${icon("music",14)}<span>${songText(s)}</span></div>`:""}
+        ${foot}
+      </div>
+      <div id="storySheet"></div>
+    </div>`;
+}
+window.startStory=(ms,token)=>{
+  if(!storyViewing||token!==storyToken)return;
+  clearTimeout(storyTimer);
+  storyDur=ms;storyRemaining=ms;storyStartedAt=Date.now();
+  const f=document.querySelector(".story-fill");
+  if(f){f.style.animationDuration=ms+"ms";f.style.animationPlayState=storySheet?"paused":"running";}
+  if(storySheet)return; // viewers list khuli hai — band hone par chalega
+  const s=currentStory();
+  if(s&&s.songUrl)playSong(s.songUrl,"story:"+s.id);
+  storyTimer=setTimeout(()=>window.storyNext(),ms);
+};
+window.storyVideoReady=(v,token)=>{
+  if(!storyViewing||token!==storyToken)return;
+  v.muted=!soundOn||v.hasAttribute("data-hassong");
+  if(!storySheet)startVideo(v);
+  const d=isFinite(v.duration)&&v.duration>0?Math.min(v.duration,60):10;
+  window.startStory(d*1000,token);
+};
+// Viewers list khulne par story (aur song) ruk jati hai, band hone par wahin se chalti hai
+function storyPause(){
+  clearTimeout(storyTimer);storyTimer=null;
+  if(storyStartedAt)storyRemaining=Math.max(0,storyDur-(Date.now()-storyStartedAt));
+  const f=document.querySelector(".story-fill");if(f)f.style.animationPlayState="paused";
+  const v=document.querySelector(".story-body video");if(v&&v.pause)v.pause();
+  pauseSong();
+}
+function storyResume(){
+  if(!storyViewing)return;
+  const f=document.querySelector(".story-fill");if(f)f.style.animationPlayState="running";
+  const v=document.querySelector(".story-body video");if(v&&v.play)v.play().catch(()=>{});
+  const s=currentStory();
+  if(storyDur>0){
+    if(s&&s.songUrl)playSong(s.songUrl,"story:"+s.id);
+    storyStartedAt=Date.now();storyDur=storyRemaining;
+    storyTimer=setTimeout(()=>window.storyNext(),Math.max(50,storyRemaining));
+  }
+}
+window.storyNext=token=>{
+  if(!storyViewing)return;
+  if(token!==undefined&&token!==storyToken)return;
+  const list=storiesOf(storyViewing.uid);
+  if(storyViewing.idx<list.length-1){storyViewing.idx++;renderStoryViewer();return;}
+  // is user ki stories khatam — agle user ki shuru karo, nahi toh band
+  const qi=storyQueue.indexOf(storyViewing.uid);
+  const nextUid=qi>=0?storyQueue[qi+1]:null;
+  if(nextUid&&storiesOf(nextUid).length){
+    const f=storiesOf(nextUid).findIndex(s=>!seenStories.has(s.id));
+    storyViewing={uid:nextUid,idx:f<0?0:f};
+    renderStoryViewer();return;
+  }
+  window.closeStory();
+};
+window.storyPrev=()=>{
+  if(!storyViewing)return;
+  if(storyViewing.idx>0)storyViewing.idx--;
+  renderStoryViewer();
+};
+window.closeStory=()=>{stopStory();stopSong();storySheet=false;storyViewing=null;render();};
+
+// Story like (dusron ki story par)
+window.likeStory=async()=>{
+  const s=currentStory();if(!s)return;
+  const was=s.likes.includes(cu.uid);
+  s.likes=was?s.likes.filter(x=>x!==cu.uid):[...s.likes,cu.uid];
+  paintStoryLike(s);
+  try{await updateDoc(doc(db,"stories",s.id),{likes:was?arrayRemove(cu.uid):arrayUnion(cu.uid)});}
+  catch(e){
+    s.likes=was?[...s.likes,cu.uid]:s.likes.filter(x=>x!==cu.uid);
+    paintStoryLike(s);showToast("Like nahi gaya, dobara try karo");
+  }
+};
+function paintStoryLike(s){
+  const b=document.getElementById("storyLikeBtn");if(!b)return;
+  const liked=s.likes.includes(cu.uid);
+  if(liked)b.classList.add("on");else b.classList.remove("on");
+  b.innerHTML=icon("heart",30,liked?"fill":"");
+}
+
+// Apni story: kisne dekha + kisne like kiya
+function storySheetHTML(){
+  const s=currentStory();if(!s)return "";
+  const ids=[...new Set([...(s.likes||[]),...(s.viewers||[])])].sort((a,b)=>s.likes.includes(b)-s.likes.includes(a));
+  return `<div class="story-sheet-bg" onclick="closeStorySheet()"></div>
+    <div class="story-sheet">
+      <div class="sheet-grab"></div>
+      <div class="sheet-title">${icon("eye",17)}<span>${s.viewers.length} ne dekha</span><span class="sheet-dot">•</span>${icon("heart",16,"fill")}<span>${s.likes.length} likes</span></div>
+      <div class="sheet-list">${ids.length?ids.map(id=>{
+        const u=getUser(id);
+        return `<div class="sheet-row">${avEl(u,"38px")}
+          <div style="flex:1;min-width:0"><div class="people-uname">${unameDisplay(u)}</div><div class="people-name">${esc(u.name)}</div></div>
+          ${s.likes.includes(id)?`<span class="sheet-heart">${icon("heart",19,"fill")}</span>`:""}
+        </div>`;}).join(""):`<div class="sheet-empty">Abhi tak kisi ne nahi dekha</div>`}</div>
+    </div>`;
+}
+window.openStoryViewers=()=>{
+  if(!storyViewing||storyViewing.uid!==cu.uid||storySheet)return;
+  storySheet=true;
+  storyPause();
+  const el=document.getElementById("storySheet");
+  if(el)el.innerHTML=storySheetHTML();
+};
+function closeStorySheet(){
+  storySheet=false;
+  const el=document.getElementById("storySheet");
+  if(el)el.innerHTML="";
+  storyResume();
+}
+window.closeStorySheet=closeStorySheet;
+// Snapshot aane par (naya viewer / like) — story ko bina todhe count badlo
+function refreshStoryOwnerUI(){
+  if(!storyViewing||storyViewing.uid!==cu.uid)return;
+  const s=currentStory();if(!s)return;
+  const a=document.getElementById("stViews"),b=document.getElementById("stLikes");
+  if(a)a.textContent=String(s.viewers.length);
+  if(b)b.textContent=String(s.likes.length);
+  if(storySheet){const el=document.getElementById("storySheet");if(el)el.innerHTML=storySheetHTML();}
+}
+
+// ── STORY: purani stories saaf ────────────────────────────────────────
+// 24 ghante purani apni stories database se bhi hata do (screen par pehle hi gayab hoti hain)
+async function cleanupMyStories(){
+  try{
+    const snap=await getDocs(query(collection(db,"stories"),where("uid","==",cu.uid)));
+    const old=snap.docs.filter(d=>{const t=toMs(d.data().createdAt);return t&&Date.now()-t>=STORY_TTL;});
+    await Promise.all(old.map(d=>deleteDoc(doc(db,"stories",d.id))));
+  }catch(e){console.warn("Purani stories hata nahi payi:",e);}
+}
+
+// ── NEW POST / KLYP ───────────────────────────────────────────────────
+window.goNewPost=()=>{newPostMode="post";postSong=null;showNewPost=true;render();};
+window.goNewKlyp=()=>{newPostMode="klyp";postSong=null;showNewPost=true;render();};
+function renderNewPostModal(){
+  const klyp=newPostMode==="klyp";
+  return `<div class="modal-overlay" onclick="closePostModal(event)">
+    <div class="modal">
+      <h3>${klyp?"Naya Klyp":"Naya Post"}</h3>
+      <div class="upload-area" onclick="document.getElementById('postFile').click()"><div class="u-icon">${icon(klyp?"reel":"camera",34)}</div><p>${klyp?"Video select karo":"Photo ya Video select karo"}</p><p style="font-size:11px;color:var(--t3);margin-top:4px">Unlimited size — Cloudinary storage!</p></div>
+      <input type="file" id="postFile" accept="${klyp?"video/*":"image/*,video/*"}" style="display:none" onchange="previewPost(event)"/>
+      <div id="postPrev"></div>
+      <div class="edit-field"><label>Caption</label><textarea id="postCap" rows="3" placeholder="Kuch likho..."></textarea></div>
+      <div class="edit-field"><label>Location (optional)</label><input type="text" id="postLoc" placeholder="Mumbai, India"/></div>
+      <div class="edit-field"><label>Song (optional)</label><div id="postSongRow">${postSongRowHTML()}</div></div>
+      <div class="modal-btns">
+        <button class="modal-btn cancel" onclick="closePostModal()">Cancel</button>
+        <button class="modal-btn confirm" id="postBtn" onclick="submitPost()">${klyp?"Klyp Lagao":"Post Karo"}</button>
+      </div>
+    </div>
+  </div>`;
+}
+window.closePostModal=e=>{if(!e||e.target.classList.contains("modal-overlay")){showNewPost=false;render();}};
+window.previewPost=e=>{const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);const p=document.getElementById("postPrev");if(p)p.innerHTML=file.type.startsWith("video/")?`<video src="${url}" controls class="upload-prev"></video>`:`<img src="${url}" class="upload-prev"/>`;};
+window.submitPost=async()=>{
+  const file=document.getElementById("postFile")?.files[0];
+  const caption=document.getElementById("postCap")?.value.trim();
+  const location=document.getElementById("postLoc")?.value.trim();
+  const btn=document.getElementById("postBtn");
+  const klyp=newPostMode==="klyp";
+  if(!file){alert(klyp?"Pehle video select karo!":"Pehle photo ya video select karo!");return;}
+  if(klyp&&!file.type.startsWith("video/")){alert("Klyp ke liye video chuno");return;}
+  if(btn){btn.disabled=true;btn.textContent="Upload ho raha hai...";}
+  try{
+    const media=await uploadMedia(file);
+    const data={uid:cu.uid,mediaUrl:media.url,mediaType:media.type,caption,location,likes:[],comments:[],createdAt:serverTimestamp()};
+    if(klyp)data.klyp=true;
+    if(postSong){data.songUrl=postSong.url;data.songTitle=postSong.title;data.songArtist=postSong.artist||"";if(postSong.art)data.songArt=postSong.art;}
+    await addDoc(collection(db,"posts"),data);
+    showNewPost=false;postSong=null;render();showToast(klyp?"Klyp lag gaya":"Post ho gaya");
+  }catch(e){alert("Error: "+e.message);if(btn){btn.disabled=false;btn.textContent=klyp?"Klyp Lagao":"Post Karo";}}
+};
+
+// ── EDIT PROFILE (username check + private account) ───────────────────
+window.showEditProf=()=>{showEditProfile=true;render();};
+window.toggleSwitch=el=>{if(el.classList.contains("on"))el.classList.remove("on");else el.classList.add("on");};
+function renderEditProfileModal(){
+  return `<div class="modal-overlay" onclick="closeEditModal(event)">
+    <div class="modal">
+      <h3>Profile Edit Karo</h3>
+      <div class="edit-field"><label>Naam</label><input type="text" id="eName" value="${esc(myData?.name||"")}"/></div>
+      <div class="edit-field"><label>Username</label><input type="text" id="eUname" value="${esc(myData?.username||"")}" maxlength="20" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9._]/g,'')"/></div>
+      <div class="edit-field"><label>Bio</label><textarea id="eBio" rows="3" placeholder="Apne baare mein...">${esc(myData?.bio||"")}</textarea></div>
+      <div class="edit-field"><label>Profile Photo</label>
+        <div class="upload-area" onclick="document.getElementById('ePhoto').click()"><div class="u-icon">${icon("camera",34)}</div><p>Nayi photo select karo</p></div>
+        <input type="file" id="ePhoto" accept="image/*" style="display:none" onchange="prevEditPhoto(event)"/>
+        <div id="ePhotoPrev"></div>
+      </div>
+      <div class="switch-row">
+        <div class="sw-t"><b>Private account</b><span>Sirf tumhare supporters tumhare posts aur stories dekh payenge</span></div>
+        <button type="button" class="switch ${myData?.isPrivate?"on":""}" id="ePrivate" onclick="toggleSwitch(this)" aria-label="Private account"></button>
+      </div>
+      <div class="modal-btns">
+        <button class="modal-btn cancel" onclick="closeEditModal()">Cancel</button>
+        <button class="modal-btn confirm" id="saveBtn" onclick="saveProfile()">Save</button>
+      </div>
+    </div>
+  </div>`;
+}
+window.closeEditModal=e=>{if(!e||e.target.classList.contains("modal-overlay")){showEditProfile=false;render();}};
+window.prevEditPhoto=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const p=document.getElementById("ePhotoPrev");if(p)p.innerHTML=`<img src="${url}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--a);margin-top:8px"/>`;};
+window.saveProfile=async()=>{
+  const name=document.getElementById("eName")?.value.trim();
+  const uname=(document.getElementById("eUname")?.value||"").trim().toLowerCase();
+  const bio=document.getElementById("eBio")?.value.trim();
+  const priv=!!document.getElementById("ePrivate")?.classList.contains("on");
+  const photoFile=document.getElementById("ePhoto")?.files[0];
+  const btn=document.getElementById("saveBtn");
+  if(!name||!uname){alert("Naam aur username chahiye!");return;}
+  if(btn){btn.disabled=true;btn.textContent="Save ho raha hai...";}
+  const stop=m=>{alert(m);if(btn){btn.disabled=false;btn.textContent="Save";}};
+  try{
+    if(uname!==myData?.username){
+      if(!/^[a-z0-9._]{3,20}$/.test(uname))return stop("Username 3 se 20 characters ka ho (a-z, 0-9, _ aur .)");
+      if(uname===ADMIN_USERNAME)return stop("Yeh username nahi le sakte");
+      const q=await getDocs(query(collection(db,"users"),where("username","==",uname)));
+      if(q.docs.some(d=>d.id!==cu.uid))return stop("Yeh username kisi aur ka hai!");
+    }
+    const updates={name,username:uname,bio,isPrivate:priv};
+    if(photoFile){const media=await uploadMedia(photoFile);updates.photoURL=media.url;await updateProfile(cu,{displayName:name,photoURL:media.url});}
+    // Private se public karne par pending requests apne aap accept ho jati hain
+    const reqs=myData?.supportRequests||[];
+    if(myData?.isPrivate&&!priv&&reqs.length){
+      updates.followers=arrayUnion(...reqs);
+      updates.supportRequests=[];
+      await Promise.all(reqs.map(id=>updateDoc(doc(db,"users",id),{following:arrayUnion(cu.uid)}).catch(()=>{})));
+    }
+    await updateDoc(doc(db,"users",cu.uid),updates);
+    await refreshUsers();
+    showEditProfile=false;render();
+  }catch(e){stop("Error: "+e.message);}
+};
+
+// ── SOUND: song / video ki awaaz — tap karke band ya chalu ────────────
+let soundOn=true;
+const sfx=new Audio();
+sfx.loop=true;
+let sfxUrl="", sfxOwner=null;
+
+function paintSound(){
+  if(soundOn)document.body.classList.remove("muted");else document.body.classList.add("muted");
+}
+function playSong(url,owner){
+  if(!url){stopSong();return;}
+  if(sfxUrl!==url||sfxOwner!==owner){sfx.src=url;sfxUrl=url;sfxOwner=owner;}
+  sfx.muted=!soundOn;
+  const p=sfx.play();
+  if(p&&p.catch)p.catch(()=>{ // browser ne awaaz wala autoplay roka — muted chalao, tap par awaaz aayegi
+    soundOn=false;paintSound();sfx.muted=true;
+    const q=sfx.play();if(q&&q.catch)q.catch(()=>{});
+  });
+}
+function pauseSong(){try{sfx.pause();}catch(e){}}
+function stopSong(){
+  try{sfx.pause();}catch(e){}
+  if(sfxUrl){sfxUrl="";sfxOwner=null;try{sfx.removeAttribute("src");sfx.load();}catch(e){}}
+}
+window.toggleSound=()=>{
+  soundOn=!soundOn;
+  paintSound();
+  sfx.muted=!soundOn;
+  if(soundOn&&sfxUrl&&sfx.paused){const p=sfx.play();if(p&&p.catch)p.catch(()=>{});}
+  document.querySelectorAll("video[data-vol]").forEach(v=>{v.muted=!soundOn||v.hasAttribute("data-hassong");});
+};
+function flashSound(el){
+  const f=el&&el.querySelector?el.querySelector(".snd-flash"):null;
+  if(!f)return;
+  f.classList.remove("show");
+  void f.offsetWidth;
+  f.classList.add("show");
+  setTimeout(()=>f.classList.remove("show"),750);
+}
+
+// ── MEDIA: jo post / klyp screen par dikh raha hai wahi chale ─────────
+let mediaObs=null;
+function releaseMedia(){if(mediaObs){try{mediaObs.disconnect();}catch(e){}mediaObs=null;}}
+function startVideo(v){
+  const p=v.play();
+  if(p&&p.catch)p.catch(()=>{soundOn=false;paintSound();v.muted=true;const q=v.play();if(q&&q.catch)q.catch(()=>{});});
+}
+function onMediaVisibility(el,visible){
+  const v=el.querySelector?el.querySelector("video"):null;
+  const song=(el.dataset&&el.dataset.songurl)||"";
+  const pid=(el.dataset&&el.dataset.pid)||"";
+  if(visible){
+    if(v){v.muted=!soundOn||!!song;startVideo(v);}
+    if(song)playSong(song,pid);
+  }else{
+    if(v&&!v.paused)v.pause();
+    if(song&&sfxOwner===pid)stopSong();
+  }
+}
+function setupMedia(tab){
+  if(tab!=="feed"&&tab!=="klyp")return;
+  const items=[...document.querySelectorAll(tab==="klyp"?".klyp-item":".post-media")];
+  if(!items.length)return;
+  if(typeof IntersectionObserver==="undefined"){onMediaVisibility(items[0],true);return;}
+  const need=tab==="klyp"?0.6:0.55;
+  const scroller=tab==="klyp"?root.querySelector(".klyp-scroll"):document.getElementById("mainScreen");
+  mediaObs=new IntersectionObserver(es=>es.forEach(e=>onMediaVisibility(e.target,e.isIntersecting&&e.intersectionRatio>=need)),{root:scroller,threshold:[0,need,1]});
+  items.forEach(el=>mediaObs.observe(el));
+}
+// Post par tap: video / song wali post = awaaz band-chalu, sirf photo = bada karke dekho
+window.mediaTap=(pid,el)=>{
+  const p=posts.find(x=>x.id===pid);if(!p)return;
+  if(p.mediaType==="video"||p.songUrl){window.toggleSound();flashSound(el);return;}
+  window.openLB(encAttr(p.mediaUrl),"image");
+};
+const songText=o=>esc(o.songTitle||"Song")+(o.songArtist?" • "+esc(o.songArtist):"");
+
+// ── KLYP (reels) ──────────────────────────────────────────────────────
+const klypPosts=()=>visiblePosts().filter(p=>p.mediaType==="video").sort(newest);
+function klypItemHTML(p){
+  const u=getUser(p.uid), pid=jid(p.id), puid=jid(p.uid);
+  const liked=(p.likes||[]).includes(cu.uid);
+  const hasSong=!!p.songUrl;
+  return `<div class="klyp-item" data-pid="${pid}"${hasSong?` data-songurl="${esc(p.songUrl)}"`:""}>
+    <video class="klyp-vid" src="${esc(p.mediaUrl)}" loop playsinline preload="metadata" data-vol="1"${hasSong?' data-hassong="1" muted':""}></video>
+    <div class="klyp-tap" onclick="klypTap(this)"></div>
+    <div class="snd-flash">${icon("volume2",34,"v-on")}${icon("volumeX",34,"v-off")}</div>
+    <div class="klyp-info">
+      <div class="klyp-user">
+        <div class="klyp-av" onclick="goProfile('${puid}')">${avInner(u,16)}</div>
+        <b onclick="goProfile('${puid}')">${unameDisplay(u)}</b>
+        ${p.uid!==cu.uid?miniSupportBtn(p.uid):""}
+      </div>
+      ${p.caption?`<div class="klyp-cap">${esc(p.caption)}</div>`:""}
+      ${hasSong?`<div class="klyp-song">${icon("music",13)}<span>${songText(p)}</span></div>`:""}
+    </div>
+    <div class="klyp-actions">
+      <button class="kbtn${liked?" liked":""}" id="kl_${pid}" onclick="klypLike('${pid}')" aria-label="Like">${icon("heart",30,liked?"fill":"")}<span id="kc_${pid}">${(p.likes||[]).length}</span></button>
+      <button class="kbtn" onclick="openCmts('${pid}')" aria-label="Comment">${icon("chat",30)}<span id="km_${pid}">${(p.comments||[]).length}</span></button>
+      <button class="kbtn" onclick="sharePost('${pid}')" aria-label="Share">${icon("send",28)}</button>
+      <button class="kbtn snd-badge" onclick="toggleSound()" aria-label="Awaaz">${icon("volume2",26,"v-on")}${icon("volumeX",26,"v-off")}</button>
+    </div>
+  </div>`;
+}
+function renderKlyps(){
+  const list=klypPosts();
+  if(!list.length)return `<div class="klyp-empty">${icon("reel",54)}<b>Abhi koi Klyp nahi</b><span>Pehla Klyp tum banao</span><button class="auth-btn" onclick="goNewKlyp()">Klyp banao</button></div>`;
+  return `<div class="klyp-scroll" data-sc="main:klyp">${list.map(klypItemHTML).join("")}</div>`;
+}
+window.klypTap=el=>{window.toggleSound();flashSound(el&&el.parentNode);};
+function paintKlypLike(p){
+  const pid=jid(p.id), liked=(p.likes||[]).includes(cu.uid);
+  const b=document.getElementById("kl_"+pid);
+  if(b){b.innerHTML=icon("heart",30,liked?"fill":"")+`<span id="kc_${pid}">${(p.likes||[]).length}</span>`;if(liked)b.classList.add("liked");else b.classList.remove("liked");}
+}
+window.klypLike=async pid=>{
+  const p=posts.find(x=>x.id===pid);if(!p)return;
+  const was=(p.likes||[]).includes(cu.uid);
+  p.likes=was?(p.likes||[]).filter(x=>x!==cu.uid):[...(p.likes||[]),cu.uid];
+  paintKlypLike(p);
+  try{await updateDoc(doc(db,"posts",pid),{likes:was?arrayRemove(cu.uid):arrayUnion(cu.uid)});}
+  catch(e){p.likes=was?[...p.likes,cu.uid]:p.likes.filter(x=>x!==cu.uid);paintKlypLike(p);showToast("Like nahi gaya");}
+};
+// Snapshot aane par: video ko bina todhe sirf like / comment ginti badlo
+function patchKlypCounts(){
+  posts.forEach(p=>{
+    paintKlypLike(p);
+    const m=document.getElementById("km_"+jid(p.id));if(m)m.textContent=String((p.comments||[]).length);
+  });
+}
+function patchFeedCounts(){
+  posts.forEach(p=>{
+    const pid=jid(p.id), liked=(p.likes||[]).includes(cu.uid);
+    const lk=document.getElementById("lk_"+pid);if(lk)lk.textContent=`${(p.likes||[]).length} likes`;
+    const lb=document.getElementById("lb_"+pid);
+    if(lb){lb.innerHTML=icon("heart",26,liked?"fill":"");if(liked)lb.classList.add("liked");else lb.classList.remove("liked");}
+    const cm=document.getElementById("cm_"+pid);
+    if(cm)cm.textContent=(p.comments||[]).length?`${p.comments.length} comments dekho`:"Pehla comment karo";
+  });
+}
+
+// ── SONG PICKER (online search + apni audio file) ─────────────────────
+let songPickerOpen=false, songTarget="story", songResults=[], songQuery="", songBusy="", pickAudio=null, pickIdx=-1;
+
+function jsonp(url){
+  return new Promise((res,rej)=>{
+    const cb="__itn"+Date.now();
+    const s=document.createElement("script");
+    const clean=()=>{clearTimeout(t);delete window[cb];if(s.parentNode)s.parentNode.removeChild(s);};
+    const t=setTimeout(()=>{clean();rej(new Error("Search time out"));},9000);
+    window[cb]=d=>{clean();res(d);};
+    s.onerror=()=>{clean();rej(new Error("Search nahi ho paya"));};
+    s.src=url+"&callback="+cb;
+    document.head.appendChild(s);
+  });
+}
+async function searchSongs(q){
+  const url="https://itunes.apple.com/search?media=music&entity=song&limit=25&country=IN&term="+encodeURIComponent(q);
+  let data;
+  try{const r=await fetch(url);data=await r.json();}
+  catch(e){data=await jsonp(url);}
+  return (data.results||[]).filter(r=>r.previewUrl).map(r=>({
+    url:r.previewUrl,title:r.trackName||"Song",artist:r.artistName||"",art:(r.artworkUrl100||"").replace("100x100","200x200")
+  }));
+}
+function songListHTML(){
+  if(songBusy)return `<div class="sheet-empty">${esc(songBusy)}</div>`;
+  if(!songResults.length)return `<div class="sheet-empty">Song ya artist ka naam likho aur Dhundo dabao.<br/>Online search se 30 second ka clip milta hai.</div>`;
+  return songResults.map((s,i)=>`<div class="song-row">
+      <button class="song-play" onclick="songPreview(${i})" aria-label="Sunao">${icon(pickIdx===i?"pause":"play",18,"fill")}</button>
+      ${s.art?`<img class="song-art" src="${esc(s.art)}" loading="lazy"/>`:`<div class="song-art"></div>`}
+      <div class="song-meta"><b>${esc(s.title)}</b><span>${esc(s.artist)}</span></div>
+      <button class="mini-follow-btn btn-follow" onclick="songPick(${i})">Lagao</button>
+    </div>`).join("");
+}
+function paintSongList(){const el=document.getElementById("songList");if(el)el.innerHTML=songListHTML();}
+function renderPicker(){
+  const o=document.getElementById("ovl2");if(!o)return;
+  if(!songPickerOpen){o.innerHTML="";return;}
+  o.innerHTML=`<div class="spick">
+    <div class="spick-hdr"><button class="sed-btn" onclick="closeSongPicker()" aria-label="Band karo">${icon("x",24)}</button><div class="sed-title">Song chuno</div><div style="width:40px"></div></div>
+    <div class="spick-search">
+      <input id="songQ" placeholder="Song ya artist ka naam..." value="${esc(songQuery)}" onkeydown="if(event.key==='Enter')songSearch()" autocomplete="off"/>
+      <button class="mini-follow-btn btn-follow" onclick="songSearch()">Dhundo</button>
+    </div>
+    <button class="spick-file" onclick="document.getElementById('songFile').click()">${icon("clip",18)}<span>Apni audio file chuno (phone se)</span></button>
+    <input type="file" id="songFile" accept="audio/*" style="display:none" onchange="songFilePicked(event)"/>
+    <div class="spick-list" id="songList">${songListHTML()}</div>
+  </div>`;
+}
+function stopPick(){if(pickAudio){try{pickAudio.pause();}catch(e){}}pickIdx=-1;}
+window.openSongPicker=target=>{songTarget=target;songPickerOpen=true;songResults=[];songBusy="";stopSong();renderPicker();};
+function closeSongPicker(){songPickerOpen=false;stopPick();renderPicker();}
+window.closeSongPicker=closeSongPicker;
+window.songSearch=async()=>{
+  const q=(document.getElementById("songQ")?.value||"").trim();
+  if(q.length<2){showToast("Song ka naam likho");return;}
+  songQuery=q;songBusy="Dhundh rahe hain...";paintSongList();
+  try{songResults=await searchSongs(q);songBusy=songResults.length?"":"Koi song nahi mila";}
+  catch(e){songResults=[];songBusy="Search nahi ho paya — internet check karo ya apni audio file chuno";}
+  paintSongList();
+};
+window.songPreview=i=>{
+  const s=songResults[i];if(!s)return;
+  if(!pickAudio)pickAudio=new Audio();
+  if(pickIdx===i&&!pickAudio.paused){pickAudio.pause();pickIdx=-1;paintSongList();return;}
+  pickAudio.src=s.url;pickIdx=i;
+  const p=pickAudio.play();if(p&&p.catch)p.catch(()=>{});
+  pickAudio.onended=()=>{pickIdx=-1;paintSongList();};
+  paintSongList();
+};
+window.songPick=i=>{const s=songResults[i];if(!s)return;applySong({url:s.url,title:s.title,artist:s.artist,art:s.art});closeSongPicker();};
+window.songFilePicked=async e=>{
+  const f=e.target.files&&e.target.files[0];if(e.target)e.target.value="";
+  if(!f)return;
+  if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|ogg|opus|flac)$/i.test(f.name)){showToast("Sirf audio file chuno");return;}
+  if(f.size>20*1024*1024){showToast("Audio 20MB se chhoti honi chahiye");return;}
+  songBusy="Upload ho raha hai...";paintSongList();
+  try{
+    const media=await uploadMedia(f,"video");
+    applySong({url:media.url,title:f.name.replace(/\.[^.]+$/,""),artist:"Meri file",art:""});
+    closeSongPicker();
+  }catch(err){songBusy="Upload nahi hua: "+err.message;paintSongList();}
+};
+function applySong(s){
+  if(songTarget==="story"&&ed){ed.song=s;edPaintPanel();}
+  else{postSong=s;paintPostSongRow();}
+}
+
+// ── POST modal ka song hissa ──────────────────────────────────────────
+let newPostMode="post", postSong=null;
+function postSongRowHTML(){
+  return postSong
+    ?`<div class="song-sel">${icon("music",16)}<span>${esc(postSong.title)}${postSong.artist?" • "+esc(postSong.artist):""}</span><button onclick="clearPostSong()" aria-label="Song hatao">${icon("x",16)}</button></div>`
+    :`<button class="song-add" onclick="openSongPicker('post')">${icon("music",16)}<span>Song lagao</span></button>`;
+}
+function paintPostSongRow(){const el=document.getElementById("postSongRow");if(el)el.innerHTML=postSongRowHTML();}
+window.clearPostSong=()=>{postSong=null;paintPostSongRow();};
+
+// ── STORY EDITOR (photo / video + text + song) ────────────────────────
+const EDCOLORS=["#ffffff","#000000","#ffd60a","#ff2d78","#30d5ff","#7cff6b"];
+let ed=null, edDrag=null, edTid=0;
+const edLines=s=>esc(s||" ").replace(/\n/g,"<br>");
+
+function edStageHTML(){
+  const media=ed.kind==="video"
+    ?`<video class="sed-media" src="${esc(ed.url)}" playsinline muted loop autoplay></video>`
+    :`<img class="sed-media" src="${esc(ed.url)}" onload="edLayout()"/>`;
+  const texts=ed.texts.map(t=>`<div class="sed-text${ed.sel===t.id?" sel":""}${t.bg?" bg":""}" data-tid="${t.id}" style="left:${t.x}%;top:${t.y}%;color:${t.color}" onpointerdown="tdStart(event,${t.id})">${edLines(t.text)}</div>`).join("");
+  return `<div class="sed-stage"><div class="sed-box" id="sedBox">${media}${texts}</div></div>`;
+}
+function edPanelHTML(){
+  const t=ed.texts.find(x=>x.id===ed.sel);
+  const tools=t?`
+    <textarea id="sedTxt" rows="2" maxlength="120" placeholder="Kuch likho..." oninput="txtInput(this.value)">${esc(t.text)}</textarea>
+    <div class="sed-row">
+      ${EDCOLORS.map(c=>`<button class="sed-dot${t.color===c?" on":""}" style="background:${c}" onclick="txtColor('${c}')" aria-label="Rang"></button>`).join("")}
+      <button class="sed-chip${t.bg?" on":""}" onclick="txtBg()">Bg</button>
+      <button class="sed-chip" onclick="txtSize(-1)">A-</button>
+      <button class="sed-chip" onclick="txtSize(1)">A+</button>
+      <button class="sed-chip del" onclick="txtDel()" aria-label="Text hatao">${icon("trash",15)}</button>
+    </div>`:"";
+  const song=ed.song?`<div class="song-sel">${icon("music",16)}<span>${esc(ed.song.title)}${ed.song.artist?" • "+esc(ed.song.artist):""}</span><button onclick="edClearSong()" aria-label="Song hatao">${icon("x",16)}</button></div>`:"";
+  return `${tools}${song}<button class="auth-btn" id="sedShare" onclick="shareStory()">${ed.busy?"Upload ho raha hai...":"Story me lagao"}</button>`;
+}
+function edPaintPanel(){const p=document.getElementById("sedPanel");if(p&&ed)p.innerHTML=edPanelHTML();}
+function edLayout(){
+  const box=document.getElementById("sedBox");
+  if(!box||!ed||!box.querySelectorAll)return;
+  const w=box.clientWidth||box.offsetWidth||280;
+  box.querySelectorAll(".sed-text").forEach(el=>{
+    const t=ed.texts.find(x=>String(x.id)===el.dataset.tid);
+    if(t)el.style.fontSize=(w*t.size/100)+"px";
+  });
+}
+window.edLayout=edLayout;
+function renderEditor(){
+  const o=document.getElementById("ovl");if(!o)return;
+  if(!ed){o.innerHTML="";return;}
+  const has=!!ed.file;
+  o.innerHTML=`<div class="sed">
+    <div class="sed-top">
+      <button class="sed-btn" onclick="closeEditor()" aria-label="Band karo">${icon("x",24)}</button>
+      <div class="sed-title">Nayi Story</div>
+      <div class="sed-tools">
+        ${has&&ed.kind==="image"?`<button class="sed-btn" onclick="addText()" aria-label="Text likho">${icon("type",22)}</button>`:""}
+        ${has?`<button class="sed-btn" onclick="openSongPicker('story')" aria-label="Song lagao">${icon("music",22)}</button>`:""}
+      </div>
+    </div>
+    <div class="sed-main">${has?edStageHTML():`<div class="sed-pick" onclick="document.getElementById('sedFile').click()">${icon("camera",44)}<b>Photo ya video chuno</b><span>Phone ki gallery se</span></div>`}</div>
+    ${has?`<div class="sed-panel" id="sedPanel">${edPanelHTML()}</div>`:""}
+    <input type="file" id="sedFile" accept="image/*,video/*" style="display:none" onchange="sedPicked(event)"/>
+  </div>`;
+  edLayout();
+}
+window.goNewStory=()=>{
+  stopSong();
+  document.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(e){}});
+  ed={file:null,url:null,kind:"image",texts:[],sel:null,song:null,busy:false};
+  renderEditor();
+};
+function closeEditor(){
+  if(ed&&ed.url){try{URL.revokeObjectURL(ed.url);}catch(e){}}
+  ed=null;edDrag=null;
+  renderEditor();
+}
+window.closeEditor=closeEditor;
+window.sedPicked=e=>{
+  const f=e.target.files&&e.target.files[0];if(e.target)e.target.value="";
+  if(!f||!ed)return;
+  if(!/^(image|video)\//.test(f.type)){alert("Sirf photo ya video chuno");return;}
+  if(ed.url){try{URL.revokeObjectURL(ed.url);}catch(_){}}
+  ed.file=f;ed.kind=f.type.startsWith("video/")?"video":"image";ed.url=URL.createObjectURL(f);ed.texts=[];ed.sel=null;
+  renderEditor();
+};
+window.edClearSong=()=>{if(ed){ed.song=null;edPaintPanel();}};
+
+// text layers
+const edText=id=>ed?ed.texts.find(x=>x.id===id):null;
+const edEl=id=>{const box=document.getElementById("sedBox");return box&&box.querySelector?box.querySelector('[data-tid="'+id+'"]'):null;};
+window.addText=()=>{
+  if(!ed||ed.kind!=="image")return;
+  const t={id:++edTid,text:"",color:"#ffffff",bg:false,size:7,x:50,y:50};
+  ed.texts.push(t);ed.sel=t.id;
+  renderEditor();
+  const ta=document.getElementById("sedTxt");if(ta&&ta.focus)ta.focus();
+};
+function edPaintSel(){
+  edPaintPanel();
+  const box=document.getElementById("sedBox");
+  if(box&&box.querySelectorAll)box.querySelectorAll(".sed-text").forEach(el=>{
+    if(el.dataset.tid===String(ed.sel))el.classList.add("sel");else el.classList.remove("sel");
+  });
+}
+window.tdStart=(e,id)=>{
+  if(!ed)return;
+  edDrag={id,moved:false};
+  if(ed.sel!==id){ed.sel=id;edPaintSel();}
+  try{e.preventDefault();}catch(_){}
+};
+window.addEventListener("pointermove",e=>{
+  if(!edDrag||!ed)return;
+  const box=document.getElementById("sedBox");if(!box||!box.getBoundingClientRect)return;
+  const r=box.getBoundingClientRect();if(!r.width||!r.height)return;
+  const t=edText(edDrag.id);if(!t)return;
+  t.x=Math.min(96,Math.max(4,((e.clientX-r.left)/r.width)*100));
+  t.y=Math.min(96,Math.max(4,((e.clientY-r.top)/r.height)*100));
+  edDrag.moved=true;
+  const el=edEl(t.id);if(el){el.style.left=t.x+"%";el.style.top=t.y+"%";}
+});
+window.addEventListener("pointerup",()=>{edDrag=null;});
+window.addEventListener("pointercancel",()=>{edDrag=null;});
+window.txtInput=v=>{const t=edText(ed&&ed.sel);if(!t)return;t.text=v;const el=edEl(t.id);if(el)el.innerHTML=edLines(v);};
+window.txtColor=c=>{const t=edText(ed&&ed.sel);if(!t)return;t.color=c;const el=edEl(t.id);if(el)el.style.color=c;edPaintPanel();};
+window.txtBg=()=>{const t=edText(ed&&ed.sel);if(!t)return;t.bg=!t.bg;const el=edEl(t.id);if(el){if(t.bg)el.classList.add("bg");else el.classList.remove("bg");}edPaintPanel();};
+window.txtSize=d=>{const t=edText(ed&&ed.sel);if(!t)return;t.size=Math.min(16,Math.max(3,t.size+d*1.2));edLayout();};
+window.txtDel=()=>{if(!ed)return;ed.texts=ed.texts.filter(x=>x.id!==ed.sel);ed.sel=null;renderEditor();};
+
+// text ko photo ke andar pakka karna (taaki sabko wahi dikhe jo editor me dikha)
+function loadImg(url){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("Photo load nahi hui"));i.src=url;});}
+function roundRectPath(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function drawText(g,t,W,H){
+  const px=W*t.size/100;
+  g.font=`800 ${px}px Nunito, Arial, sans-serif`;
+  g.textAlign="center";g.textBaseline="middle";
+  const lines=t.text.split("\n");
+  const lh=px*1.25;
+  const cx=W*t.x/100, cy=H*t.y/100;
+  const top=cy-(lines.length*lh)/2;
+  if(t.bg){
+    const w=Math.max(...lines.map(l=>g.measureText(l).width))+px*0.9, h=lines.length*lh+px*0.36;
+    g.fillStyle="rgba(0,0,0,0.55)";
+    roundRectPath(g,cx-w/2,cy-h/2,w,h,px*0.3);g.fill();
+  }
+  g.fillStyle=t.color;
+  if(!t.bg&&t.color!=="#000000"){g.shadowColor="rgba(0,0,0,0.6)";g.shadowBlur=px*0.15;}
+  lines.forEach((l,i)=>g.fillText(l,cx,top+lh*i+lh/2));
+  g.shadowBlur=0;
+}
+async function bakeImage(){
+  try{await document.fonts.load("800 40px Nunito");}catch(_){}
+  const img=await loadImg(ed.url);
+  const k=Math.min(1,1440/Math.max(img.naturalWidth,img.naturalHeight));
+  const W=Math.round(img.naturalWidth*k), H=Math.round(img.naturalHeight*k);
+  const c=document.createElement("canvas");c.width=W;c.height=H;
+  const g=c.getContext("2d");
+  g.drawImage(img,0,0,W,H);
+  ed.texts.filter(t=>t.text&&t.text.trim()).forEach(t=>drawText(g,t,W,H));
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.9));
+  return new File([blob],"story.jpg",{type:"image/jpeg"});
+}
+window.shareStory=async()=>{
+  if(!ed||!ed.file||ed.busy)return;
+  ed.busy=true;edPaintPanel();
+  try{
+    let file=ed.file;
+    if(ed.kind==="image"&&ed.texts.some(t=>t.text&&t.text.trim()))file=await bakeImage();
+    const media=await uploadMedia(file);
+    const data={uid:cu.uid,mediaUrl:media.url,mediaType:media.type==="video"?"video":"image",viewers:[],likes:[],createdAt:serverTimestamp()};
+    if(ed.song){data.songUrl=ed.song.url;data.songTitle=ed.song.title;data.songArtist=ed.song.artist||"";if(ed.song.art)data.songArt=ed.song.art;}
+    await addDoc(collection(db,"stories"),data);
+    closeEditor();showToast("Story lag gayi");
+  }catch(e){
+    if(ed){ed.busy=false;edPaintPanel();}
+    alert("Error: "+e.message);
+  }
+};
+
+// ── CHAT: file (html, apk, kuch bhi) + location + live location ───────
+let attachOpen=false, mapView=null, mapShown=null, liveDlgOpen=false;
+const liveShares={};                    // msgId -> {roomId, until, watchId, timer, lastWrite, lat, lng}
+const MAX_FILE=100*1024*1024;
+
+const fmtSize=b=>{b=Number(b)||0;if(b<1024)return b+" B";if(b<1048576)return Math.round(b/1024)+" KB";return (b/1048576).toFixed(1)+" MB";};
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:"#";
+// Cloudinary file ko "download" ke roop me kholne ke liye
+const fileDlUrl=u=>{u=safeUrl(u);return /res\.cloudinary\.com/.test(u)&&u.includes("/upload/")&&!u.includes("fl_attachment")?u.replace("/upload/","/upload/fl_attachment/"):u;};
+const num=x=>{const n=Number(x);return Number.isFinite(n)?n:null;};
+const roomIdNow=()=>currentScreen.screen==="chatRoom"?currentScreen.data:null;
+
+// Room ka "aakhri message" likh do — isse samne wale ke phone tak pahunchna (delivered) aur chat list ka preview chalta hai
+function bumpRoom(roomId,preview){
+  updateDoc(doc(db,"rooms",roomId),{lastAt:serverTimestamp(),lastUid:cu.uid,lastText:String(preview||"").slice(0,60)})
+    .catch(e=>console.warn("Room update nahi hui (Firestore rules check karo):",e));
+}
+const baseMsg=()=>({uid:cu.uid,name:myData?.name||cu.displayName||"",createdAt:serverTimestamp()});
+
+// ── attach menu ───────────────────────────────────────────────────────
+function openAttach(){attachOpen=true;const s=document.getElementById("attachSheet");if(s)s.style.display="flex";}
+function closeAttach(){attachOpen=false;const s=document.getElementById("attachSheet");if(s)s.style.display="none";}
+window.closeAttach=closeAttach;
+window.toggleAttach=()=>{if(attachOpen)closeAttach();else openAttach();};
+window.pickChatPhoto=()=>{closeAttach();const i=document.getElementById("msgPhotoFile");if(i)i.click();};
+window.pickChatFile=()=>{closeAttach();const i=document.getElementById("msgFileInp");if(i)i.click();};
+
+// ── file bhejna ───────────────────────────────────────────────────────
+function uploadRaw(file,onProgress){
+  return new Promise((resolve,reject)=>{
+    const fd=new FormData();
+    fd.append("file",file);fd.append("upload_preset",UPLOAD_PRESET);fd.append("cloud_name",CLOUD_NAME);
+    const x=new XMLHttpRequest();
+    x.open("POST",`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/raw/upload`);
+    if(x.upload)x.upload.onprogress=e=>{if(e.lengthComputable&&onProgress)onProgress(Math.round(e.loaded*100/e.total));};
+    x.onload=()=>{
+      let d={};try{d=JSON.parse(x.responseText);}catch(_){}
+      if(x.status>=200&&x.status<300&&d.secure_url)resolve({url:d.secure_url});
+      else reject(new Error((d.error&&d.error.message)||("Upload fail ("+x.status+")")));
+    };
+    x.onerror=()=>reject(new Error("Internet check karo"));
+    x.send(fd);
+  });
+}
+window.handleChatFile=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";
+  if(!f)return;
+  const roomId=roomIdNow();if(!roomId)return;
+  if(f.size>MAX_FILE){showToast("File bahut badi hai (max "+fmtSize(MAX_FILE)+")");return;}
+  const box=document.getElementById("msgPhotoPrev");
+  const paint=p=>{if(box)box.innerHTML=`<div class="up-chip">${icon("file",18)}<div class="up-meta"><b>${esc(f.name)}</b><span>${p||0}% • ${fmtSize(f.size)}</span><i style="width:${p||0}%"></i></div></div>`;};
+  paint(0);
+  try{
+    const r=await uploadRaw(f,paint);
+    await addDoc(collection(db,"rooms",roomId,"messages"),{...baseMsg(),file:{name:f.name,size:f.size,mime:f.type||"",url:r.url}});
+    bumpRoom(roomId,"File: "+f.name);
+    if(box)box.innerHTML="";
+  }catch(err){
+    if(box)box.innerHTML="";
+    alert("File nahi gayi: "+err.message);
+  }
+};
+function fileCardHTML(f){
+  return `<a class="file-card" href="${esc(fileDlUrl(f.url))}" target="_blank" rel="noopener">
+    <div class="file-ic">${icon("file",22)}</div>
+    <div class="file-meta"><b>${esc(f.name||"File")}</b><span>${fmtSize(f.size)}</span></div>
+    <div class="file-dl">${icon("download",20)}</div>
+  </a>`;
+}
+
+// ── location bhejna ───────────────────────────────────────────────────
+function getPos(opts){
+  return new Promise((res,rej)=>{
+    if(!navigator.geolocation){rej(new Error("Is device par location available nahi hai"));return;}
+    navigator.geolocation.getCurrentPosition(p=>res(p),err=>rej(err),opts||{enableHighAccuracy:true,timeout:15000,maximumAge:10000});
+  });
+}
+function geoErr(err){
+  if(err&&err.code===1)return "Location permission nahi mili — Settings me ApnaAdda ko Location allow karo";
+  if(err&&err.code===3)return "Location nahi mil paayi (time out) — GPS on karke dobara try karo";
+  return (err&&err.message)||"Location nahi mil paayi";
+}
+window.sendLocation=async()=>{
+  closeAttach();
+  const roomId=roomIdNow();if(!roomId)return;
+  showToast("Location le rahe hain...");
+  try{
+    const p=await getPos();
+    await addDoc(collection(db,"rooms",roomId,"messages"),{...baseMsg(),type:"location",live:false,lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)});
+    bumpRoom(roomId,"Location");
+  }catch(err){showToast(geoErr(err));}
+};
+
+// ── live location ─────────────────────────────────────────────────────
+function renderLiveDlg(){
+  const o=document.getElementById("ovl2");if(!o)return;
+  if(!liveDlgOpen){o.innerHTML="";return;}
+  o.innerHTML=`<div class="live-dlg-bg" onclick="closeLiveDlg()"><div class="live-dlg" onclick="event.stopPropagation()">
+    <b>Live location share karo</b>
+    <span>Kitni der tak? Is dauran tumhari location chat me badalti rahegi. App khula rehna chahiye.</span>
+    <button onclick="startLive(15)">15 minute</button>
+    <button onclick="startLive(60)">1 ghanta</button>
+    <button onclick="startLive(480)">8 ghante</button>
+    <button class="cancel" onclick="closeLiveDlg()">Cancel</button>
+  </div></div>`;
+}
+function closeLiveDlg(){liveDlgOpen=false;renderLiveDlg();}
+window.closeLiveDlg=closeLiveDlg;
+window.openLivePicker=()=>{closeAttach();liveDlgOpen=true;renderLiveDlg();};
+
+const distM=(a,b,c,d)=>{const R=6371000,t=Math.PI/180,dLat=(c-a)*t,dLng=(d-b)*t;const x=Math.sin(dLat/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
+function paintLiveBanner(){
+  const el=document.getElementById("liveBanner");if(!el)return;
+  const rid=roomIdNow();
+  const mine=Object.keys(liveShares).filter(k=>liveShares[k].roomId===rid);
+  el.innerHTML=mine.length?`<div class="live-banner">${icon("navigation",16)}<span>Tumhari live location share ho rahi hai</span><button onclick="stopLive('${jid(mine[0])}')">Roko</button></div>`:"";
+}
+function startLiveWatch(roomId,mid,until,lat0,lng0){
+  if(liveShares[mid]||!navigator.geolocation)return;
+  const ls={roomId,until,lastWrite:Date.now(),lat:lat0,lng:lng0,watchId:null,timer:null};
+  liveShares[mid]=ls;
+  ls.watchId=navigator.geolocation.watchPosition(p=>onLivePos(mid,p),err=>{if(err&&err.code===1){stopLive(mid);showToast(geoErr(err));}},{enableHighAccuracy:true,maximumAge:3000,timeout:30000});
+  ls.timer=setTimeout(()=>stopLive(mid),Math.max(1000,until-Date.now()));
+  paintLiveBanner();
+}
+function onLivePos(mid,p){
+  const ls=liveShares[mid];if(!ls)return;
+  const now=Date.now();
+  if(now>=ls.until){stopLive(mid);return;}
+  const lat=p.coords.latitude,lng=p.coords.longitude;
+  const moved=ls.lat==null?999:distM(ls.lat,ls.lng,lat,lng);
+  if(now-ls.lastWrite<8000)return;                 // 8 second se jaldi nahi
+  if(moved<5&&now-ls.lastWrite<30000)return;       // hile nahi toh 30 second me ek baar
+  ls.lastWrite=now;ls.lat=lat;ls.lng=lng;
+  updateDoc(doc(db,"rooms",ls.roomId,"messages",mid),{lat,lng,acc:Math.round(p.coords.accuracy||0),updatedAt:serverTimestamp()})
+    .catch(e=>console.warn("Live location update nahi hui:",e));
+}
+function stopLive(mid){
+  const ls=liveShares[mid];if(!ls)return;
+  try{navigator.geolocation.clearWatch(ls.watchId);}catch(e){}
+  clearTimeout(ls.timer);
+  delete liveShares[mid];
+  updateDoc(doc(db,"rooms",ls.roomId,"messages",mid),{live:false}).catch(()=>{});
+  paintLiveBanner();
+}
+window.stopLive=stopLive;
+function stopAllLive(){Object.keys(liveShares).forEach(stopLive);}
+window.startLive=async mins=>{
+  const roomId=roomIdNow();
+  closeLiveDlg();
+  if(!roomId)return;
+  showToast("Live location shuru ho rahi hai...");
+  try{
+    const p=await getPos();
+    const until=Date.now()+mins*60000;
+    const ref=await addDoc(collection(db,"rooms",roomId,"messages"),{...baseMsg(),type:"location",live:true,liveUntil:until,lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy||0),updatedAt:serverTimestamp()});
+    bumpRoom(roomId,"Live location");
+    startLiveWatch(roomId,ref.id,until,p.coords.latitude,p.coords.longitude);
+  }catch(err){showToast(geoErr(err));}
+};
+// Chat dobara kholne par: meri jo live location abhi chal rahi honi chahiye wo wapas shuru
+function autoResumeLive(roomId){
+  (roomMsgs[roomId]||[]).forEach(m=>{
+    if(m.uid===cu.uid&&m.type==="location"&&m.live&&Number(m.liveUntil)>Date.now()&&!liveShares[m.id])
+      startLiveWatch(roomId,m.id,Number(m.liveUntil),num(m.lat),num(m.lng));
+  });
+  paintLiveBanner();
+}
+
+// ── message ke andar location card ────────────────────────────────────
+const liveActive=m=>!!m.live&&Number(m.liveUntil)>Date.now();
+function locCardHTML(m){
+  const lat=num(m.lat), lng=num(m.lng);
+  const live=liveActive(m);
+  const t=toMs(m.updatedAt);
+  const fresh=live&&t&&Date.now()-t<90000;
+  let title="Location", sub=lat==null?"Map nahi mila":`${lat.toFixed(5)}, ${lng.toFixed(5)}${m.acc?` • ±${Number(m.acc)} m`:""}`;
+  if(m.live){
+    title=live?"Live location":"Live location band";
+    sub=live?(fresh?`Abhi update hui`:(t?`Aakhri update ${relTime(m.updatedAt)} pehle`:"Update ka intezaar")):(lat==null?"":`Aakhri jagah: ${lat.toFixed(4)}, ${lng.toFixed(4)}`);
+  }
+  return `<div class="loc-card${live?" live":""}" onclick="openMap('${jid(m.id)}')">
+    <div class="loc-map">${icon("pin",26)}${live&&fresh?`<span class="loc-pulse"></span>`:""}</div>
+    <div class="loc-info"><b>${title}</b><span>${sub}</span></div>
+  </div>`;
+}
+
+// ── map viewer (OpenStreetMap embed) ──────────────────────────────────
+const mapMsg=()=>mapView?(roomMsgs[mapView.roomId]||[]).find(m=>m.id===mapView.mid)||null:null;
+const osmUrl=(lat,lng)=>`https://www.openstreetmap.org/export/embed.html?bbox=${lng-0.006}%2C${lat-0.0035}%2C${lng+0.006}%2C${lat+0.0035}&layer=mapnik&marker=${lat}%2C${lng}`;
+function mapInfoText(m){
+  const live=liveActive(m);
+  if(m.live&&live)return `Live • ${toMs(m.updatedAt)?relTime(m.updatedAt)+" pehle update":"update ka intezaar"}`;
+  if(m.live)return "Live location band ho chuki hai";
+  return "Bheji hui location";
+}
+function renderMap(){
+  const o=document.getElementById("ovl3");if(!o)return;
+  const m=mapMsg();
+  const lat=m?num(m.lat):null, lng=m?num(m.lng):null;
+  if(!mapView||!m||lat==null||lng==null){o.innerHTML="";return;}
+  const sender=getUser(m.uid);
+  o.innerHTML=`<div class="mapv">
+    <div class="spick-hdr"><button class="sed-btn" onclick="closeMap()" aria-label="Wapas">${icon("back",24)}</button>
+      <div class="sed-title" id="mapTitle">${m.live?"Live location":"Location"} • @${esc(sender.username||sender.name||"user")}</div><div style="width:40px"></div></div>
+    <iframe id="mapFrame" class="map-frame" src="${esc(osmUrl(lat,lng))}"></iframe>
+    <div class="map-foot"><div id="mapInfo">${esc(mapInfoText(m))}</div>
+      <a class="auth-btn map-open" href="https://www.google.com/maps?q=${lat},${lng}" target="_blank" rel="noopener">Google Maps me kholo</a></div>
+  </div>`;
+  mapShown={lat,lng};
+}
+window.openMap=mid=>{
+  const rid=roomIdNow();if(!rid)return;
+  mapView={roomId:rid,mid};
+  renderMap();
+};
+function closeMap(){mapView=null;mapShown=null;renderMap();}
+window.closeMap=closeMap;
+// Naya location aane par map ko bina band kiye badlo
+function refreshLiveViewer(){
+  if(!mapView)return;
+  const m=mapMsg();if(!m)return;
+  const lat=num(m.lat), lng=num(m.lng);if(lat==null||lng==null)return;
+  const info=document.getElementById("mapInfo");if(info)info.textContent=mapInfoText(m);
+  if(!mapShown||distM(mapShown.lat,mapShown.lng,lat,lng)>12){
+    const f=document.getElementById("mapFrame");
+    if(f){f.src=osmUrl(lat,lng);mapShown={lat,lng};}
+  }
+}
+
+// ── PRESENCE: sach me online / last seen ──────────────────────────────
+const PRES_BEAT=60000, PRES_FRESH=150000;
+let presenceTimer=null, presenceOn=false, presUnsub=null, presData=null, presPaintTimer=null;
+function writePresence(online){
+  if(!cu)return;
+  setDoc(doc(db,"presence",cu.uid),{online:!!online,lastSeen:serverTimestamp()}).catch(()=>{});
+}
+function startPresence(){
+  stopPresence();
+  presenceOn=true;
+  if(!document.hidden)writePresence(true);
+  presenceTimer=setInterval(()=>{if(!document.hidden)writePresence(true);},PRES_BEAT);
+}
+function stopPresence(offline){
+  clearInterval(presenceTimer);presenceTimer=null;
+  if(presenceOn&&offline&&cu)writePresence(false);
+  presenceOn=false;
+}
+document.addEventListener("visibilitychange",()=>{if(cu&&presenceOn)writePresence(!document.hidden);});
+window.addEventListener("pagehide",()=>{if(cu&&presenceOn)writePresence(false);});
+function presenceInfo(p){
+  const t=p?toMs(p.lastSeen):0;
+  if(p&&p.online!==false&&t&&Date.now()-t<PRES_FRESH)return {txt:"Online",on:true};
+  if(!t)return {txt:"Offline",on:false};
+  const d=new Date(t), n=new Date();
+  const hm=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  const y=new Date(n.getTime()-86400000);
+  const when=d.toDateString()===n.toDateString()?"aaj "+hm:(d.toDateString()===y.toDateString()?"kal "+hm:d.toLocaleDateString()+" "+hm);
+  return {txt:"Last seen "+when,on:false};
+}
+function paintPresence(){
+  const el=document.getElementById("roomStatus");if(!el)return;
+  const s=presenceInfo(presData);
+  el.textContent=s.txt;
+  if(s.on)el.classList.add("on");else el.classList.remove("on");
+}
+function stopPresenceWatch(){
+  if(presUnsub){try{presUnsub();}catch(e){}presUnsub=null;}
+  clearInterval(presPaintTimer);presPaintTimer=null;presData=null;
+}
+function watchPresence(oid){
+  stopPresenceWatch();
+  if(!oid)return;
+  presUnsub=onSnapshot(doc(db,"presence",oid),snap=>{presData=snap.exists()?snap.data():null;paintPresence();},()=>{});
+  presPaintTimer=setInterval(paintPresence,20000);
+  paintPresence();
+}
+
+// ── DELIVERED: sandesha samne wale ke phone tak pahuncha ──────────────
+const deliveredWritten={};
+function ackDelivered(){
+  if(!cu)return;
+  rooms.forEach(r=>{
+    if(!r.lastUid||r.lastUid===cu.uid)return;
+    const last=toMs(r.lastAt);if(!last)return;
+    const covered=Math.max(toMs(r.delivered&&r.delivered[cu.uid]),toMs(r.seen&&r.seen[cu.uid]),deliveredWritten[r.id]||0);
+    if(last<=covered)return;
+    deliveredWritten[r.id]=last;
+    updateDoc(doc(db,"rooms",r.id),{["delivered."+cu.uid]:serverTimestamp()})
+      .catch(e=>{deliveredWritten[r.id]=0;console.warn("Delivered save nahi hua (Firestore rules check karo):",e);});
+  });
+}
+
+// ── CHAT ROOM ─────────────────────────────────────────────────────────
+window.goRoom=roomId=>{pushScreen("chatRoom",roomId);};
+window.startDM=async uid=>{
+  let room=rooms.find(r=>r.type==="dm"&&r.members?.includes(uid)&&r.members?.includes(cu.uid));
+  if(!room){const ref=await addDoc(collection(db,"rooms"),{type:"dm",members:[cu.uid,uid],createdAt:serverTimestamp()});room={id:ref.id,type:"dm",members:[cu.uid,uid]};rooms.push(room);}
+  pushScreen("chatRoom",room.id);
+};
+
+let chatFirstPaint=true;
+function renderChatRoom(roomId){
+  chatFirstPaint=true;
+  attachOpen=false;
+  const r=rooms.find(x=>x.id===roomId)||{id:roomId,members:[cu.uid],type:"dm"};
+  const oid=r.type==="dm"?r.members?.find(m=>m!==cu.uid):null;
+  const other=oid?getUser(oid):{};
+  const rUname=r.type==="group"?esc(r.name):`@${esc(other.username||other.name||"user")}`;
+  const goP=oid?`onclick="goProfile('${jid(oid)}')"`:"";
+  root.innerHTML=`
+    <div class="app">
+      <div class="room-hdr">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <div class="room-av" ${goP}>${r.type==="group"?icon("users",18):avInner(other,18)}</div>
+        <div style="flex:1;min-width:0;cursor:pointer" ${goP}>
+          <div class="room-uname">${rUname}</div>
+          ${r.type==="group"?`<div class="room-status plain">${(r.members||[]).length} members</div>`:`<div class="room-status" id="roomStatus"></div>`}
+        </div>
+      </div>
+      <div class="messages" id="msgList"><div style="text-align:center;color:var(--t3);font-size:13px;padding:20px">Chat shuru karo!</div></div>
+      <div id="liveBanner"></div>
+      <div id="msgPhotoPrev"></div>
+      <div class="attach-sheet" id="attachSheet" style="display:none">
+        <button class="att-item" onclick="pickChatPhoto()">${icon("image",22)}<span>Photo</span></button>
+        <button class="att-item" onclick="pickChatFile()">${icon("file",22)}<span>File</span></button>
+        <button class="att-item" onclick="sendLocation()">${icon("pin",22)}<span>Location</span></button>
+        <button class="att-item" onclick="openLivePicker()">${icon("navigation",22)}<span>Live location</span></button>
+      </div>
+      <div class="msg-input-area">
+        <input type="file" id="msgPhotoFile" accept="image/*" style="display:none" onchange="handleMsgPhoto(event)"/>
+        <input type="file" id="msgFileInp" style="display:none" onchange="handleChatFile(event)"/>
+        <button class="attach-btn" onclick="toggleAttach()" aria-label="Attach (photo, file, location)">${icon("clip",18)}</button>
+        <textarea class="msg-input" id="msgInput" placeholder="Message likho..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="send-btn" onclick="sendMsg('${jid(roomId)}')" aria-label="Bhejo">${icon("send",18)}</button>
+      </div>
+    </div>`;
+  listenMsgs(roomId);
+  if(oid)watchPresence(oid);
+  paintLiveBanner();
+}
+
+// Message ki halat (WhatsApp jaisi):
+//  ghadi = abhi phone se ja raha hai | ek tick = mere phone se gaya | do tick = unke phone me pahuncha | do neele tick = unhone dekh liya
+function msgTick(m,r){
+  if(m.pending)return `<span class="tick pend">${icon("clock",12)}</span>`;
+  const t=toMs(m.createdAt);
+  const others=(r.members||[]).filter(x=>x!==cu.uid);
+  if(!t||!others.length)return `<span class="tick sent">${icon("check",14)}</span>`;
+  const gotSeen=o=>toMs(r.seen&&r.seen[o])>=t;
+  const gotDel=o=>gotSeen(o)||toMs(r.delivered&&r.delivered[o])>=t;
+  if(others.every(gotSeen))return `<span class="tick seen">${icon("checks",15)}</span>`;
+  if(others.every(gotDel))return `<span class="tick deliv">${icon("checks",15)}</span>`;
+  return `<span class="tick sent">${icon("check",14)}</span>`;
+}
+
+function paintMsgs(roomId,keepPos){
+  if(currentScreen.screen!=="chatRoom"||currentScreen.data!==roomId)return;
+  const list=document.getElementById("msgList");if(!list)return;
+  const msgs=roomMsgs[roomId]||[];
+  const r=rooms.find(x=>x.id===roomId)||{type:"dm",members:[]};
+  if(!msgs.length){list.innerHTML=`<div style="text-align:center;color:var(--t3);font-size:13px;padding:20px">Chat shuru karo!</div>`;return;}
+  const prevTop=list.scrollTop;
+  const near=list.scrollHeight-list.scrollTop-(list.clientHeight||0)<140;
+  list.innerHTML=msgs.map(m=>{
+    const isMe=m.uid===cu.uid;
+    const sender=getUser(m.uid);
+    return `<div class="msg-w ${isMe?"me":"other"}">
+      ${!isMe&&r.type==="group"?`<div style="font-size:11px;color:var(--a);font-weight:700;margin-bottom:3px;padding:0 4px">@${esc(sender.username||sender.name)}</div>`:""}
+      ${m.img?`<img src="${esc(m.img)}" class="msg-img" onclick="openLB('${encAttr(m.img)}')"/>`:""}
+      ${m.type==="location"?locCardHTML(m):""}
+      ${m.file?fileCardHTML(m.file):""}
+      ${m.text?`<div class="msg-bbl">${esc(m.text)}</div>`:""}
+      <div class="msg-time">${fmtTime(m.createdAt)}${isMe?msgTick(m,r):""}</div>
+    </div>`;
+  }).join("");
+  const lastMine=msgs[msgs.length-1].uid===cu.uid;
+  // naya message aaye toh neeche; sirf tick badle toh jahan the wahin
+  if(chatFirstPaint||(!keepPos&&(near||lastMine)))list.scrollTop=list.scrollHeight;
+  else list.scrollTop=prevTop;
+  chatFirstPaint=false;
+}
+
+// "Dekha" likhna: room mein ek hi jagah (seen.<uid> = time) — har message par alag write nahi
+const seenWritten={};
+function markRoomSeen(roomId){
+  if(!cu||document.hidden)return;
+  if(currentScreen.screen!=="chatRoom"||currentScreen.data!==roomId)return;
+  const r=rooms.find(x=>x.id===roomId);if(!r)return;
+  const newestOther=(roomMsgs[roomId]||[]).filter(m=>m.uid!==cu.uid&&!m.pending).reduce((a,m)=>Math.max(a,toMs(m.createdAt)),0);
+  const covered=Math.max(toMs(r.seen&&r.seen[cu.uid]),seenWritten[roomId]||0);
+  if(!newestOther||newestOther<=covered)return;
+  seenWritten[roomId]=newestOther;
+  updateDoc(doc(db,"rooms",roomId),{["seen."+cu.uid]:serverTimestamp(),["delivered."+cu.uid]:serverTimestamp()})
+    .catch(e=>{seenWritten[roomId]=0;console.warn("Seen save nahi hua (Firestore rules check karo):",e);});
+}
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&cu&&currentScreen.screen==="chatRoom")markRoomSeen(currentScreen.data);
+});
+
+function stopMsgListeners(){
+  Object.keys(msgUnsubs).forEach(k=>{try{msgUnsubs[k]();}catch(e){}});
+  msgUnsubs={};
+}
+function listenMsgs(roomId){
+  stopMsgListeners(); // purane room ka listener is room ke messages ko na bigade
+  const q=query(collection(db,"rooms",roomId,"messages"),orderBy("createdAt"));
+  // includeMetadataChanges: jab message server tak pahunche tab ghadi → tick badle
+  msgUnsubs[roomId]=onSnapshot(q,{includeMetadataChanges:true},snap=>{
+    if(currentScreen.screen!=="chatRoom"||currentScreen.data!==roomId)return;
+    roomMsgs[roomId]=snap.docs.map(d=>({id:d.id,...d.data({serverTimestamps:"estimate"}),pending:!!d.metadata?.hasPendingWrites}));
+    paintMsgs(roomId);
+    markRoomSeen(roomId);
+    autoResumeLive(roomId);
+    refreshLiveViewer();
+  });
+}
+
+window.handleMsgPhoto=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(file.size>5*1024*1024){alert("Photo 5MB se choti honi chahiye!");return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    pendingMsgPhoto=reader.result;
+    const area=document.getElementById("msgPhotoPrev");
+    if(area)area.innerHTML=`<div style="padding:6px 12px 0;background:var(--s1)"><div style="position:relative;display:inline-block"><img src="${pendingMsgPhoto}" style="width:60px;height:60px;border-radius:10px;object-fit:cover;border:2px solid var(--a)"/><button onclick="removeMsgPhoto()" style="position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--red);border:none;color:#fff;font-size:11px;cursor:pointer">×</button></div></div>`;
+  };
+  reader.readAsDataURL(file);e.target.value="";
+};
+window.removeMsgPhoto=()=>{pendingMsgPhoto=null;const a=document.getElementById("msgPhotoPrev");if(a)a.innerHTML="";};
+window.sendMsg=async roomId=>{
+  const input=document.getElementById("msgInput");
+  const text=input?.value.trim();
+  if(!text&&!pendingMsgPhoto)return;
+  input.value="";input.style.height="auto";
+  const msgData={uid:cu.uid,name:myData?.name||cu.displayName,createdAt:serverTimestamp()};
+  if(text)msgData.text=text;
+  const preview=text||"Photo";
+  if(pendingMsgPhoto){msgData.img=pendingMsgPhoto;pendingMsgPhoto=null;removeMsgPhoto();}
+  try{await addDoc(collection(db,"rooms",roomId,"messages"),msgData);bumpRoom(roomId,preview);}
+  catch(e){showToast("Message nahi gaya, dobara bhejo");}
+};
+
+window.handleKey=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();const roomId=currentScreen.data;if(roomId)sendMsg(roomId);}};
+window.autoResize=el=>{el.style.height="auto";el.style.height=Math.min(el.scrollHeight,100)+"px";};
+
+// ── GROUP ─────────────────────────────────────────────────────────────
+window.openGroupModal=()=>{showNewGroup=true;selGroupUsers.clear();render();};
+function renderGroupModal(){
+  return `<div class="modal-overlay" onclick="closeGroupModal(event)">
+    <div class="modal">
+      <h3>Naya Group</h3>
+      <div class="edit-field"><label>Group Naam</label><input type="text" id="gName" placeholder="Group ka naam..."/></div>
+      <div style="font-size:12px;color:var(--t2);margin-bottom:8px;font-weight:700">Members:</div>
+      <div style="max-height:200px;overflow-y:auto;margin-bottom:16px">
+        ${allUsers.filter(u=>u.id!==cu.uid&&u.username).map(u=>`<div style="display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px">
+          <input type="checkbox" onchange="toggleGroupSel('${jid(u.id)}')"/>
+          ${avEl(u,"32px")}
+          <span style="color:var(--t);font-weight:700">@${esc(u.username||u.name)}</span>
+        </div>`).join("")}
+      </div>
+      <div class="modal-btns">
+        <button class="modal-btn cancel" onclick="closeGroupModal()">Cancel</button>
+        <button class="modal-btn confirm" onclick="createGroup()">Banao</button>
+      </div>
+    </div>
+  </div>`;
+}
+window.closeGroupModal=e=>{if(!e||e.target.classList.contains("modal-overlay")){showNewGroup=false;selGroupUsers.clear();render();}};
+window.toggleGroupSel=uid=>{selGroupUsers.has(uid)?selGroupUsers.delete(uid):selGroupUsers.add(uid);};
+window.createGroup=async()=>{
+  const name=document.getElementById("gName")?.value.trim();
+  if(!name){alert("Group naam daalo!");return;}
+  if(!selGroupUsers.size){alert("Kam se kam ek member select karo!");return;}
+  try{
+    await addDoc(collection(db,"rooms"),{type:"group",name,members:[cu.uid,...Array.from(selGroupUsers)],createdBy:cu.uid,createdAt:serverTimestamp()});
+    selGroupUsers.clear();showNewGroup=false;render();
+    showToast("Group ban gaya");
+  }catch(e){alert("Error: "+e.message);}
+};
+
+// ── LIGHTBOX ──────────────────────────────────────────────────────────
+window.openLB=(src,type="image")=>{lightboxSrc=decodeURIComponent(src);lightboxType=type;render();};
+window.closeLB=()=>{lightboxSrc=null;render();};
+
+// ── MISC ──────────────────────────────────────────────────────────────
+window.doLogout=async()=>{
+  if(roomUnsub)roomUnsub();if(postUnsub)postUnsub();if(storyUnsub)storyUnsub();if(usersUnsub)usersUnsub();
+  stopAllLive();stopPresence(true);stopPresenceWatch();stopSong();
+  stopMsgListeners();
+  navStack=[];currentScreen={screen:"feed",data:null};
+  await signOut(auth);
+};
+
+// ── INIT ──────────────────────────────────────────────────────────────
+// Register / Google login abhi apna doc bana raha ho sakta hai — thoda ruk kar dekho
+async function ensureMyDoc(){
+  const ref=doc(db,"users",cu.uid);
+  for(let i=0;i<12;i++){
+    const s=await getDoc(ref);
+    if(s.exists())return;
+    await new Promise(r=>setTimeout(r,500));
+  }
+  await setDoc(ref,baseUserDoc(cu));
+}
+
+// Users live: koi Support request bheje / accept kare / tick-crown badle toh bina reload ke dikhe
+let usersUnsub=null, lastUserSig="";
+const userSig=()=>JSON.stringify(allUsers.map(u=>[u.id,u.username,u.isPrivate,u.blueTick,u.showCrown,u.photoURL,(u.followers||[]).length,(u.following||[]).length,(u.supportRequests||[]).length]));
+
+async function initApp(){
+  await ensureMyDoc();
+  await refreshUsers();
+  startPresence();                       // sach me online / last seen
+
+  if(usersUnsub)usersUnsub();
+  usersUnsub=onSnapshot(collection(db,"users"),snap=>{
+    allUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
+    myData=allUsers.find(u=>u.id===cu.uid)||myData;
+    const sig=userSig();
+    if(sig===lastUserSig)return;
+    lastUserSig=sig;
+    // typing / popup ke beech screen mat todo
+    if(!overlayOpen()&&!needsUsername()&&["feed","profile","userProfile"].includes(currentScreen.screen))render();
+  },err=>console.warn("Users live update nahi mil rahi:",err));
+
+  if(postUnsub)postUnsub();
+  postUnsub=onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc")),snap=>{
+    const next=snap.docs.map(d=>({id:d.id,...d.data()}));
+    const same=next.length>0&&next.length===posts.length&&next.every((p,i)=>p.id===posts[i].id&&p.mediaUrl===posts[i].mediaUrl&&(p.caption||"")===(posts[i].caption||"")&&(p.songUrl||"")===(posts[i].songUrl||""));
+    posts=next;
+    if(showComments){updateCmtList();return;}                    // comments khule hain — sirf list badlo, likha hua text na jaye
+    if(overlayOpen())return;                                     // popup / story / editor khula ho toh screen mat todo
+    if(currentScreen.screen==="feed"){if(same)patchFeedCounts();else render();}   // like par video restart nahi hota
+    else if(currentScreen.screen==="klyp")patchKlypCounts();    // klyp chalti rahe
+  });
+
+  if(roomUnsub)roomUnsub();
+  roomUnsub=onSnapshot(query(collection(db,"rooms"),where("members","array-contains",cu.uid)),snap=>{
+    rooms=snap.docs.map(d=>({id:d.id,...d.data()}));
+    ackDelivered();                                  // naye sandeshe mere phone tak pahunche — bhejne wale ko do tick
+    if(currentScreen.screen==="chatRoom"&&currentScreen.data){
+      paintMsgs(currentScreen.data,true);           // sirf tick badlo
+      markRoomSeen(currentScreen.data);
+    }else if(currentScreen.screen==="messages"&&!overlayOpen())render();   // naya group / room / preview turant list mein
+  });
+
+  // Asli stories — pichle 24 ghante ki (dekhne wale + likes ke saath)
+  if(storyUnsub)storyUnsub();
+  storyUnsub=onSnapshot(
+    query(collection(db,"stories"),where("createdAt",">",Timestamp.fromMillis(Date.now()-STORY_TTL)),orderBy("createdAt","desc")),
+    snap=>{
+      const now=Date.now();
+      stories=snap.docs.map(d=>{
+        const x=d.data({serverTimestamps:"estimate"});
+        return {id:d.id,uid:x.uid,mediaUrl:x.mediaUrl,mediaType:x.mediaType,songUrl:x.songUrl||"",songTitle:x.songTitle||"",songArtist:x.songArtist||"",
+          viewers:Array.isArray(x.viewers)?x.viewers:[],likes:Array.isArray(x.likes)?x.likes:[],
+          ts:toMs(x.createdAt)||now};
+      }).filter(s=>s.mediaUrl&&now-s.ts<STORY_TTL);
+      if(storyViewing){refreshStoryOwnerUI();return;}
+      if(currentScreen.screen==="feed"&&!overlayOpen())render();
+    },
+    err=>console.error("Stories load nahi hui (Firestore rules check karo):",err)
+  );
+
+  cleanupMyStories();
+  render();
+}
+
+
+// ── AUTO LOGIN (Persistence) ──────────────────────────────────────────
+onAuthStateChanged(auth,async user=>{
+  if(user){
+    cu=user;authErr="";
+    await initApp();
+  }else{
+    stopAllLive();stopPresence(false);stopPresenceWatch();stopSong();releaseMedia();
+    cu=null;myData=null;allUsers=[];posts=[];rooms=[];stories=[];roomMsgs={};
+    navStack=[];currentScreen={screen:"feed",data:null};
+    storyViewing=null;storySheet=false;stopStory();
+    lightboxSrc=null;showComments=null;showUserList=null;replyingTo=null;
+    showRequests=showHelp=showHelpAdmin=false;
+    showNewPost=showNewStory=showEditProfile=showNewGroup=false;
+    ed=null;renderEditor();songPickerOpen=false;renderPicker();mapView=null;renderMap();
+    stopMsgListeners();
+    if(roomUnsub){roomUnsub();roomUnsub=null;}
+    if(postUnsub){postUnsub();postUnsub=null;}
+    if(storyUnsub){storyUnsub();storyUnsub=null;}
+    if(usersUnsub){usersUnsub();usersUnsub=null;}
+    renderAuth();
+  }
+});
+
+</script>
+</body>
+</html>
