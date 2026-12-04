@@ -1,0 +1,281 @@
+# =====================================================================
+#  ApnaAdda - Auto APK Builder (GitHub Actions)
+#
+#  Kaise kaam karta hai:
+#   - Repo me nayi ya badli hui .html file push/upload karte hi
+#     APK apne aap ban jati hai (5-8 minute lagte hain).
+#   - Taiyar APK "Releases" me hamesha ek hi link par naye se badal jati hai:
+#     https://github.com/<USER>/<REPO>/releases/download/latest/ApnaAdda.apk
+#   - Actions tab > Build APK > "Run workflow" se haath se bhi chala sakte ho.
+#
+#  Is file ko repo me yahan rakho:   .github/workflows/build-apk.yml
+#  Repo ke root me "icon.png" (square, 1024x1024) rakho = wahi app icon banega
+#  App ki HTML file ka naam: ApnaAdda.html
+# =====================================================================
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '*.html'
+      - 'icon.png'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
+env:
+  APP_NAME: ApnaAdda
+  APP_ID: com.apnaadda.app
+  HTML_FILE: ApnaAdda.html
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Code lo
+        uses: actions/checkout@v4
+
+      - name: Web file dhundo
+        id: web
+        run: |
+          F=""
+          for c in "$HTML_FILE" index.html; do
+            if [ -f "$c" ]; then F="$c"; break; fi
+          done
+          if [ -z "$F" ]; then
+            F=$(git log --name-only --diff-filter=AM --format= -n 5 -- '*.html' | grep -v / | head -n 1 || true)
+          fi
+          if [ -z "$F" ]; then
+            echo "::error::Repo ke root me koi .html file nahi mili. ApnaAdda.html upload karo."
+            exit 1
+          fi
+          echo "APK is file se banegi: $F"
+          echo "file=$F" >> "$GITHUB_OUTPUT"
+
+      - name: Node setup
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Java setup
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Android SDK tayyar karo
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then SDKM="$(command -v sdkmanager)"; fi
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Android app project banao (Capacitor)
+        env:
+          WEB_FILE: ${{ steps.web.outputs.file }}
+        run: |
+          mkdir -p cap/www
+          cp "$WEB_FILE" cap/www/index.html
+          cd cap
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "$APP_NAME" "$APP_ID" --web-dir www
+          node -e '
+            const fs = require("fs");
+            const c = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
+            c.backgroundColor = "#0a0a0a";
+            c.server = Object.assign({}, c.server, { androidScheme: "https" });
+            c.android = Object.assign({}, c.android, { backgroundColor: "#0a0a0a" });
+            fs.writeFileSync("capacitor.config.json", JSON.stringify(c, null, 2));
+          '
+          npx cap add android
+          npx cap sync android
+
+      - name: Version, splash aur lint settings
+        working-directory: cap/android
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          # Har build ka versionCode pichle se bada hota hai, taaki purani app ke upar update ho sake
+          CODE=$(( $(date +%s) / 60 ))
+          NAME="$(date -u +%Y.%m.%d.%H%M)"
+          sed -i "s/versionCode 1/versionCode $CODE/; s/versionName \"1.0\"/versionName \"$NAME\"/" app/build.gradle
+          if ! grep -q "versionCode $CODE" app/build.gradle; then echo "::warning::versionCode set nahi ho paya"; fi
+          # Release build lint ki wajah se na ruke
+          sed -i '0,/^android {/s//android {\n    lint { checkReleaseBuilds false; abortOnError false }/' app/build.gradle
+          # Splash screen: Capacitor ke logo ki jagah app jaisa dark rang
+          python3 - <<'PY'
+          import glob, struct, zlib
+          def chunk(t, d):
+              c = struct.pack(">I", len(d)) + t + d
+              return c + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+          w = h = 32
+          raw = b"".join(b"\x00" + bytes((10, 10, 10)) * w for _ in range(h))
+          png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                 + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+          for f in glob.glob("app/src/main/res/**/splash.png", recursive=True):
+              open(f, "wb").write(png)
+          PY
+
+      - name: App icon lagao (repo ke root me icon.png)
+        if: hashFiles('icon.png') != ''
+        continue-on-error: true
+        working-directory: cap/android/app/src/main/res
+        run: |
+          sudo apt-get install -y imagemagick > /dev/null
+          T="$RUNNER_TEMP/icon"; mkdir -p "$T"
+          convert "$GITHUB_WORKSPACE/icon.png" -resize 1024x1024! "$T/icon.png"
+          # Safed logo alag nikalo (adaptive icon ka foreground)
+          convert "$T/icon.png" -background black -alpha remove -alpha off -separate -evaluate-sequence min -level 35%,95% "$T/mask.png"
+          convert -size 1024x1024 xc:white "$T/mask.png" -compose CopyOpacity -composite -trim +repage "$T/logo.png"
+          # Logo-free jagah ke rang lekar smooth gradient background banao
+          PTS=""
+          for P in "110 110" "512 70" "914 110" "70 512" "954 512" "110 914" "512 940" "914 914" "170 560" "900 430"; do
+            set -- $P
+            FREE=$(convert "$T/icon.png" -format "%[fx:min(min(p{$1,$2}.r,p{$1,$2}.g),p{$1,$2}.b)<0.6?1:0]" info:)
+            if [ "$FREE" = "1" ]; then
+              HEX=$(convert "$T/icon.png" -format "%[hex:p{$1,$2}]" info: | cut -c1-6)
+              PTS="$PTS $(( $1 / 4 )),$(( $2 / 4 )) #$HEX"
+            fi
+          done
+          convert -size 256x256 xc: -sparse-color Shepards "$PTS" "$T/bg256.png"
+          make_icons() {
+            mkdir -p "$1"
+            convert "$T/icon.png" -resize "$2x$2" "$1/ic_launcher.png"
+            cp "$1/ic_launcher.png" "$1/ic_launcher_round.png"
+            convert "$T/bg256.png" -resize "$3x$3!" "$1/ic_adaptive_bg.png"
+            convert "$T/logo.png" -resize "$(( $3 / 2 ))x$(( $3 / 2 ))" -background none -gravity center -extent "$3x$3" "$1/ic_adaptive_fg.png"
+          }
+          make_icons mipmap-mdpi 48 108
+          make_icons mipmap-hdpi 72 162
+          make_icons mipmap-xhdpi 96 216
+          make_icons mipmap-xxhdpi 144 324
+          make_icons mipmap-xxxhdpi 192 432
+          mkdir -p mipmap-anydpi-v26
+          for N in ic_launcher ic_launcher_round; do
+            printf '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@mipmap/ic_adaptive_bg"/>\n    <foreground android:drawable="@mipmap/ic_adaptive_fg"/>\n</adaptive-icon>\n' > "mipmap-anydpi-v26/$N.xml"
+          done
+
+      - name: Location permission (chat me location / live location ke liye)
+        working-directory: cap/android
+        run: |
+          MF=app/src/main/AndroidManifest.xml
+          if ! grep -q ACCESS_FINE_LOCATION "$MF"; then
+            sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />\n</manifest>#' "$MF"
+          fi
+          grep -c ACCESS_FINE_LOCATION "$MF"
+
+      - name: APK build karo
+        working-directory: cap/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+
+      - name: APK sign karo
+        env:
+          # Apni private key chahiye toh repo Settings > Secrets me ye 4 daalo (warna neeche wali default key use hogi):
+          # KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS_SECRET: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS_SECRET: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS_SECRET: ${{ secrets.KEY_PASSWORD }}
+          # Default signing key (public hai). Isse har build ek hi signature se banti hai,
+          # isliye nayi APK purani app ke upar update ho jati hai (uninstall nahi karna padta).
+          DEFAULT_KEYSTORE_B64: |
+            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
+            XTnkvngCAicQ
+        run: |
+          KS="$RUNNER_TEMP/release.keystore"
+          if [ -n "$KS_B64" ]; then
+            echo "Apni (secrets wali) key se sign ho raha hai"
+            echo "$KS_B64" | base64 -d > "$KS"
+            PASS="$KS_PASS_SECRET"; ALIAS="$KS_ALIAS_SECRET"; KPASS="${KEY_PASS_SECRET:-$KS_PASS_SECRET}"; KTYPE=""
+          else
+            echo "Default key se sign ho raha hai"
+            echo "$DEFAULT_KEYSTORE_B64" | base64 -d > "$KS"
+            PASS=connectify; ALIAS=connectify; KPASS=connectify; KTYPE="--ks-type PKCS12"
+          fi
+          BT="$ANDROID_HOME/build-tools/34.0.0"
+          UNSIGNED="$(find cap/android/app/build/outputs/apk/release -name '*.apk' | head -n 1)"
+          if [ -z "$UNSIGNED" ]; then echo "::error::Build ki hui APK nahi mili"; exit 1; fi
+          "$BT/zipalign" -p -f 4 "$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign --ks "$KS" $KTYPE --ks-pass "pass:$PASS" --ks-key-alias "$ALIAS" --key-pass "pass:$KPASS" --out ApnaAdda.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify --print-certs ApnaAdda.apk
+          ls -lh ApnaAdda.apk
+
+      - name: APK save karo (Actions artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ApnaAdda-APK
+          path: ApnaAdda.apk
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Release me daalo (hamesha ek hi link, naya APK purane ki jagah)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag --yes -R "$GITHUB_REPOSITORY" 2>/dev/null || true
+          gh release create latest ApnaAdda.apk -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "ApnaAdda APK (latest)" \
+            --notes "Auto build - $(date -u +'%d %b %Y %H:%M') UTC - commit ${GITHUB_SHA::7}"
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/latest/ApnaAdda.apk"
+          echo "APK download link: $URL"
+          {
+            echo "### APK tayyar hai"
+            echo ""
+            echo "Download link (hamesha naya wala): $URL"
+          } >> "$GITHUB_STEP_SUMMARY"
