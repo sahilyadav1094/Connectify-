@@ -87,6 +87,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .auth-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .link-btn{width:100%;margin-top:10px;background:none;border:0;color:var(--t2);font-size:14px;font-weight:600;padding:10px}
 .guest-btn{width:100%;margin-top:6px;height:46px;background:none;border:0;color:var(--t2);font-size:14px;font-weight:600;text-decoration:underline;text-decoration-color:var(--bd2);text-underline-offset:4px}
+.auth-note{font-size:13px;color:var(--t2);background:var(--s2);border-radius:12px;padding:12px 14px;margin-bottom:16px;line-height:1.5}
+.pw-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd);margin-top:4px}
+.pw-btn{height:36px;padding:0 16px;border-radius:10px;border:0;background:var(--s2);color:var(--t);font-size:13px;font-weight:700;flex-shrink:0}
+.pw-btn:active{opacity:.8}
 
 /* ═══════════ app shell ═══════════ */
 .app{display:flex;flex-direction:column;background:var(--bg)}
@@ -599,7 +603,7 @@ body.muted .snd-badge .ic.v-off,body.muted .snd-flash .ic.v-off{display:block}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, setPersistence, browserLocalPersistence, signInAnonymously, EmailAuthProvider, linkWithCredential, sendEmailVerification, signInWithCredential } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, setPersistence, browserLocalPersistence, signInAnonymously, EmailAuthProvider, linkWithCredential, sendEmailVerification, signInWithCredential, updatePassword, reauthenticateWithCredential, reauthenticateWithPopup } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, setDoc, getDoc, getDocs, updateDoc, arrayUnion, arrayRemove, where, deleteDoc, Timestamp, runTransaction, limit, writeBatch, deleteField } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const FB = {
@@ -618,6 +622,7 @@ const app  = initializeApp(FB);
 const auth = getAuth(app);
 const db   = getFirestore(app);
 const gPro = new GoogleAuthProvider();
+gPro.setCustomParameters({prompt:"select_account"});   // phone mein kai Google account hon to chunne ka option mile
 
 // ── PERSISTENCE (Auto-login fix) ──────────────────────────────────────
 setPersistence(auth, browserLocalPersistence).catch(console.error);
@@ -645,6 +650,7 @@ let presMap={}, presUnsubs={}, presListTimer=null;   // chat list ke online dots
 let lamheCache={}, lamheModal=null;
 let acctSheet=null, verifyCooldown=0;
 let registering=false, animNext="", initToken=0;
+const pwSkipUids=new Set();   // jin accounts ne "Baad mein karunga" dabaya (is session mein)
 let storySheetKind="viewers";
 let chatSheet=null, soonMsg=null, sweepTimer=null, sweptOnce=false;
 
@@ -691,7 +697,7 @@ window.goTab=tab=>{
 // ── BACK (phone ka back button + ← buttons) ───────────────────────────
 // Kram: popup/overlay band → pichli screen → Home → (Home par) bahar
 function overlayOpen(){
-  return !!(lightboxSrc||storyViewing||showComments||showUserList||showRequests||showHelp||showHelpAdmin||showNewPost||showNewStory||showEditProfile||showNewGroup||ed||songPickerOpen||mapView||liveDlgOpen||acctSheet||lamheModal||chatSheet||soonMsg!==null);
+  return !!(lightboxSrc||storyViewing||showComments||showUserList||showRequests||showHelp||showHelpAdmin||showNewPost||showNewStory||showEditProfile||showNewGroup||ed||songPickerOpen||mapView||liveDlgOpen||acctSheet||lamheModal||chatSheet||soonMsg!==null||needsUsername()||needsPwSetup());
 }
 function backStep(){
   if(soonMsg!==null){closeSoon();return true;}
@@ -776,6 +782,10 @@ function guardWrite(){
   return true;
 }
 const needsUsername=()=>!!(cu&&myData&&!myData.username);
+// Google se bane account ko username ke baad ek baar password set karne ko bolte hain (skip kar sakte hain)
+const pwSkipKey=()=>"apnaadda_pwskip_"+(cu?cu.uid:"");
+const pwSkipped=()=>{if(!cu)return false;if(pwSkipUids.has(cu.uid))return true;try{return localStorage.getItem(pwSkipKey())==="1";}catch(e){return false;}};
+const needsPwSetup=()=>!!(cu&&!cu.isAnonymous&&myData&&myData.username&&hasGoogleProv(cu)&&!hasPwProv(cu)&&!pwSkipped());
 // Support state: supporting / requested (private account ko request gayi) / none
 const supportState=uid=>isFollowing(uid)?"supporting":((getUser(uid).supportRequests||[]).includes(cu.uid)?"requested":"none");
 const supportLabel=uid=>{const s=supportState(uid);return s==="supporting"?"Supporting":s==="requested"?"Requested":"Support";};
@@ -890,6 +900,7 @@ function renderBase(skipSave){
   releaseMedia();
   if(!cu){stopSong();renderAuth();return;}
   if(needsUsername()){stopSong();renderUsernameSetup();return;}
+  if(needsPwSetup()){stopSong();renderPasswordSetup();return;}
   if(lightboxSrc){
     stopSong();
     root.innerHTML=`<div class="lb" onclick="closeLB()">${lightboxType==="video"?`<video src="${esc(lightboxSrc)}" controls autoplay playsinline onclick="event.stopPropagation()"></video>`:`<img src="${esc(lightboxSrc)}"/>`}<button class="lb-close" aria-label="Band karo">${icon("x",22)}</button></div>`;
@@ -924,15 +935,24 @@ function render(skipSave){
 
 // ── AUTH ──────────────────────────────────────────────────────────────
 function renderAuth(){
+  const nativeG=!!(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.FirebaseAuthentication);
+  const embedded=isEmbeddedApp();
+  const showGoogle=!embedded||nativeG;      // APK / in-app browser mein Google block hai — wahan button hi nahi dikhate
+  const inApk=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==="function"&&window.Capacitor.isNativePlatform());
+  const googleNote=inApk
+    ?"Google login sirf website par chalta hai. Pehle website par Google se login karo aur password set karo, phir yahan username + password se login karo. Ya Guest ki tarah dekho."
+    :"Google login is browser mein nahi chalta. Is website ko Chrome ya Safari mein kholo, ya Email / Guest se aage badho.";
   root.innerHTML=`
   <div class="auth-screen">
     <div class="auth-box">
       <div class="auth-logo"><img class="logo-img" src="data:image/webp;base64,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" alt="ApnaAdda"/><h1>ApnaAdda</h1><p>Apni duniya, apne log. Share karo, connect karo.</p></div>
+      ${showGoogle?`
       <button class="google-btn" id="gBtn" onclick="googleLogin()">
         <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
         Google se Login
       </button>
       <div class="divider"><div class="divider-line"></div><span class="divider-text">ya</span><div class="divider-line"></div></div>
+      `:`<div class="auth-note">${esc(googleNote)}</div>`}
       <div class="tabs">
         <button class="tab ${!authIsReg?"on":""}" onclick="setAuthTab(false)">Login</button>
         <button class="tab ${authIsReg?"on":""}" onclick="setAuthTab(true)">Register</button>
@@ -946,8 +966,11 @@ function renderAuth(){
           <div class="field-hint">Sirf lowercase letters, numbers, _ aur . use karo</div>
         </div>
       `:""}
-      <div class="field"><label>Email</label><input type="email" id="emailI" placeholder="email@example.com"/></div>
-      <div class="field"><label>Password</label><input type="password" id="passI" placeholder="password (6+ chars)..." onkeydown="if(event.key==='Enter')emailAuth()"/></div>
+      ${authIsReg
+        ?`<div class="field"><label>Email</label><input type="email" id="emailI" placeholder="email@example.com" autocomplete="email"/></div>`
+        :`<div class="field"><label>Username ya Email</label><input type="text" id="emailI" placeholder="username" autocapitalize="none" autocorrect="off" autocomplete="username" spellcheck="false"/></div>`}
+      <div class="field"><label>Password</label><input type="password" id="passI" placeholder="${authIsReg?"password (6+ chars)...":"password"}" autocomplete="${authIsReg?"new-password":"current-password"}" onkeydown="if(event.key==='Enter')emailAuth()"/>
+        ${authIsReg||embedded?"":`<div class="field-hint">Google se account banaya tha? Pehle website par Google se login karke password set karo.</div>`}</div>
       <button class="auth-btn" id="authBtn" onclick="emailAuth()">${authIsReg?"Account banao":"Login karo"}</button>
       <button class="guest-btn" id="guestBtn" onclick="guestLogin()">Guest ki tarah dekho</button>
     </div>
@@ -955,6 +978,139 @@ function renderAuth(){
 }
 
 window.setAuthTab=r=>{authIsReg=r;authErr="";render();};
+
+// ── USERNAME + PASSWORD LOGIN ─────────────────────────────────────────
+// Firebase mein sirf email + password hota hai. Isliye username se ek andar ki "nakli" email banti hai
+// (user ko kabhi dikhti nahi). example.com par kisi ko mail nahi mil sakti, isliye is email se koi password reset nahi kar sakta.
+// Google se bane account mein ye email + password jod dete hain (linkWithCredential) — Google login waise hi chalta rehta hai.
+const LOGIN_DOMAIN="apnaadda.example.com";
+const loginEmailOf=u=>"u_"+String(u||"").trim().toLowerCase().replace(/\./g,"-")+"@"+LOGIN_DOMAIN;
+const isLoginEmail=e=>typeof e==="string"&&e.trim().toLowerCase().endsWith("@"+LOGIN_DOMAIN);
+const provOf=(u,id)=>!!u&&Array.isArray(u.providerData)&&u.providerData.some(p=>p&&p.providerId===id);
+const hasGoogleProv=u=>provOf(u,"google.com");
+const hasPwProv=u=>provOf(u,"password");
+const loginProvOf=u=>((u&&u.providerData)||[]).find(p=>p&&p.providerId==="password"&&isLoginEmail(p.email))||null;
+const pwProvIsLogin=u=>!!loginProvOf(u);
+const loginNameOf=u=>{const p=loginProvOf(u);return p?String(p.email).split("@")[0].replace(/^u_/,"").replace(/-/g,"."):"";};
+// Help request / admin ko dikhane ke liye asli email (nakli login email nahi)
+const contactEmail=()=>{
+  if(!cu)return "";
+  const real=(cu.providerData||[]).map(p=>p&&p.email).find(e=>e&&!isLoginEmail(e));
+  if(real)return real;
+  return cu.email&&!isLoginEmail(cu.email)?cu.email:((myData&&myData.email)||"");
+};
+
+// Username+password wale login ka password kam se kam itna mazboot ho (username sabko pata hota hai, isliye password hi bachata hai)
+const PW_MIN=8;
+const WEAK_PW=["12345678","123456789","1234567890","password","password1","qwertyui","qwerty123","iloveyou","11111111","00000000","abcd1234"];
+function pwProblem(p,uname){
+  if(!p||p.length<PW_MIN)return "Password kam se kam "+PW_MIN+" characters ka rakho";
+  if(p.length>128)return "Password bahut lamba hai (128 characters tak)";
+  if(uname&&p.toLowerCase()===String(uname).toLowerCase())return "Password username jaisa mat rakho";
+  if(/^(.)\1+$/.test(p)||WEAK_PW.includes(p.toLowerCase()))return "Ye password bahut aasan hai, koi aur rakho";
+  return "";
+}
+
+function authCodeMsg(e,byName){
+  const c=e&&e.code;
+  if(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found"||c==="auth/invalid-login-credentials"){
+    if(byName)return "Username ya password galat hai. Account Google se bana tha? To pehle website par Google se login karke password set karo.";
+    return c==="auth/user-not-found"?"User nahi mila! Pehle register karo.":"Email ya password galat hai!";
+  }
+  if(c==="auth/email-already-in-use")return "Email already use ho rahi hai!";
+  if(c==="auth/weak-password")return "Password 6+ chars ka hona chahiye!";
+  if(c==="auth/too-many-requests")return "Bahut zyada try ho gaye. Thodi der baad dobara try karo.";
+  if(c==="auth/network-request-failed")return "Internet nahi chal raha. Check karke dobara try karo.";
+  if(c==="auth/invalid-email")return byName?"Is username se login nahi ho paya.":"Email sahi nahi hai!";
+  if(c==="auth/operation-not-allowed")return "Ye login tareeka Firebase mein on nahi hai (Authentication > Sign-in method).";
+  return (e&&e.message)||"Kuch gadbad ho gayi, dobara try karo.";
+}
+function googleErrMsg(e){
+  const c=e&&e.code;
+  if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return "";
+  if(c==="auth/popup-blocked")return "Browser ne Google popup block kar diya. Popup allow karo aur dobara dabao.";
+  if(c==="auth/unauthorized-domain")return "Ye website Firebase mein authorized nahi hai ("+location.hostname+"). Firebase > Authentication > Settings > Authorized domains mein jodo.";
+  if(c==="auth/operation-not-allowed")return "Google login Firebase mein on nahi hai. Authentication > Sign-in method mein Google on karo.";
+  if(c==="auth/account-exists-with-different-credential")return "Is email se pehle email + password wala account bana hua hai. Email aur password se login karo.";
+  if(c==="auth/network-request-failed")return "Internet nahi chal raha. Check karke dobara try karo.";
+  if(c==="auth/too-many-requests")return "Bahut zyada try ho gaye. Thodi der baad dobara try karo.";
+  if(c==="auth/user-mismatch")return "Ye wo Google account nahi hai jisse account bana tha.";
+  return "Google login nahi ho paya. "+((e&&e.message)||"");
+}
+function pwErrText(e){
+  const c=e&&e.code;
+  if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return "";
+  if(c==="auth/invalid-credential"||c==="auth/wrong-password")return "Purana password galat hai";
+  if(c==="auth/weak-password")return "Password kamzor hai, lamba aur alag rakho";
+  if(c==="auth/requires-recent-login")return "Security ke liye pehle dobara login karna padega. Logout karke website par Google se dobara login karo, phir try karo.";
+  if(c==="auth/email-already-in-use"||c==="auth/credential-already-in-use")return "Is username ka login pehle se kisi aur account ke paas hai. Help se admin ko batao.";
+  if(c==="auth/provider-already-linked")return "Is account mein password pehle se set hai.";
+  if(c==="auth/too-many-requests")return "Bahut zyada try ho gaye, thodi der baad try karo.";
+  if(c==="auth/network-request-failed")return "Internet nahi chal raha. Check karke dobara try karo.";
+  if(c==="auth/operation-not-allowed")return "Firebase ne password jodna roka. Authentication mein Email/Password on hai? (Zarurat padi to Email enumeration protection band karni padegi.)";
+  if(c==="auth/invalid-email")return "Firebase ko login ka naam sahi nahi laga (LOGIN_DOMAIN badal ke dekho).";
+  if(c==="auth/user-mismatch")return "Ye wo Google account nahi hai jisse account bana tha.";
+  if(c==="app/no-username")return "Pehle username chuno.";
+  if(c==="app/not-google")return "Ye account Google se nahi bana, isliye yahan se password set nahi hota.";
+  if(c==="app/no-login-password")return "Is account mein app login password nahi hai.";
+  return "Nahi ho paya: "+((e&&e.message)||c||"");
+}
+
+// Google se bane account mein username-wala login + password jodo
+async function addLoginPassword(pass){
+  const u=auth.currentUser;
+  if(!u||u.isAnonymous)throw {code:"app/not-signed-in"};
+  if(!hasGoogleProv(u))throw {code:"app/not-google"};
+  const uname=(myData&&myData.username)||"";
+  if(!/^[a-z0-9._]{3,20}$/.test(uname))throw {code:"app/no-username"};
+  await linkWithCredential(u,EmailAuthProvider.credential(loginEmailOf(uname),pass));
+  try{await u.reload();}catch(e){}
+  try{await u.getIdToken(true);}catch(e){}        // naya token — Rules ko taaza info mile
+}
+// Password badlo: purana password se pehchaan (ya Google se dobara login = fresh=true), phir naya
+async function changeLoginPassword(oldPass,newPass,fresh){
+  const u=auth.currentUser, pe=loginProvOf(u);
+  if(!u||u.isAnonymous||!pe)throw {code:"app/no-login-password"};
+  if(!fresh)await reauthenticateWithCredential(u,EmailAuthProvider.credential(pe.email,oldPass));
+  await updatePassword(u,newPass);
+}
+
+// Username chunne ke turant baad: password set karo (ya "Baad mein")
+function renderPasswordSetup(){
+  const uname=(myData&&myData.username)||"";
+  root.innerHTML=`
+  <div class="auth-screen">
+    <div class="auth-box">
+      <div class="auth-logo"><div class="logo-mark">${icon("lock",32)}</div><h1>Password set karo</h1><p>Isse app mein Google ke bina login kar paoge, Instagram ki tarah. Login: username <b style="color:var(--t)">@${esc(uname)}</b> + ye password.</p></div>
+      ${authErr?`<div class="err">${esc(authErr)}</div>`:""}
+      <div class="field"><label>Naya password</label><input type="password" id="pw1" autocomplete="new-password" placeholder="kam se kam ${PW_MIN} characters"/></div>
+      <div class="field"><label>Password dobara</label><input type="password" id="pw2" autocomplete="new-password" onkeydown="if(event.key==='Enter')savePwSetup()"/>
+        <div class="field-hint">Isko yaad rakho. Bhool gaye to website par Google se login karke naya bana sakte ho.</div></div>
+      <button class="auth-btn" id="pwBtn" onclick="savePwSetup()">Password save karo</button>
+      <button class="link-btn" onclick="skipPwSetup()">Baad mein karunga</button>
+    </div>
+  </div>`;
+}
+window.savePwSetup=async()=>{
+  const p1=document.getElementById("pw1")?.value||"", p2=document.getElementById("pw2")?.value||"";
+  const fail=m=>{authErr=m;render();};
+  const bad=pwProblem(p1,myData&&myData.username);
+  if(bad)return fail(bad);
+  if(p1!==p2)return fail("Dono password same nahi hain");
+  const btn=document.getElementById("pwBtn");if(btn){btn.disabled=true;btn.textContent="Ruko...";}
+  try{
+    await addLoginPassword(p1);
+    if(cu)pwSkipUids.add(cu.uid);
+    authErr="";render();
+    showToast("Password set ho gaya. Ab app mein username + password se login karo");
+  }catch(e){console.warn("Password set nahi hua:",e);fail(pwErrText(e)||"Password set nahi hua");}
+};
+window.skipPwSetup=()=>{
+  if(!cu)return;
+  pwSkipUids.add(cu.uid);
+  try{localStorage.setItem(pwSkipKey(),"1");}catch(e){}
+  authErr="";render();
+};
 
 // Naye user ka doc — username KHALI rehta hai, user ko khud chunna padta hai.
 // Email yahan nahi rakhte (users collection sab logged-in log padh sakte hain).
@@ -973,7 +1129,7 @@ window.googleLogin=async()=>{
   const btn=document.getElementById("gBtn");
   const NA=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.FirebaseAuthentication;
   if(isEmbeddedApp()&&!NA){
-    comingSoon("Google login abhi is APK mein nahi chalta (Google app ke andar login block karta hai). Email se login karo ya Guest ki tarah dekho.");
+    comingSoon("Google login sirf website par chalta hai (Google app ke andar login block karta hai). Username + password se login karo ya Guest ki tarah dekho.");
     return;
   }
   if(btn){btn.disabled=true;btn.textContent="Ruko...";}
@@ -997,18 +1153,25 @@ window.googleLogin=async()=>{
     }
   }catch(e){
     if(e&&(e.code==="auth/popup-closed-by-user"||e.code==="auth/cancelled-popup-request"||/cancel/i.test(String(e.message||"")))){render();return;}
-    authErr=e&&e.code==="auth/popup-blocked"?"Browser ne Google popup block kar diya. Popup allow karo ya email se login karo.":"Google login nahi ho paya. "+((e&&e.message)||"");
+    authErr=googleErrMsg(e);
     render();
   }
 };
 
 window.emailAuth=async()=>{
   const btn=document.getElementById("authBtn");
-  const email=document.getElementById("emailI")?.value.trim();
+  const idRaw=(document.getElementById("emailI")?.value||"").trim();
   const pass=document.getElementById("passI")?.value;
+  const stripped=idRaw.replace(/^@+/,"");                              // @username likha ho to bhi chalega
+  const byName=!authIsReg&&stripped!==""&&!stripped.includes("@");      // login mein @ nahi hai to ye username hai
+  const loginName=stripped.toLowerCase();
+  const email=byName?loginEmailOf(loginName):idRaw;
+  const keepId=()=>{const i=document.getElementById("emailI");if(i)i.value=idRaw;};
   const name=document.getElementById("nameI")?.value.trim();
   const uname=(document.getElementById("unameI")?.value||"").trim().toLowerCase();
-  if(!email||!pass){authErr="Email aur password chahiye!";render();return;}
+  if(!stripped||!pass){authErr=authIsReg?"Email aur password chahiye!":"Username (ya email) aur password chahiye!";render();keepId();return;}
+  if(byName&&!/^[a-z0-9._]{3,20}$/.test(loginName)){authErr="Username sahi nahi hai (3 se 20 characters: a-z, 0-9, _ aur .)";render();keepId();return;}
+  if(authIsReg&&isLoginEmail(email)){authErr="Ye email nahi chalegi, apni asli email daalo!";render();return;}
   if(authIsReg){
     if(!name){authErr="Naam daalo!";render();return;}
     if(!/^[a-z0-9._]{3,20}$/.test(uname)){authErr="Username 3 se 20 characters ka ho (a-z, 0-9, _ aur .)";render();return;}
@@ -1039,8 +1202,8 @@ window.emailAuth=async()=>{
     }
   }catch(e){
     registering=false;
-    authErr=e.code==="auth/user-not-found"?"User nahi mila! Pehle register karo.":e.code==="auth/wrong-password"?"Password galat hai!":e.code==="auth/invalid-credential"?"Email ya password galat hai!":e.code==="auth/email-already-in-use"?"Email already use ho rahi hai!":e.code==="auth/weak-password"?"Password 6+ chars ka hona chahiye!":e.message;
-    render();
+    authErr=authCodeMsg(e,byName);
+    render();keepId();
   }
 };
 
@@ -1651,6 +1814,7 @@ const HELP_FAQ=[
   ["Lamhe kya hai?","Profile par Lamhe aapki khaas stories ka collection hai (Instagram ke Highlights jaisa). Apni story kholo, neeche Lamhe button dabao aur naya Lamhe banao ya purane mein jodo. Kisne dekha aur kisne like kiya, wo Lamhe kholkar neeche aankh aur dil wale icon se dikhta hai."],
   ["Blue tick kaise milta hai?","Blue tick sirf ApnaAdda ki team deti hai. Jis account par tick ho, uska naam post, chat aur search mein tick ke saath dikhta hai."],
   ["Guest login kya hai?","Guest ki tarah sirf dekh sakte ho. Post, like, comment ya chat ke liye email se account banao aur email verify karo."],
+  ["App mein username + password se login kaise karu?","Pehle website par Google se login karo, username chuno aur password set karo. Phir app mein Login par wahi username aur password daalo. Password baad mein Profile Edit se badal sakte ho."],
   ["Notification kahan dikhti hai?","Home par ghanti wale icon par. Like, comment, naye supporter aur naye message wahan aate hain. Abhi notification tabhi milti hai jab app khula ho."],
   ["Chat ke messages apne aap kyun hat jate hain?","Naye chat mein messages 24 ghante baad photo aur files ke saath apne aap hat jate hain. Chat ke upar wale timer button se 24, 48, 72 ya 96 ghante chun sakte ho, ya Permanent kar sakte ho. Apna message dabaye rakhoge to delete ka option aayega."],
   ["Kitne video upload ho sakte hain?","Abhi har account se 3 video, aur har video 11 second tak ka. Isse zyada par 'Update Coming Soon' dikhega. Lamhe mein abhi video nahi lag sakta."]
@@ -1702,7 +1866,7 @@ window.sendHelp=async()=>{
   if(message.length<10){showToast("Apni dikkat thodi detail mein likho (10+ akshar)");return;}
   if(btn){btn.disabled=true;btn.textContent="Bhej rahe hain...";}
   try{
-    await addDoc(collection(db,"help_requests"),{uid:cu.uid,username:myData?.username||"",name:myData?.name||"",email:cu.email||myData?.email||"",category:cat,message,status:"open",createdAt:serverTimestamp()});
+    await addDoc(collection(db,"help_requests"),{uid:cu.uid,username:myData?.username||"",name:myData?.name||"",email:contactEmail(),category:cat,message,status:"open",createdAt:serverTimestamp()});
     if(msgEl)msgEl.value="";
     showToast("Request bhej di — jaldi madad milegi");
     await loadHelpMine();
@@ -2140,7 +2304,7 @@ function renderEditProfileModal(){
     <div class="modal">
       <h3>Profile Edit Karo</h3>
       <div class="edit-field"><label>Naam</label><input type="text" id="eName" value="${esc(myData?.name||"")}"/></div>
-      <div class="edit-field"><label>Username</label><input type="text" id="eUname" value="${esc(myData?.username||"")}" maxlength="20" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9._]/g,'')"/></div>
+      <div class="edit-field"><label>Username</label><input type="text" id="eUname" value="${esc(myData?.username||"")}" maxlength="20" ${pwProvIsLogin(cu)?"readonly":""} oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9._]/g,'')"/>${pwProvIsLogin(cu)?`<div class="field-hint">App login password set hai, isliye username badal nahi sakte (login isi username se bana hai).</div>`:""}</div>
       <div class="edit-field"><label>Bio</label><textarea id="eBio" rows="3" placeholder="Apne baare mein...">${esc(myData?.bio||"")}</textarea></div>
       <div class="edit-field"><label>Profile Photo</label>
         <div class="upload-area" onclick="document.getElementById('ePhoto').click()"><div class="u-icon">${icon("camera",34)}</div><p>Nayi photo select karo</p></div>
@@ -2151,6 +2315,7 @@ function renderEditProfileModal(){
         <div class="sw-t"><b>Private account</b><span>Sirf tumhare supporters tumhare posts aur stories dekh payenge</span></div>
         <button type="button" class="switch ${myData?.isPrivate?"on":""}" id="ePrivate" onclick="toggleSwitch(this)" aria-label="Private account"></button>
       </div>
+      ${pwRowHTML()}
       <div class="modal-btns">
         <button class="modal-btn cancel" onclick="closeEditModal()">Cancel</button>
         <button class="modal-btn confirm" id="saveBtn" onclick="saveProfile()">Save</button>
@@ -2172,6 +2337,7 @@ window.saveProfile=async()=>{
   const stop=m=>{alert(m);if(btn){btn.disabled=false;btn.textContent="Save";}};
   try{
     if(uname!==myData?.username){
+      if(pwProvIsLogin(cu))return stop("App login password set hai, isliye username badal nahi sakte (login isi username se bana hai).");
       if(!/^[a-z0-9._]{3,20}$/.test(uname))return stop("Username 3 se 20 characters ka ho (a-z, 0-9, _ aur .)");
       if(RESERVED_NAMES.includes(uname)&&!isAdmin())return stop("Yeh username nahi le sakte");
       const q=await getDocs(query(collection(db,"users"),where("username","==",uname)));
@@ -3660,6 +3826,22 @@ function renderAcct(){
     </div></div>`;
     return;
   }
+  if(acctSheet.mode==="setpw"){
+    const changing=pwProvIsLogin(cu), viaG=!!acctSheet.viaGoogle;
+    o.innerHTML=`<div class="modal-overlay top" onclick="closeAcct(event)"><div class="modal">
+      <h3>${changing?"Password badlo":"Password set karo"}</h3>
+      <p class="sheet-sub">${changing?`App login: <b style="color:var(--t)">@${esc(loginNameOf(cu))}</b> + ye password.`:`App mein username <b style="color:var(--t)">@${esc((myData&&myData.username)||"")}</b> + ye password se login kar paoge.`}</p>
+      ${acctSheet.err?`<div class="err">${esc(acctSheet.err)}</div>`:""}
+      ${changing&&!viaG?`<div class="field"><label>Purana password</label><input type="password" id="pwOld" autocomplete="current-password"/></div>`:""}
+      ${changing&&viaG?`<div class="field-hint" style="margin:-4px 0 12px">Google se login ho gaya. Ab naya password daalo.</div>`:""}
+      <div class="field"><label>Naya password</label><input type="password" id="pwNew" autocomplete="new-password" placeholder="kam se kam ${PW_MIN} characters"/></div>
+      <div class="field"><label>Naya password dobara</label><input type="password" id="pwNew2" autocomplete="new-password" onkeydown="if(event.key==='Enter')submitPwSheet()"/></div>
+      <button class="auth-btn" id="pwSaveBtn" onclick="submitPwSheet()">${changing?"Password badlo":"Password save karo"}</button>
+      ${changing&&!viaG&&hasGoogleProv(cu)&&!isEmbeddedApp()?`<button class="link-btn" onclick="pwViaGoogle()">Purana password yaad nahi? Google se dobara login karo</button>`:""}
+      <button class="link-btn" onclick="closeAcct()">Cancel</button>
+    </div></div>`;
+    return;
+  }
   const v=acctSheet.vals||{};
   o.innerHTML=`<div class="modal-overlay top" onclick="closeAcct(event)"><div class="modal">
     <h3>Account banao</h3>
@@ -3682,6 +3864,7 @@ window.doUpgrade=async()=>{
   if(!/^[a-z0-9._]{3,20}$/.test(uname))return fail("Username 3 se 20 characters ka ho (a-z, 0-9, _ aur .)");
   if(RESERVED_NAMES.includes(uname))return fail("Yeh username nahi le sakte, koi aur chuno");
   if(!email||pass.length<6)return fail("Sahi email aur 6+ characters ka password daalo");
+  if(isLoginEmail(email))return fail("Ye email nahi chalegi, apni asli email daalo");
   const btn=document.getElementById("upBtn");if(btn){btn.disabled=true;btn.textContent="Ruko...";}
   let linked=false;
   try{
@@ -3728,6 +3911,46 @@ window.resendVerify=async()=>{
   catch(e){showToast(e.code==="auth/too-many-requests"?"Bahut zyada try ho gaye, thodi der ruko":"Link nahi bhej paye");}
 };
 window.guestToLogin=async()=>{acctSheet=null;renderAcct();authIsReg=false;authErr="";await doLogout();};
+
+// ── PASSWORD SHEET (Profile Edit se: set karo / badlo) ────────────────
+function pwRowHTML(){
+  if(!cu||cu.isAnonymous)return "";
+  if(pwProvIsLogin(cu))return `<div class="pw-row"><div class="sw-t"><b>App login password</b><span>Login: @${esc(loginNameOf(cu))} + password</span></div><button type="button" class="pw-btn" onclick="openPwSheet()">Badlo</button></div>`;
+  if(hasGoogleProv(cu)&&!hasPwProv(cu))return `<div class="pw-row"><div class="sw-t"><b>App login password</b><span>Google ke bina, username + password se login ke liye</span></div><button type="button" class="pw-btn" onclick="openPwSheet()">Set karo</button></div>`;
+  return "";
+}
+window.openPwSheet=()=>{
+  if(!cu||cu.isAnonymous)return;
+  acctSheet={mode:"setpw",err:"",viaGoogle:false};
+  renderAcct();
+};
+window.pwViaGoogle=async()=>{
+  if(!cu||!acctSheet||acctSheet.mode!=="setpw")return;
+  try{
+    await reauthenticateWithPopup(auth.currentUser,gPro);       // Google se dobara login = fresh pehchaan
+    acctSheet={...acctSheet,viaGoogle:true,err:""};
+  }catch(e){acctSheet={...acctSheet,err:googleErrMsg(e)};}
+  renderAcct();
+};
+window.submitPwSheet=async()=>{
+  if(!cu||!acctSheet||acctSheet.mode!=="setpw")return;
+  const g=id=>document.getElementById(id)?.value||"";
+  const changing=pwProvIsLogin(cu), viaG=!!acctSheet.viaGoogle;
+  const oldP=g("pwOld"), p1=g("pwNew"), p2=g("pwNew2");
+  const fail=m=>{acctSheet={...acctSheet,err:m};renderAcct();};
+  const bad=pwProblem(p1,myData&&myData.username);
+  if(bad)return fail(bad);
+  if(p1!==p2)return fail("Dono password same nahi hain");
+  if(changing&&!viaG&&!oldP)return fail("Purana password daalo");
+  const btn=document.getElementById("pwSaveBtn");if(btn){btn.disabled=true;btn.textContent="Ruko...";}
+  try{
+    if(changing)await changeLoginPassword(oldP,p1,viaG);
+    else await addLoginPassword(p1);
+    acctSheet=null;renderAcct();
+    showToast(changing?"Password badal gaya":"Password set ho gaya");
+    if(showEditProfile)render();
+  }catch(e){console.warn("Password sheet error:",e);fail(pwErrText(e)||"Nahi ho paya");}
+};
 
 
 // ── VIDEO LIMIT + "Update Coming Soon" ────────────────────────────────
