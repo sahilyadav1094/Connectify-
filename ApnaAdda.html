@@ -91,6 +91,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 .pw-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd);margin-top:4px}
 .pw-btn{height:36px;padding:0 16px;border-radius:10px;border:0;background:var(--s2);color:var(--t);font-size:13px;font-weight:700;flex-shrink:0}
 .pw-btn:active{opacity:.8}
+.pv-thumb{position:relative;width:72px;height:72px;border-radius:12px;overflow:hidden;background:var(--s2);color:var(--t3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pv-thumb img{width:100%;height:100%;object-fit:cover}
+.pv-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.28)}
 
 /* ═══════════ app shell ═══════════ */
 .app{display:flex;flex-direction:column;background:var(--bg)}
@@ -653,6 +656,7 @@ let registering=false, animNext="", initToken=0;
 const pwSkipUids=new Set();   // jin accounts ne "Baad mein karunga" dabaya (is session mein)
 let storySheetKind="viewers";
 let chatSheet=null, soonMsg=null, sweepTimer=null, sweptOnce=false;
+let showPhoneVids=false, phoneVidPlay=null, soonAct=null, pvCache=null, pvStats="";
 
 const root=document.getElementById("root");
 
@@ -671,8 +675,8 @@ function restoreScroll(){
   const el=root.querySelector("[data-sc]");
   if(el)el.scrollTop=scrollMem[el.dataset.sc]||0;
 }
-function pushScreen(screen,data=null){
-  navStack.push({screen:currentScreen.screen,data:currentScreen.data});
+function pushScreen(screen,data=null,restore=null){
+  navStack.push({screen:currentScreen.screen,data:currentScreen.data,restore});   // restore = jo list/popup wapas aane par phir khulna chahiye
   currentScreen={screen,data};
   if(screen==="userProfile")delete scrollMem["profile:"+jid(data)];
   animNext="push";
@@ -680,7 +684,12 @@ function pushScreen(screen,data=null){
 }
 function popScreen(){
   if(!navStack.length)return false;
-  currentScreen=navStack.pop();
+  const prev=navStack.pop();
+  currentScreen={screen:prev.screen,data:prev.data};
+  if(prev.restore){                                   // Supporters list / requests se gaye the? wahi list wapas
+    if(prev.restore.userList)showUserList={...prev.restore.userList};
+    if(prev.restore.requests)showRequests=true;
+  }
   animNext="tab";
   render();
   return true;
@@ -697,7 +706,7 @@ window.goTab=tab=>{
 // ── BACK (phone ka back button + ← buttons) ───────────────────────────
 // Kram: popup/overlay band → pichli screen → Home → (Home par) bahar
 function overlayOpen(){
-  return !!(lightboxSrc||storyViewing||showComments||showUserList||showRequests||showHelp||showHelpAdmin||showNewPost||showNewStory||showEditProfile||showNewGroup||ed||songPickerOpen||mapView||liveDlgOpen||acctSheet||lamheModal||chatSheet||soonMsg!==null||needsUsername()||needsPwSetup());
+  return !!(lightboxSrc||storyViewing||showComments||showUserList||showRequests||showHelp||showHelpAdmin||showNewPost||showNewStory||showEditProfile||showNewGroup||ed||songPickerOpen||mapView||liveDlgOpen||acctSheet||lamheModal||chatSheet||showPhoneVids||phoneVidPlay||soonMsg!==null||needsUsername()||needsPwSetup());
 }
 function backStep(){
   if(soonMsg!==null){closeSoon();return true;}
@@ -709,12 +718,14 @@ function backStep(){
   if(songPickerOpen){closeSongPicker();return true;}
   if(attachOpen){closeAttach();return true;}
   if(ed){closeEditor();return true;}
+  if(phoneVidPlay){closePhoneVid();return true;}
   if(lightboxSrc){lightboxSrc=null;render();return true;}
   if(storySheet){closeStorySheet();return true;}
   if(storyViewing){stopStory();stopSong();storyViewing=null;render();return true;}
   if(showComments){showComments=null;replyingTo=null;render();return true;}
   if(showUserList){showUserList=null;render();return true;}
   if(showRequests){showRequests=false;render();return true;}
+  if(showPhoneVids){showPhoneVids=false;render();return true;}
   if(showHelp){showHelp=false;render();return true;}
   if(showHelpAdmin){showHelpAdmin=false;render();return true;}
   if(showNewPost||showNewStory||showEditProfile||showNewGroup){
@@ -732,12 +743,12 @@ function backStep(){
 
 // Phone ka back dabane par app seedha band na ho — History API se ek "guard" entry rakhte hain.
 // (Chrome ke liye guard user ke tap ke baad hi lagta hai.)
-let guardArmed=false, exitTimer=null;
+let guardArmed=false, exitTimer=null, lastBackAt=0, nativeBack=false;
 function armGuard(){
   if(guardArmed)return;
   try{history.pushState({apnaadda:1},"");guardArmed=true;}catch(e){}
 }
-document.addEventListener("click",()=>{if(cu)armGuard();},true);
+["click","touchend","keydown"].forEach(ev=>document.addEventListener(ev,()=>{if(cu&&!nativeBack)armGuard();},true));
 window.addEventListener("popstate",()=>{
   guardArmed=false;
   if(!cu)return;
@@ -746,6 +757,22 @@ window.addEventListener("popstate",()=>{
   clearTimeout(exitTimer);
   exitTimer=setTimeout(armGuard,2500);
 });
+// APK (Capacitor): phone ka back button seedha yahan aata hai — iske liye APK mein @capacitor/app plugin hona chahiye.
+// Plugin hai to back button ka default (seedha app band) band ho jata hai aur ye code sambhalta hai.
+function hookNativeBack(){
+  if(nativeBack)return;
+  const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+  if(!A||typeof A.addListener!=="function")return;
+  nativeBack=true;
+  A.addListener("backButton",()=>{
+    if(cu&&backStep())return;                                   // popup -> pichli screen -> Home
+    const now=Date.now();
+    if(cu&&now-lastBackAt>2200){lastBackAt=now;showToast("Bahar jaane ke liye ek baar aur Back dabao");return;}
+    try{A.exitApp();}catch(e){try{history.back();}catch(_){}}   // Home par 2 baar back = bahar
+  });
+}
+hookNativeBack();
+setTimeout(hookNativeBack,1500);
 window.goBack=()=>{backStep();};
 window.handleBack=window.goBack;
 
@@ -910,6 +937,8 @@ function renderBase(skipSave){
   if(showComments){stopSong();renderComments();return;}
   if(showUserList){stopSong();renderUserList();return;}
   if(showRequests){stopSong();renderRequests();return;}
+  if(phoneVidPlay){stopSong();renderPhoneVidPlayer();return;}
+  if(showPhoneVids){stopSong();renderPhoneVids();return;}
   if(showHelp){stopSong();renderHelp();return;}
   if(showHelpAdmin){stopSong();renderHelpAdmin();return;}
 
@@ -1541,6 +1570,7 @@ function renderMyProfile(){
         <button class="prof-btn" onclick="showEditProf()">${icon("edit",15)}Edit profile</button>
         <button class="prof-btn" onclick="goNewPost()">${icon("plus",16)}Post karo</button>
       </div>
+      <div class="req-row" onclick="openPhoneVids()">${icon("reel",18)}<span>Phone videos (sirf mere phone mein)</span>${icon("chevR",18)}</div>
       ${(myData?.isPrivate||reqN)?`<div class="req-row" onclick="openRequests()">${icon("users",18)}<span>Support requests</span>${reqN?`<b class="badge">${reqN}</b>`:""}${icon("chevR",18)}</div>`:""}
       ${adminSetupHint()}
     </div>
@@ -1652,6 +1682,15 @@ window.goProfile=uid=>{
   if(uid===cu.uid){goTab("profile");return;}
   pushScreen("userProfile",uid);
 };
+// Supporters / Requests list se profile kholna: list band hoti hai, par Back dabane par wahi list wapas khulti hai
+window.goProfileKeep=uid=>{
+  const keep={};
+  if(showUserList)keep.userList={...showUserList};
+  if(showRequests)keep.requests=true;
+  showUserList=null;showRequests=false;
+  if(uid===cu.uid){goTab("profile");return;}
+  pushScreen("userProfile",uid,keep);
+};
 
 // ── SUPPORTERS / SUPPORTING LIST ──────────────────────────────────────
 window.openUserList=(uid,type)=>{
@@ -1674,7 +1713,7 @@ function renderUserList(){
       </div>
       <div class="screen" data-sc="list:${jid(uid)}:${type}">
         ${users.length?users.map(x=>`
-          <div class="people-item" onclick="closeUserList();goProfile('${jid(x.id)}')">
+          <div class="people-item" onclick="goProfileKeep('${jid(x.id)}')">
             ${avEl(x)}
             <div style="flex:1;min-width:0">
               <div class="people-uname">${unameDisplay(x)}${lockMark(x)}</div>
@@ -1729,7 +1768,7 @@ function renderRequests(){
       </div>
       <div class="screen" data-sc="requests">
         ${users.length?users.map(x=>`
-          <div class="people-item" onclick="closeRequests();goProfile('${jid(x.id)}')">
+          <div class="people-item" onclick="goProfileKeep('${jid(x.id)}')">
             ${avEl(x)}
             <div style="flex:1;min-width:0">
               <div class="people-uname">${unameDisplay(x)}</div>
@@ -2264,6 +2303,7 @@ function renderNewPostModal(){
       <div class="upload-area" onclick="document.getElementById('postFile').click()"><div class="u-icon">${icon(klyp?"reel":"camera",34)}</div><p>${klyp?"Video select karo":"Photo ya Video select karo"}</p><p style="font-size:11px;color:var(--t3);margin-top:4px">Badi files bhi upload ho jati hain</p></div>
       <input type="file" id="postFile" accept="${klyp?"video/*":"image/*,video/*"}" style="display:none" onchange="previewPost(event)"/>
       <div id="postPrev"></div>
+      <button type="button" class="link-btn" id="postLocalBtn" style="display:none;margin:-4px 0 10px" onclick="savePostVideoLocal()">Sirf mere phone mein rakho (server par upload nahi hoga)</button>
       <div class="edit-field"><label>Caption</label><textarea id="postCap" rows="3" placeholder="Kuch likho..."></textarea></div>
       <div class="edit-field"><label>Location (optional)</label><input type="text" id="postLoc" placeholder="Mumbai, India"/></div>
       <div class="edit-field"><label>Song (optional)</label><div id="postSongRow">${postSongRowHTML()}</div></div>
@@ -2275,7 +2315,7 @@ function renderNewPostModal(){
   </div>`;
 }
 window.closePostModal=e=>{if(!e||e.target.classList.contains("modal-overlay")){showNewPost=false;render();}};
-window.previewPost=async e=>{const file=e.target.files[0];if(!file)return;if(isVideoFile(file)&&!(await videoGate(file))){e.target.value="";const q=document.getElementById("postPrev");if(q)q.innerHTML="";return;}const url=URL.createObjectURL(file);const p=document.getElementById("postPrev");if(p)p.innerHTML=file.type.startsWith("video/")?`<video src="${url}" controls class="upload-prev"></video>`:`<img src="${url}" class="upload-prev"/>`;};
+window.previewPost=async e=>{const file=e.target.files[0];if(!file)return;if(isVideoFile(file)&&!(await videoGate(file))){e.target.value="";const q=document.getElementById("postPrev");if(q)q.innerHTML="";return;}const url=URL.createObjectURL(file);const p=document.getElementById("postPrev");if(p)p.innerHTML=file.type.startsWith("video/")?`<video src="${url}" controls class="upload-prev"></video>`:`<img src="${url}" class="upload-prev"/>`;;const lb=document.getElementById("postLocalBtn");if(lb)lb.style.display=isVideoFile(file)?"block":"none";};
 window.submitPost=async()=>{
   const file=document.getElementById("postFile")?.files[0];
   const caption=document.getElementById("postCap")?.value.trim();
@@ -3153,7 +3193,8 @@ function msgTick(m,r){
 function paintMsgs(roomId,keepPos){
   if(currentScreen.screen!=="chatRoom"||currentScreen.data!==roomId)return;
   const list=document.getElementById("msgList");if(!list)return;
-  const msgs=(roomMsgs[roomId]||[]).filter(m=>!msgExpired(m));
+  const hid=hiddenMsgs(roomId);
+  const msgs=(roomMsgs[roomId]||[]).filter(m=>!msgExpired(m)&&!hid.has(m.id));
   const r=rooms.find(x=>x.id===roomId)||{type:"dm",members:[]};
   const note=timerNoteHTML(r);
   if(!msgs.length){list.innerHTML=note+`<div style="text-align:center;color:var(--t3);font-size:13px;padding:20px">Chat shuru karo!</div>`;return;}
@@ -3162,7 +3203,7 @@ function paintMsgs(roomId,keepPos){
   list.innerHTML=note+msgs.map(m=>{
     const isMe=m.uid===cu.uid;
     const sender=getUser(m.uid);
-    const press=isMe&&!m.pending?` ontouchstart="msgPress('${jid(m.id)}')" ontouchend="msgRelease()" ontouchmove="msgRelease()" ontouchcancel="msgRelease()" oncontextmenu="msgCtx('${jid(m.id)}',event)"`:"";
+    const press=!m.pending?` ontouchstart="msgPress('${jid(m.id)}')" ontouchend="msgRelease()" ontouchmove="msgRelease()" ontouchcancel="msgRelease()" oncontextmenu="msgCtx('${jid(m.id)}',event)"`:"";
     return `<div class="msg-w ${isMe?"me":"other"}"${press}>
       ${!isMe&&r.type==="group"?`<div style="font-size:11px;color:var(--a);font-weight:700;margin-bottom:3px;padding:0 4px">@${esc(sender.username||sender.name)}${tickOf(sender,11)}</div>`:""}
       ${m.img?`<img src="${esc(m.img)}" class="msg-img" onclick="openLB('${encAttr(m.img)}')"/>`:""}
@@ -3953,6 +3994,149 @@ window.submitPwSheet=async()=>{
 };
 
 
+// ── PHONE VIDEOS: video sirf is phone mein (IndexedDB) rehti hai — Firebase / Cloudinary par upload nahi hoti ──
+// Sirf banane wale ko dikhti hai (dusre log nahi dekh sakte). App ka data clear / uninstall par hat jati hai.
+const PV_DB="apnaadda_phone", PV_STORE="videos", PV_MAX_MB=700;
+function pvDB(){
+  return new Promise((res,rej)=>{
+    if(!window.indexedDB){rej(new Error("Is phone / browser mein local storage nahi hai"));return;}
+    const r=indexedDB.open(PV_DB,1);
+    r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains(PV_STORE))d.createObjectStore(PV_STORE,{keyPath:"id"});};
+    r.onsuccess=()=>res(r.result);
+    r.onerror=()=>rej(r.error||new Error("Local storage khul nahi paya"));
+  });
+}
+async function pvDo(mode,fn){
+  const db=await pvDB();
+  return new Promise((res,rej)=>{
+    let req;
+    const t=db.transaction(PV_STORE,mode);
+    try{req=fn(t.objectStore(PV_STORE));}catch(e){db.close();rej(e);return;}
+    t.oncomplete=()=>{db.close();res(req&&"result" in req?req.result:undefined);};
+    t.onerror=t.onabort=()=>{db.close();rej(t.error||new Error("Save nahi hua (phone ki storage bhar gayi hogi)"));};
+  });
+}
+const pvPut=rec=>pvDo("readwrite",st=>st.put(rec));
+const pvRemove=id=>pvDo("readwrite",st=>st.delete(id));
+const pvGet=id=>pvDo("readonly",st=>st.get(id));
+const pvAll=async()=>((await pvDo("readonly",st=>st.getAll()))||[]).filter(v=>cu&&v.uid===cu.uid).sort((a,b)=>b.at-a.at);
+const fmtMB=b=>{b=Number(b)||0;return b>=1073741824?(b/1073741824).toFixed(1)+" GB":Math.max(1,Math.round(b/1048576))+" MB";};
+const fmtDur=sec=>{sec=Math.round(Number(sec)||0);return sec?Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"):"";};
+function pvThumb(file){
+  return new Promise(res=>{
+    const v=document.createElement("video"), url=URL.createObjectURL(file);
+    let done=false;
+    const fin=d=>{if(done)return;done=true;clearTimeout(t);try{URL.revokeObjectURL(url);v.removeAttribute("src");v.load();}catch(e){}res(d);};
+    const t=setTimeout(()=>fin(""),7000);
+    v.muted=true;v.playsInline=true;v.preload="auto";
+    v.onloadeddata=()=>{try{v.currentTime=Math.min(1,(v.duration||2)/3);}catch(e){fin("");}};
+    v.onseeked=()=>{
+      try{
+        const w=160,h=Math.max(1,Math.round(w*(v.videoHeight||9)/(v.videoWidth||16)));
+        const c=document.createElement("canvas");c.width=w;c.height=h;
+        c.getContext("2d").drawImage(v,0,0,w,h);
+        fin(c.toDataURL("image/jpeg",0.6));
+      }catch(e){fin("");}
+    };
+    v.onerror=()=>fin("");
+    v.src=url;
+  });
+}
+async function keepVideoOnPhone(file){
+  if(!cu||isGuest()){showToast("Pehle account banao");return false;}
+  if(!file||!isVideoFile(file)){showToast("Video chuno");return false;}
+  if(file.size>PV_MAX_MB*1048576){showToast("Video bahut badi hai ("+PV_MAX_MB+" MB tak)");return false;}
+  try{
+    const [dur,thumb]=await Promise.all([getVideoDuration(file),pvThumb(file)]);
+    await pvPut({id:"pv_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),uid:cu.uid,name:file.name||"video",size:file.size,type:file.type||"video/mp4",dur:dur>0?dur:0,thumb,at:Date.now(),blob:file});
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+    return true;
+  }catch(e){
+    console.warn("Phone video save nahi hui:",e);
+    showToast("Phone mein save nahi ho paya: "+((e&&e.message)||""));
+    return false;
+  }
+}
+async function pvLoad(){
+  try{pvCache=await pvAll();}catch(e){pvCache=[];console.warn("Phone videos load nahi hui:",e);}
+  try{
+    if(navigator.storage&&navigator.storage.estimate){
+      const q=await navigator.storage.estimate();
+      pvStats=q&&q.quota?"Phone ki storage: "+fmtMB(q.usage)+" use, "+fmtMB(q.quota)+" tak":"";
+    }
+  }catch(e){pvStats="";}
+  if(showPhoneVids&&!phoneVidPlay)render();
+}
+window.openPhoneVids=()=>{
+  if(!cu||isGuest()){openAcct("upgrade");return;}
+  showPhoneVids=true;pvCache=pvCache||[];delete scrollMem["phonevids"];
+  render();pvLoad();
+};
+function renderPhoneVids(){
+  const list=pvCache||[];
+  root.innerHTML=`
+    <div class="user-list-screen">
+      <div class="user-list-hdr">
+        <button class="back-icon-btn" onclick="goBack()" aria-label="Wapas">${icon("back",24)}</button>
+        <h3>Phone videos (${list.length})</h3>
+        <button class="icon-btn" onclick="pickPhoneVids()" aria-label="Video jodo">${icon("plus",24)}</button>
+      </div>
+      <div class="screen" data-sc="phonevids">
+        <div class="auth-note" style="margin:14px 16px">Ye videos sirf <b>is phone</b> mein rakhi hain. Firebase ya Cloudinary par upload nahi hoti, isliye server ki storage nahi bharti. Sirf tumhe dikhti hain. App ka data clear karne ya uninstall karne par hat jayengi.${pvStats?"<br>"+esc(pvStats):""}</div>
+        ${list.length?list.map(v=>`
+          <div class="people-item">
+            <div class="pv-thumb" onclick="playPhoneVid('${jid(v.id)}')">${v.thumb?`<img src="${esc(v.thumb)}" alt=""/>`:icon("reel",24)}<span class="pv-play">${icon("play",18)}</span></div>
+            <div style="flex:1;min-width:0" onclick="playPhoneVid('${jid(v.id)}')">
+              <div class="people-uname" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.name)}</div>
+              <div class="people-name">${fmtMB(v.size)}${fmtDur(v.dur)?" · "+fmtDur(v.dur):""}</div>
+            </div>
+            <button class="icon-btn" onclick="delPhoneVid('${jid(v.id)}')" aria-label="Delete">${icon("trash",20)}</button>
+          </div>`).join(""):`<div class="empty-state"><div class="e-icon">${icon("reel",48)}</div><div class="e-text">Abhi koi video nahi. Upar + dabake jodo.</div></div>`}
+      </div>
+    </div>`;
+  restoreScroll();
+}
+window.pickPhoneVids=()=>{
+  const inp=document.createElement("input");
+  inp.type="file";inp.accept="video/*";inp.multiple=true;     // alag input banate hain, taaki screen badalne par file chunna na ruke
+  inp.onchange=async()=>{
+    const files=[...(inp.files||[])];if(!files.length)return;
+    showToast("Phone mein save ho raha hai...");
+    let ok=0;for(const f of files){if(await keepVideoOnPhone(f))ok++;}
+    if(ok)showToast(ok+" video phone mein save ho gayi");
+    await pvLoad();
+  };
+  inp.click();
+};
+window.playPhoneVid=async id=>{
+  let rec=null;try{rec=await pvGet(id);}catch(e){}
+  if(!rec||!rec.blob){showToast("Video nahi mili");return;}
+  phoneVidPlay={id,url:URL.createObjectURL(rec.blob)};
+  render();
+};
+function closePhoneVid(){
+  if(phoneVidPlay){try{URL.revokeObjectURL(phoneVidPlay.url);}catch(e){}}
+  phoneVidPlay=null;render();
+}
+function renderPhoneVidPlayer(){
+  root.innerHTML=`<div class="lb" onclick="goBack()"><video src="${esc(phoneVidPlay.url)}" controls autoplay playsinline onclick="event.stopPropagation()"></video><button class="lb-close" aria-label="Band karo">${icon("x",22)}</button></div>`;
+}
+window.delPhoneVid=async id=>{
+  if(!confirm("Ye video is phone se hata dein? Wapas nahi aayegi."))return;
+  try{await pvRemove(id);}catch(e){showToast("Delete nahi hua, dobara try karo");return;}
+  pvCache=(pvCache||[]).filter(v=>v.id!==id);
+  render();pvLoad();
+};
+// Naya post / klyp wali screen se: chuni hui video sirf phone mein rakho
+window.savePostVideoLocal=async()=>{
+  const file=document.getElementById("postFile")?.files[0];
+  if(!file||!isVideoFile(file)){showToast("Pehle video select karo");return;}
+  const btn=document.getElementById("postLocalBtn");if(btn){btn.disabled=true;btn.textContent="Save ho raha hai...";}
+  const ok=await keepVideoOnPhone(file);
+  if(ok){showNewPost=false;postSong=null;render();showToast("Video phone mein save ho gayi (Profile > Phone videos)");}
+  else if(btn){btn.disabled=false;btn.textContent="Sirf mere phone mein rakho (server par upload nahi hoga)";}
+};
+
 // ── VIDEO LIMIT + "Update Coming Soon" ────────────────────────────────
 // Storage bachane ke liye: har account ke total MAX_VIDEOS video, har video MAX_VIDEO_SEC second tak.
 // Isse zyada par ya Lamhe mein video lagane par "Update Coming Soon" dikhta hai. (Numbers yahin badal sakte ho)
@@ -3983,7 +4167,7 @@ async function videoCheck(file,kind){
 }
 async function videoGate(file,kind){
   const c=await videoCheck(file,kind);
-  if(!c.ok)comingSoon(c.why);
+  if(!c.ok)comingSoon(c.why,(file&&!isGuest())?{label:"Is video ko sirf phone mein rakho",run:()=>{keepVideoOnPhone(file).then(ok=>{if(ok)showToast("Video phone mein save ho gayi (Profile > Phone videos)");});}}:null);
   return c.ok;
 }
 function bumpVideoCount(){
@@ -3992,7 +4176,7 @@ function bumpVideoCount(){
   myData.videoCount=n;
   updateDoc(doc(db,"users",cu.uid),{videoCount:n}).catch(e=>console.warn("Video ginti save nahi hui (Firestore Rules check karo):",e));
 }
-function comingSoon(reason){soonMsg=String(reason||"");renderSoon();}
+function comingSoon(reason,act){soonMsg=String(reason||"");soonAct=act||null;renderSoon();}
 function renderSoon(){
   const o=document.getElementById("ovl7");if(!o)return;
   if(soonMsg===null){o.innerHTML="";return;}
@@ -4001,9 +4185,11 @@ function renderSoon(){
     <h3>Update Coming Soon</h3>
     <p>${esc(soonMsg)}</p>
     <button class="auth-btn" onclick="closeSoon()">Theek hai</button>
+    ${soonAct?`<button class="link-btn" onclick="runSoonAct()">${esc(soonAct.label)}</button>`:""}
   </div></div>`;
 }
-window.closeSoon=()=>{soonMsg=null;renderSoon();};
+window.closeSoon=()=>{soonMsg=null;soonAct=null;renderSoon();};
+window.runSoonAct=()=>{const a=soonAct;soonMsg=null;soonAct=null;renderSoon();if(a&&a.run)a.run();};
 
 // ── DISAPPEARING MESSAGES (har chat ka timer: 24 / 48 / 72 / 96 ghante ya permanent) ──
 // Room mein ttlHours (0 ya nahi hai = permanent). Message mein ttlH + expireAt (bhejte waqt ka timer).
@@ -4080,9 +4266,9 @@ window.msgCtx=(mid,ev)=>{ev.preventDefault();window.msgRelease();openMsgMenu(mid
 function openMsgMenu(mid){
   const roomId=roomIdNow();if(!roomId)return;
   const m=(roomMsgs[roomId]||[]).find(x=>jid(x.id)===mid);
-  if(!m||m.uid!==cu.uid||m.pending)return;
+  if(!m||m.pending)return;
   try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}
-  chatSheet={kind:"msg",mid};renderChatSheet();
+  chatSheet={kind:"msg",mid,mine:m.uid===cu.uid};renderChatSheet();
 }
 function renderChatSheet(){
   const o=document.getElementById("ovl6");if(!o)return;
@@ -4091,7 +4277,8 @@ function renderChatSheet(){
     o.innerHTML=`<div class="modal-overlay top" onclick="closeChatSheet(event)"><div class="modal">
       <h3>Message</h3>
       <div class="opt-list">
-        <div class="opt-row danger" onclick="doDeleteMsg('${jid(chatSheet.mid)}')">${icon("trash",20)}<div class="opt-t">Sabke liye delete karo<small>Dono taraf se hat jayega</small></div></div>
+        ${chatSheet.mine?`<div class="opt-row danger" onclick="doDeleteMsg('${jid(chatSheet.mid)}')">${icon("trash",20)}<div class="opt-t">Sabke liye delete karo<small>Dono taraf se hat jayega</small></div></div>`:""}
+        <div class="opt-row danger" onclick="doHideMsg('${jid(chatSheet.mid)}')">${icon("trash",20)}<div class="opt-t">Sirf mere liye delete karo<small>${chatSheet.mine?"Sirf is phone se hatega, saamne wale ko dikhta rahega":"Sirf is phone se hatega, saamne wale ke phone se nahi"}</small></div></div>
       </div>
       <div class="modal-btns"><button class="modal-btn cancel" onclick="closeChatSheet()">Cancel</button></div>
     </div></div>`;
@@ -4135,6 +4322,21 @@ window.doDeleteMsg=async mid=>{
     if(r&&toMs(r.lastAt)&&toMs(m.createdAt)>=toMs(r.lastAt)-1500)blankLast(roomId,toMs(r.lastAt));
     showToast("Message hata diya");
   }catch(e){showToast("Message delete nahi hua, dobara try karo");}
+};
+
+// ── "Sirf mere liye delete": message sirf is phone se chhupta hai (Firestore / Rules ko kuch nahi chhuta) ──
+const hideKey=roomId=>"apnaadda_hidemsg_"+(cu?cu.uid:"")+"_"+roomId;
+function hiddenMsgs(roomId){try{return new Set(JSON.parse(localStorage.getItem(hideKey(roomId))||"[]"));}catch(e){return new Set();}}
+window.doHideMsg=mid=>{
+  const roomId=roomIdNow();
+  const m=roomId?(roomMsgs[roomId]||[]).find(x=>jid(x.id)===mid):null;
+  chatSheet=null;renderChatSheet();
+  if(!roomId||!m)return;
+  const set=hiddenMsgs(roomId);set.add(m.id);
+  try{localStorage.setItem(hideKey(roomId),JSON.stringify([...set].slice(-1500)));}
+  catch(e){showToast("Is phone mein save nahi ho paya");return;}
+  paintMsgs(roomId,true);
+  showToast("Message tumhare phone se hata diya");
 };
 
 // ── chat ki photo: bhejne se pehle chhoti karo (Firestore ke 1 MB doc limit aur storage ke liye) ──
@@ -4290,7 +4492,8 @@ onAuthStateChanged(auth,async user=>{
     cu=null;myData=null;allUsers=[];posts=[];rooms=[];stories=[];roomMsgs={};
     isAdminFlag=false;notifs=[];notifNew=new Set();sweptOnce=false;
     lamheCache={};lamheMy={};lamheStats={};Object.keys(lamheLoaded).forEach(k=>delete lamheLoaded[k]);
-    lamheModal=null;chatSheet=null;soonMsg=null;acctSheet=null;
+    lamheModal=null;chatSheet=null;soonMsg=null;soonAct=null;acctSheet=null;
+    showPhoneVids=false;if(phoneVidPlay){try{URL.revokeObjectURL(phoneVidPlay.url);}catch(e){}}phoneVidPlay=null;pvCache=null;
     navStack=[];currentScreen={screen:"feed",data:null};
     storyViewing=null;storySheet=false;stopStory();
     lightboxSrc=null;showComments=null;showUserList=null;replyingTo=null;
