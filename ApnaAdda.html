@@ -759,17 +759,30 @@ window.addEventListener("popstate",()=>{
 });
 // APK (Capacitor): phone ka back button seedha yahan aata hai — iske liye APK mein @capacitor/app plugin hona chahiye.
 // Plugin hai to back button ka default (seedha app band) band ho jata hai aur ye code sambhalta hai.
+// Plugin APK mein na ho to kuch nahi bigadta: purana (history wala) tareeka chalta rehta hai.
+function capApp(){
+  try{
+    const C=window.Capacitor;
+    if(!C)return null;
+    let A=C.Plugins&&C.Plugins.App;
+    if(!A&&typeof C.registerPlugin==="function"&&typeof C.isNativePlatform==="function"&&C.isNativePlatform())A=C.registerPlugin("App");
+    return A||null;
+  }catch(e){return null;}
+}
 function hookNativeBack(){
   if(nativeBack)return;
-  const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
-  if(!A||typeof A.addListener!=="function")return;
-  nativeBack=true;
-  A.addListener("backButton",()=>{
-    if(cu&&backStep())return;                                   // popup -> pichli screen -> Home
-    const now=Date.now();
-    if(cu&&now-lastBackAt>2200){lastBackAt=now;showToast("Bahar jaane ke liye ek baar aur Back dabao");return;}
-    try{A.exitApp();}catch(e){try{history.back();}catch(_){}}   // Home par 2 baar back = bahar
-  });
+  const A=capApp();
+  if(!A)return;
+  try{
+    const reg=A.addListener("backButton",()=>{
+      if(cu&&backStep())return;                                   // popup -> pichli screen -> Home
+      const now=Date.now();
+      if(cu&&now-lastBackAt>2200){lastBackAt=now;showToast("Bahar jaane ke liye ek baar aur Back dabao");return;}
+      try{A.exitApp();}catch(e){try{history.back();}catch(_){}}   // Home par 2 baar back = bahar
+    });
+    nativeBack=true;
+    if(reg&&typeof reg.catch==="function")reg.catch(()=>{nativeBack=false;});   // plugin APK mein nahi hai -> purana tareeka
+  }catch(e){nativeBack=false;}
 }
 hookNativeBack();
 setTimeout(hookNativeBack,1500);
