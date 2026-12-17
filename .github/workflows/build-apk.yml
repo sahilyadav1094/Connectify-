@@ -86,7 +86,7 @@ jobs:
           cp "$WEB_FILE" cap/www/index.html
           cd cap
           npm init -y > /dev/null
-          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6
           npx cap init "$APP_NAME" "$APP_ID" --web-dir www
           node -e '
             const fs = require("fs");
